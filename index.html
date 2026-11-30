@@ -570,6 +570,32 @@ details.invmore{margin:8px 0;border:1px solid #E3DEF5;border-radius:12px;padding
 .mo .mch{display:block;width:26px;height:26px;margin:2px auto 0}
 .today .tsc{position:relative}.today .tch{display:block;width:46px;height:46px;margin:0 auto 2px}
 @media print{.mo .mch,.today .tch{width:18px;height:18px}}
+
+/* v61 알림 선택 칩 */
+.fld .evrm{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:8px}
+.fld .evrm label{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:10px 14px;border:1.5px solid #D9D4E8;border-radius:999px;background:#fff;font-size:15px;font-weight:700;color:#2A2540;cursor:pointer;width:auto!important;line-height:1.2}
+.fld .evrm input{width:18px!important;height:18px!important;margin:0!important;padding:0!important;flex:none;accent-color:#5B4BC4}
+.fld .evrm label:has(input:checked){border-color:#5B4BC4;background:#F1EEFF;color:#3A2E9C}
+.csh-chk input,.mCShare input[type=checkbox],#mCShare input[type=checkbox]{width:20px!important;height:20px!important;flex:none;margin:0!important;padding:0!important}
+
+/* v62 우주 자랑 미리보기 · 잠금 띠 · 좁은 화면 */
+.lockbar{margin:4px 0 12px;padding:12px 14px;border-radius:14px;background:#E9F8F1;border:1.5px solid #1FA98E}
+.lockbar b{display:block;color:#0E6B57;font-size:15.5px;margin-bottom:4px}
+.lockbar span{display:block;color:#1F2A2A;font-size:15px;font-weight:700;line-height:1.55}.lockbar u{white-space:nowrap;text-decoration:none;background:#C9EEDF;border-radius:6px;padding:0 4px}
+.lockbar small{display:block;color:#3F5B55;font-size:13px;margin-top:4px}
+.upv{margin-top:10px}.upvt{display:block;font-size:13px!important;color:#5B4BC4!important;font-weight:800;margin-bottom:6px}
+.upvc{background:linear-gradient(160deg,#141A3E,#2A2470);border-radius:16px;padding:14px 16px;color:#fff}
+.upvc b{display:block;color:#FFD98A;font-size:15.5px}.upvc p{margin:6px 0 4px;font-size:15px;color:#E9E8FF}.upvc p strong{color:#fff;font-size:19px}
+.udots{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 4px}.udots i{width:11px;height:11px;border-radius:50%;box-shadow:0 0 6px currentColor;animation:utw 2.4s infinite ease-in-out}
+.udots i.sun{width:20px;height:20px;background:radial-gradient(circle,#FFF3C4,#F2B705);margin-right:4px;animation:none}.udots em{font-style:normal;color:#FFD98A;font-weight:800;font-size:13px}
+@keyframes utw{50%{opacity:.55}}@media (prefers-reduced-motion:reduce){.udots i{animation:none}}
+.ukinds{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.ukinds span{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 10px;font-size:13.5px;font-weight:700;color:#fff}
+.usec{display:block;margin-top:8px;color:#BFF0DD!important;font-size:13px!important;font-weight:700}
+.lku.upvc{margin-top:8px}
+#askPh{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}.asktx{min-width:0;overflow:hidden}
+.cd.today::after{white-space:nowrap;top:-11px!important;right:auto!important;left:50%!important;transform:translateX(-50%);z-index:2;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.cd.today{overflow:visible!important}
+@media (max-width:420px){.calhd small,.calsum{font-size:14.5px!important}.calnav{width:40px!important;height:40px!important}}
 </style></head>
 <body>
 <script>
@@ -1856,7 +1882,7 @@ function askAnswer(me,catId,other,seedExtra){const c=askCat(catId);if(!c)return 
   <div class="fld"><label>비밀번호 찾기 질문 <small style="color:var(--mute)">(비밀번호를 잊었을 때 이 질문으로 찾아요)</small></label><select id="rHintQ" onchange="$('rHintQ2').classList.toggle('hidden',this.value!=='직접')"><option value="">질문을 골라 주세요</option><option>내가 졸업한 초등학교 이름은?</option><option>가장 좋아하는 음식은?</option><option>처음 키운 반려동물 이름은?</option><option>내 보물 1호는?</option><option value="직접">직접 쓸게요</option></select><input id="rHintQ2" class="hidden" placeholder="질문을 직접 써 주세요" style="margin-top:6px"></div>
   <div class="fld"><label>찾기 질문 정답</label><input id="rHintA" placeholder="예: 떡볶이" oninput="clr('rMsg')"><div class="note">비밀번호를 잊었을 때 이 정답을 맞히면 비밀번호를 새로 정할 수 있어요. <b>나중에도 바로 떠오르는 쉬운 답</b>으로 써 주세요. (띄어쓰기는 상관없어요)</div></div>
   <div class="psec"><h3>내 곁에 띄울 첫 행성 <small style="color:var(--mute);font-weight:400">(안 넣어도 돼요 · 여러 명 가능)</small></h3><div class="note">넣은 사람은 내 우주에 행성으로 떠올라요.</div><div id="rPartners"></div><button onclick="addP('rPartners')">+ 행성 띄우기</button></div>
-  <div class="fld" id="regShare" style="display:none"><details class="invmore"><summary>초대한 분에게 보여 줄 범위 (기본: 비공개)</summary><div id="regSharePick"></div></details></div><div class="agree" id="rAgreeBox"><label class="chk"><input type="checkbox" id="rAge14"> 만 14세 이상이에요</label><label class="chk"><input type="checkbox" id="rAgree"> <span><a href="https://inyeonuniverse-dev.github.io/terms.html" target="_blank">이용약관</a>과 <a href="https://inyeonuniverse-dev.github.io/privacy.html" target="_blank">개인정보처리방침</a>에 동의해요</span></label></div>
+  <div class="fld" id="regShare" style="display:none"><div class="lockbar"><b>🔒 어떤 범위를 골라도 안 보여요</b><span>내가 넣은 사람들의 <u>이름</u> · <u>생일</u> · <u>태어난 시간</u> · <u>그 사람과의 점수</u></span><small>언제든 범위를 바꾸거나 연결을 끊을 수 있어요.</small></div><details class="invmore"><summary>초대한 분에게 보여 줄 범위 (기본: 비공개)</summary><div id="regSharePick"></div></details></div><div class="agree" id="rAgreeBox"><label class="chk"><input type="checkbox" id="rAge14"> 만 14세 이상이에요</label><label class="chk"><input type="checkbox" id="rAgree"> <span><a href="https://inyeonuniverse-dev.github.io/terms.html" target="_blank">이용약관</a>과 <a href="https://inyeonuniverse-dev.github.io/privacy.html" target="_blank">개인정보처리방침</a>에 동의해요</span></label></div>
   <div class="msg" id="rMsg" aria-live="polite"></div><button class="pri big" onclick="doReg()">내 태양 띄우기</button>
  </div>
  <div id="fFind" class="hidden">
@@ -1913,7 +1939,7 @@ function askAnswer(me,catId,other,seedExtra){const c=askCat(catId);if(!c)return 
 <div class="skysoon"><b>더 큰 별빛이 오고 있어요 <span>✦ 준비 중</span></b><p>별 조각을 더 담을 수 있는 길을 준비하고 있어요. 열리는 날, 이곳에서 가장 먼저 만나요.</p><small>웹사이트에서 먼저 열리고, 안드로이드 앱으로도 이어질 예정이에요. 아이폰은 웹사이트에서 함께할 수 있어요.</small></div>
 <p class="hint" style="margin-top:12px">별 조각은 무리하지 않고 모으는 만큼만 써요. 어린 친구는 보호자와 함께 이용해 주세요.</p></div></div>
 <div id="mToday" class="modal noprint"><div><div class="askhead"><h2 style="margin:0">오늘의 별 카드</h2><button class="linkbtn" onclick="closeM('mToday')">닫기</button></div><div id="todayImg" style="margin-top:10px"></div></div></div>
-<div id="mInvite" class="modal noprint"><div><div class="askhead"><h2 style="margin:0">친구 초대하기</h2><button class="linkbtn" onclick="closeM('mInvite')">닫기</button></div><div class="invintro"><b>친구도 자기만의 우주를 만들어요</b><p>친구가 이 링크로 들어와 자기 사주와 우주를 만들고, 우리 둘은 서로의 하늘에 작은 별로 이어져요. 기본은 <b>비공개</b>라 점수나 풀이는 서로 보이지 않아요. 친구가 가입하면 둘 다 ✦ 별 조각 2개를 받아요.</p></div><details class="invmore"><summary>보여 줄 범위 고르기 (선택)</summary><p class="hint">언제든 바꾸거나 끊을 수 있어요. 이름·생일·내 인연 목록은 어떤 경우에도 보이지 않아요.</p><div id="invPick"></div></details><div class="msg" id="invMsg"></div><button class="pri big" style="width:100%" onclick="makeInvite()">초대 링크 만들기</button><div id="invOut"></div></div></div>
+<div id="mInvite" class="modal noprint"><div><div class="askhead"><h2 style="margin:0">친구 초대하기</h2><button class="linkbtn" onclick="closeM('mInvite')">닫기</button></div><div class="invintro"><b>친구도 자기만의 우주를 만들어요</b><p>친구가 이 링크로 들어와 자기 사주와 우주를 만들고, 우리 둘은 서로의 하늘에 작은 별로 이어져요. 기본은 <b>비공개</b>라 점수나 풀이는 서로 보이지 않아요. 친구가 가입하면 둘 다 ✦ 별 조각 2개를 받아요.</p></div><div class="lockbar"><b>🔒 어떤 범위를 골라도 안 보여요</b><span>내가 넣은 사람들의 <u>이름</u> · <u>생일</u> · <u>태어난 시간</u> · <u>그 사람과의 점수</u></span><small>언제든 범위를 바꾸거나 연결을 끊을 수 있어요.</small></div><details class="invmore"><summary>보여 줄 범위 고르기 (선택)</summary><div id="invPick"></div></details><div class="msg" id="invMsg"></div><button class="pri big" style="width:100%" onclick="makeInvite()">초대 링크 만들기</button><div id="invOut"></div></div></div>
 <div id="mInvAcc" class="modal noprint"><div><h2 style="margin-top:0">✦ <span id="invAccName"></span>님의 초대예요</h2><p class="hint">서로의 하늘에 작은 별로 이어져요. 기본은 비공개예요. 더 보여 주고 싶을 때만 아래에서 골라 주세요.</p><details class="invmore"><summary>보여 줄 범위 고르기 (선택)</summary><div id="invAccPick"></div></details><div class="msg" id="invAccMsg"></div><div class="btns"><button onclick="sessionStorage.removeItem('yw_inv');closeM('mInvAcc')">다음에</button><button class="pri" onclick="acceptInvite()">별 이어 주기</button></div></div></div>
 <div id="mDay" class="modal noprint"><div class="daybox"><div class="askhead"><h2 style="margin:0">별달력</h2><button class="linkbtn" onclick="closeM('mDay')">닫기</button></div><div id="dayBody"></div></div></div>
 <div id="mEv" class="modal noprint"><div class="daybox"><div class="askhead"><h2 style="margin:0">일정 남기기</h2><button class="linkbtn" onclick="closeM('mEv')">닫기</button></div><input type="hidden" id="evId">
@@ -2219,7 +2245,7 @@ function toggleDeep(){const on=!isDeep();try{localStorage.setItem('yw_deep',on?'
 function deepUi(){const b=$('bDeep');if(b)b.innerHTML=(isDeep()?'자세히 보기 모드 ✓':'자세히 보기 모드')+' <small class="hint" style="display:block;font-size:11.5px">'+(isDeep()?'근거 표까지 모두 펼쳐져 있어요':'사주를 잘 아시나요? 근거 표까지 다 펼쳐요')+'</small>';}
 
 // ===== 오늘의 별 카드 공유 =====
-function wrapTxt(c,t,x,y,maxW,lh){const words=String(t).split('');let line='',yy=y;for(const ch of words){const test=line+ch;if(c.measureText(test).width>maxW&&line){c.fillText(line,x,yy);line=ch;yy+=lh;}else line=test;}if(line)c.fillText(line,x,yy);return yy;}
+function wrapTxt(c,t,x,y,maxW,lh){const words=String(t).split(/(?<= )/);let line='',yy=y;for(const ch of words){const test=line+ch;if(c.measureText(test).width>maxW&&line){c.fillText(line,x,yy);line=ch;yy+=lh;}else line=test;}if(line)c.fillText(line,x,yy);return yy;}
 function todayPng(){const T=document.querySelector('.today');if(!T)return null;const sc=(T.querySelector('.tsc')||{}).textContent||'';const num=sc.replace(/[^0-9]/g,'');const line=((T.querySelector('.tb p')||{}).textContent||'').trim();const date=((T.querySelector('.th small')||{}).textContent||'').trim();const chips=[...T.querySelectorAll('.tchips span')].map(s=>s.textContent.trim());
  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0B1026');bg.addColorStop(.55,'#1A1F4D');bg.addColorStop(1,'#2A2466');c.fillStyle=bg;c.fillRect(0,0,W,H);
  for(let s=0;s<180;s++){c.globalAlpha=.15+(s%6)*.12;c.fillStyle='#fff';c.beginPath();c.arc((s*263)%W,(s*149+s*s*7)%H,(s%3)*.9+.7,0,7);c.fill();}c.globalAlpha=1;
@@ -2247,9 +2273,12 @@ function decorateTopics(){document.querySelectorAll('#report .card, #report .gri
  const wm=document.createElement('img');wm.className='wm';wm.alt='';wm.setAttribute('aria-hidden','true');wm.src=TOPIC_IC[k];c.appendChild(wm);});}
 
 // ===== 친구 초대 · 연결된 별 =====
-const SHOW_TXT={quiet:['비공개로 이어지기','서로의 우주에 별로만 이어져요. 점수나 풀이는 보이지 않아요.'],pair:['우리 둘 궁합만','둘 다 허락하면 우리 둘 궁합 점수와 별명이 보여요.'],universe:['내 우주 같이 보기','우리 둘 궁합에 더해, 내 우주의 단계와 행성 수(가족·친구 몇 명)까지 보여요. 이름·생일은 보이지 않아요.']};
+const SHOW_TXT={quiet:['비공개로 이어지기','서로의 우주에 별로만 이어져요. 점수나 풀이는 보이지 않아요.'],pair:['우리 둘 궁합만','둘 다 허락하면 우리 둘 궁합 점수와 별명이 보여요.'],universe:['내 우주 같이 보기','우리 둘 궁합에 더해, 내 우주가 얼마나 큰지 보여 줘요. 우주 단계와 행성 수만 보이고, 누가 있는지는 비밀이에요.']};
 const INV_CODE=(()=>{try{const q=new URLSearchParams(location.search).get('inv');if(q){sessionStorage.setItem('yw_inv',q);history.replaceState(null,'',location.pathname);}return sessionStorage.getItem('yw_inv');}catch(e){return null;}})();
-function showPick(name,def){return Object.entries(SHOW_TXT).map(([k,v])=>'<label class="spick"><input type="radio" name="'+name+'" value="'+k+'"'+(k===(def||'quiet')?' checked':'')+'><span><b>'+v[0]+(k==='quiet'?' <small>추천</small>':'')+'</b><small>'+v[1]+'</small></span></label>').join('');}
+function uniDots(n){const C=['#F2B705','#F08A24','#1FA98E','#3D7BEA','#E06C75','#A78BFA','#8FB4FF'];let s='';for(let i=0;i<Math.min(n,30);i++)s+='<i style="background:'+C[i%C.length]+';animation-delay:'+(i%7)*.3+'s"></i>';return s+(n>30?'<em>+'+(n-30)+'</em>':'');}
+function uniKinds(k){return Object.entries(k||{}).map(([a,b])=>'<span>'+esc(a)+' '+b+'</span>').join('');}
+function uniPreview(){const ps=((S.recs&&S.recs[0])||{}).partners||[];const k={};ps.forEach(p=>{const r=p.rel||'친구';k[r]=(k[r]||0)+1;});const st=stageOf(ps.length);return '<div class="upv"><small class="upvt">친구에게는 이렇게 보여요</small><div class="upvc"><b>✦ '+esc(S.name||'나')+'님의 우주 · '+esc(st[0])+'</b><div class="udots"><i class="sun"></i>'+uniDots(ps.length)+'</div><p>행성 <strong>'+ps.length+'개</strong>가 궤도를 돌고 있어요</p><div class="ukinds">'+uniKinds(k)+'</div><small class="usec">🔒 누가 있는지는 비밀 · 이름·생일은 안 보여요</small></div></div>';}
+function showPick(name,def){return Object.entries(SHOW_TXT).map(([k,v])=>'<label class="spick"><input type="radio" name="'+name+'" value="'+k+'"'+(k===(def||'quiet')?' checked':'')+'><span><b>'+v[0]+(k==='quiet'?' <small>추천</small>':'')+'</b><small>'+v[1]+'</small>'+(k==='universe'&&((S.recs&&S.recs[0]||{}).partners||[]).length?uniPreview():'')+'</span></label>').join('');}
 function openInvite(){$('menu').classList.remove('open');$('invPick').innerHTML=showPick('invMode','quiet');$('invOut').innerHTML='';$('invMsg').textContent='';$('mInvite').style.display='flex';}
 async function makeInvite(){const m=$('invMsg');const mode=(document.querySelector('input[name=invMode]:checked')||{}).value||'quiet';loading('invMsg');try{const r=await run('inviteCreate',S.token,mode);m.textContent='';const url=APP_LINK+'?inv='+r.code;const t='나만의 우주를 만들어 볼래? 생일만 넣으면 내 사주랑 인연들이 행성으로 도는 우주가 생겨. '+(S.name||'')+'님의 초대 링크야 ✦ '+url;
  $('invOut').innerHTML='<div class="invlink">'+esc(url)+'</div><div class="btns"><button class="pri" onclick="invShare(this)" data-t="'+esc(t)+'">초대 보내기</button><button onclick="invCopy(this)" data-u="'+esc(url)+'">링크 복사</button></div><p class="hint">링크는 30일 동안 쓸 수 있어요. 친구가 이 링크로 가입하면 둘 다 별 조각 2개를 받아요.</p>';}catch(e){m.className='msg';m.textContent=e.message||String(e);}}
@@ -2262,7 +2291,7 @@ async function loadLinks(){const box=$('linkBox');if(!box||!S.token)return;let L
  const lab=k=>SHOW_TXT[k]?SHOW_TXT[k][0]:k;
  box.innerHTML='<div class="lkhead"><b>이어진 별</b><small>초대로 연결된 사람 · 서로 허락한 만큼만 보여요</small></div>'+(L.length?L.map(x=>'<div class="lkrow"><div class="lkn"><b>'+esc(x.name)+'</b><small>내가 보여 주는 것: '+lab(x.iShow)+' · 상대가 보여 주는 것: '+lab(x.oShow)+'</small></div>'+
   (x.pair?'<div class="lkp"><span class="lkbadge">'+esc(x.pair.badge)+'</span>'+(x.pair.score>=70?'<b>'+x.pair.score+'</b>':'')+'</div>':'<div class="lkp hint">'+(x.iShow==='quiet'||x.oShow==='quiet'?'조용히 이어진 별이에요':'')+'</div>')+
-  (x.universe?'<div class="lku">'+esc(x.name)+'님의 우주: <b>'+esc(x.universe.stage)+'</b> · 행성 '+x.universe.planets+'개'+(Object.keys(x.universe.kinds).length?' ('+Object.entries(x.universe.kinds).map(([k,v])=>k+' '+v).join(', ')+')':'')+'</div>':'')+
+  (x.universe?'<div class="upvc lku"><b>✦ '+esc(x.name)+'님의 우주 · '+esc(x.universe.stage)+'</b><div class="udots"><i class="sun"></i>'+uniDots(x.universe.planets)+'</div><p>행성 <strong>'+x.universe.planets+'개</strong>가 궤도를 돌고 있어요</p><div class="ukinds">'+uniKinds(x.universe.kinds)+'</div></div>':'')+
   '<div class="lkbtn"><select onchange="linkMode(\''+x.id+'\',this.value)">'+Object.keys(SHOW_TXT).map(k=>'<option value="'+k+'"'+(k===x.iShow?' selected':'')+'>'+lab(k)+'</option>').join('')+'</select><button class="linkbtn" onclick="linkCutUi(\''+x.id+'\')">연결 끊기</button></div></div>').join(''):'<p class="hint">아직 이어진 별이 없어요. 친구를 초대하면 서로의 우주에 별로 이어져요.</p>')+'<button class="pri" style="width:100%;margin-top:8px" onclick="openInvite()">✦ 친구 초대하기</button>';}
 async function linkMode(id,v){try{await run('linkSet',S.token,id,v);toast('보여 주는 범위를 바꿨어요.');loadLinks();}catch(e){toast(e.message||String(e));}}
 async function linkCutUi(id){if(!confirm('이 별과의 연결을 끊을까요? 상대의 화면에서도 사라져요.'))return;try{await run('linkCut',S.token,id);toast('연결을 끊었어요.');loadLinks();}catch(e){toast(e.message||String(e));}}
@@ -2300,7 +2329,7 @@ function openDay(ds){CAL.sel=ds;const x=dayInfo(ds);const ev=(CAL.ev[ds]||[]).sl
  if(x)h+='<div class="dcard" style="--wc:'+CW[x.w][1]+'"><div class="dsc"><img class="dch" alt="" src="'+WCH[x.w]+'"><span>'+x.v+'</span><em>'+CW[x.w][0]+'</em></div><div><p>'+esc(x.line)+'</p>'+(r?'<small>행운 색 <b>'+ELX[r.yong].color.split(',')[0]+'</b> · 행운 숫자 <b>'+ELX[r.yong].num.split(',')[0]+'</b></small>':'')+'</div></div>';
  const hint=calHint(x,ev);if(hint)h+='<p class="dhint">✦ '+esc(hint)+'</p>';
  h+='<div class="devs">'+(ev.length?ev.map(e=>'<div class="dev c-'+e.color+'"><div><b>'+(e.time?'<i>'+e.time+'</i> ':'')+esc(e.title)+'</b>'+(e.with?'<small>함께: '+esc(e.with)+'</small>':'')+(e.memo?'<p>'+esc(e.memo)+'</p>':'')+(e.remind!=='none'?'<small class="rm">🔔 '+(e.remind==='morning'?'당일 아침 알림':'하루 전 알림')+'</small>':'')+'</div><div class="devb"><button class="linkbtn" onclick="openEv(\''+e.id+'\')">고치기</button><button class="linkbtn" onclick="delEv(\''+e.id+'\')">지우기</button></div></div>').join(''):'<p class="hint">아직 이 날의 기록이 없어요. 별빛 아래 남기고 싶은 일을 적어 볼까요?</p>')+'</div>';
- h+='<div class="btns"><button class="pri" onclick="openEv(null,\''+ds+'\')">이 날에 일정 남기기</button><button onclick="openCShare(\'day\',\''+ds+'\')">✦ 카드로 공유</button><button onclick="closeM(\'mDay\');openAsk()">별에게 묻기</button></div>';
+ h+='<div class="btns"><button class="pri" onclick="openEv(null,\''+ds+'\')">+ 일정 남기기</button><button onclick="openCShare(\'day\',\''+ds+'\')">✦ 카드로 공유</button><button onclick="closeM(\'mDay\');openAsk()">별에게 묻기</button></div>';
  $('dayBody').innerHTML=h;$('mDay').style.display='flex';}
 function findEv(id){for(const k in CAL.ev){const e=CAL.ev[k].find(x=>x.id===id);if(e)return e;}return null;}
 function openEv(id,ds){const e=id?findEv(id):null;$('evId').value=id||'';$('evDate').value=e?e.date:(ds||kstNow().toISOString().slice(0,10));$('evTitle').value=e?e.title:'';$('evTime').value=e&&e.time?e.time:'';$('evMemo').value=e?e.memo:'';
@@ -2321,15 +2350,15 @@ const CSH={kind:null,ds:null,withEv:false,url:null,text:''};
 function cvBase(c,W,H,title,sub){const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0B1026');bg.addColorStop(.55,'#1A1F4D');bg.addColorStop(1,'#2A2466');c.fillStyle=bg;c.fillRect(0,0,W,H);
  for(let s=0;s<170;s++){c.globalAlpha=.12+(s%6)*.11;c.fillStyle='#fff';c.beginPath();c.arc((s*263)%W,(s*149+s*s*7)%H,(s%3)*.9+.6,0,7);c.fill();}c.globalAlpha=1;c.textAlign='center';
  c.fillStyle='#FFD98A';c.font='800 34px sans-serif';c.fillText('✦ 인연우주 · 별달력',W/2,110);c.fillStyle='#fff';c.font='900 58px sans-serif';c.fillText(title,W/2,190);if(sub){c.fillStyle='#C9CDF0';c.font='500 32px sans-serif';c.fillText(sub,W/2,240);}}
-function cvFoot(c,W,H){c.textAlign='center';c.fillStyle='rgba(255,255,255,.85)';c.font='500 32px sans-serif';c.fillText('내 사주로 보는 나만의 하늘',W/2,H-90);c.fillStyle='#FFD98A';c.font='700 30px sans-serif';c.fillText('inyeonuniverse-dev.github.io',W/2,H-42);}
+function cvFoot(c,W,H){c.textAlign='center';c.fillStyle='rgba(255,255,255,.85)';c.font='500 32px sans-serif';c.fillText('너의 하늘은 무슨 색일까? 생일만 넣으면 보여요',W/2,H-90);c.fillStyle='#FFD98A';c.font='700 30px sans-serif';c.fillText('inyeonuniverse-dev.github.io',W/2,H-42);}
 function rr(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);}
 function dayCardCanvas(ds,withEv){const x=dayInfo(ds);if(!x)return null;const [Y,M,D]=ds.split('-').map(Number);const wdN='일월화수목금토'[new Date(Date.UTC(Y,M-1,D)).getUTCDay()];const r=window.__ASKME.me;const ev=withEv?(CAL.ev[ds]||[]).slice().sort((a,b)=>String(a.time||'99').localeCompare(String(b.time||'99'))):[];
  const W=1080,H=1350+(ev.length?Math.min(ev.length,4)*86+40:0);const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');cvBase(c,W,H,M+'월 '+D+'일 '+wdN+'요일',x.gzt+'일의 내 하늘');
- const col=CW[x.w][1];const g=c.createRadialGradient(W/2,470,20,W/2,470,230);g.addColorStop(0,col+'66');g.addColorStop(1,col+'00');c.fillStyle=g;c.beginPath();c.arc(W/2,470,230,0,7);c.fill();
- try{const im=WCHI[x.w];if(im&&im.complete)c.drawImage(im,W/2+150,300,150,150);}catch(e){}c.fillStyle='#fff';c.font='900 190px serif';c.fillText(String(x.v),W/2,530);c.fillStyle=col;c.font='900 52px sans-serif';c.fillText(CW[x.w][0],W/2,610);
- c.fillStyle='#F2F0FF';c.font='600 40px sans-serif';let yy=wrapTxt(c,x.line,W/2,710,860,60);
+ const col=CW[x.w][1];const g=c.createRadialGradient(W/2,420,20,W/2,420,260);g.addColorStop(0,col+'55');g.addColorStop(1,col+'00');c.fillStyle=g;c.beginPath();c.arc(W/2,420,260,0,7);c.fill();
+ try{const im=WCHI[x.w];if(im&&im.complete)c.drawImage(im,W/2-120,280,240,240);}catch(e){}c.fillStyle='#fff';c.font='900 150px serif';c.fillText(String(x.v),W/2,680);c.fillStyle=col;c.font='900 50px sans-serif';c.fillText(CW[x.w][0]+'의 날',W/2,755);
+ c.fillStyle='#F2F0FF';c.font='600 40px sans-serif';let yy=wrapTxt(c,x.line,W/2,850,840,60);
  c.font='600 32px sans-serif';const chip=(t,cy)=>{const w=c.measureText(t).width+60;rr(c,W/2-w/2,cy-44,w,62,31);c.fillStyle='rgba(255,255,255,.1)';c.fill();c.fillStyle='#FFE7A8';c.fillText(t,W/2,cy);};
- chip('행운 색 '+ELX[r.yong].color.split(',')[0]+' · 행운 숫자 '+ELX[r.yong].num.split(',')[0],yy+100);yy+=160;
+ chip('행운 색 '+ELX[r.yong].color.split(',')[0]+' · 행운 숫자 '+ELX[r.yong].num.split(',')[0],yy+95);yy+=140;
  if(ev.length){c.textAlign='left';ev.slice(0,4).forEach((e,i)=>{const ty=yy+20+i*86;rr(c,150,ty,780,70,20);c.fillStyle='rgba(255,255,255,.08)';c.fill();c.fillStyle='#FFD98A';c.font='800 30px sans-serif';c.fillText(e.time||'하루',180,ty+46);c.fillStyle='#fff';c.font='700 32px sans-serif';c.fillText(String(e.title).slice(0,18),320,ty+46);});c.textAlign='center';}
  cvFoot(c,W,H);return cv;}
 function monthCardCanvas(){const y=CAL.y,m=CAL.m;const W=1080,H=1350;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');const days=new Date(Date.UTC(y,m,0)).getUTCDate();const first=new Date(Date.UTC(y,m-1,1)).getUTCDay();
@@ -2339,8 +2368,8 @@ function monthCardCanvas(){const y=CAL.y,m=CAL.m;const W=1080,H=1350;const cv=do
  const td=kstNow().toISOString().slice(0,10);
  for(let d=1;d<=days;d++){const k=first+d-1;const cx=gx+(k%7)*cw+cw/2,cy=gy+Math.floor(k/7)*ch+20;const x=info[d-1];const col=x?CW[x.w][1]:'#555';
   if(ymd(y,m,d)===td){rr(c,cx-cw/2+6,cy-14,cw-12,ch-10,22);c.strokeStyle='#FFD98A';c.lineWidth=3;c.stroke();}
-  c.fillStyle='#fff';c.font='700 32px sans-serif';c.fillText(String(d),cx,cy+26);try{const im=x?WCHI[x.w]:null;if(im&&im.complete)c.drawImage(im,cx-24,cy+38,48,48);else{c.fillStyle=col;c.beginPath();c.arc(cx,cy+62,13,0,7);c.fill();}}catch(e){}if(tops.includes(d-1)){c.fillStyle='#FFD98A';c.font='800 26px sans-serif';c.fillText('★',cx+34,cy+20);}}
- c.font='600 26px sans-serif';let lx=110;const ly=gy+6*ch+40;CW.forEach((cc,ii)=>{try{const im=WCHI[ii];if(im&&im.complete)c.drawImage(im,lx-16,ly-34,34,34);}catch(e){}c.fillStyle='#C9CDF0';c.textAlign='left';c.fillText(cc[0],lx+18,ly);lx+=c.measureText(cc[0]).width+70;});c.textAlign='center';
+  c.fillStyle='#fff';c.font='700 32px sans-serif';c.fillText(String(d),cx,cy+26);try{const im=x?WCHI[x.w]:null;if(im&&im.complete)c.drawImage(im,cx-30,cy+34,60,60);else{c.fillStyle=col;c.beginPath();c.arc(cx,cy+62,13,0,7);c.fill();}}catch(e){}if(tops.includes(d-1)){c.fillStyle='#FFD98A';c.font='800 26px sans-serif';c.fillText('★',cx+34,cy+20);}}
+ c.font='700 28px sans-serif';const rows=Math.ceil((first+days)/7);const ly=gy+rows*ch+70;const lw=(W-120)/6;CW.forEach((cc,ii)=>{const lx=60+lw*ii+lw/2;try{const im=WCHI[ii];if(im&&im.complete)c.drawImage(im,lx-28,ly-30,56,56);}catch(e){}c.fillStyle='#E4E6FA';c.fillText(cc[0],lx,ly+62);});
  cvFoot(c,W,H);return cv;}
 function openCShare(kind,ds){CSH.kind=kind;CSH.ds=ds||CAL.sel;CSH.withEv=false;$('cshEv').checked=false;$('cshEvRow').style.display=(kind==='day'&&(CAL.ev[CSH.ds]||[]).length)?'':'none';closeM('mDay');renderCShare();$('mCShare').style.display='flex';}
 function renderCShare(){CSH.withEv=$('cshEv').checked;const cv=CSH.kind==='day'?dayCardCanvas(CSH.ds,CSH.withEv):monthCardCanvas();if(!cv)return;CSH.url=cv.toDataURL('image/png');$('cshImg').src=CSH.url;
