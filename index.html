@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>인연우주 · 나만의 우주</title><meta name="description" content="생일만 넣으면 내 사주 풀이부터, 친구·가족이 행성이 되어 도는 나만의 인연 우주까지."><meta property="og:title" content="인연우주 · 내 곁을 도는 행성은 누구일까?"><meta property="og:description" content="천천히 나만의 우주를 만들어 보세요. 내 인연들이 쌓여 나만의 우주가 됩니다."><meta name="theme-color" content="#16163F">
+<title>인연우주 · 나만의 우주</title><meta name="description" content="생일만 넣으면 내 사주 풀이부터, 친구·가족이 행성이 되어 도는 나만의 인연 우주까지."><meta property="og:title" content="인연우주 · 내 곁을 도는 행성은 누구일까?"><meta property="og:description" content="천천히 나만의 우주를 만들어 보세요. 내 인연들이 쌓여 나만의 우주가 됩니다."><meta name="theme-color" content="#0B1026">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
 <style>
@@ -275,6 +275,39 @@ body.admmode .admband{display:flex}
 .rawbtns{display:flex;flex-direction:column;gap:8px}.rawkeep{background:#FFD66B!important;color:#2A2205!important;font-weight:900;font-size:16px;padding:14px!important;border-radius:14px!important;border:0!important}.rawgo{background:transparent!important;color:#E5DDFF!important;border:1px solid #ffffff55!important;border-radius:14px!important;padding:10px!important;font-size:14px}
 .rawband{display:none;position:sticky;top:56px;z-index:38;max-width:720px;margin:0 auto;background:#EDE7FFee;color:#3E2FA8;font-size:13px;height:30px;align-items:center;justify-content:center;gap:4px;border-radius:0 0 12px 12px}.rawband .linkbtn{text-decoration:underline;color:#3E2FA8!important;font-weight:700}
 body.rawon.logged .rawband{display:flex}
+
+/* v47 밤하늘 배경 (패널 합의안 B) */
+@media screen{
+ html{background:#0B1026}
+ body,body.logged{background:linear-gradient(180deg,#0B1026 0%,#151B3D 45%,#232A5C 100%) fixed,#0B1026!important;min-height:100vh}
+ #sky{position:fixed;inset:0;z-index:0;pointer-events:none;transform:translateZ(0)}
+ #sky i{position:absolute;inset:0;display:block}
+ #sky .s1{opacity:.55;background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 33% 72%,#fff,transparent),radial-gradient(1px 1px at 51% 34%,#fff,transparent),radial-gradient(1px 1px at 68% 86%,#fff,transparent),radial-gradient(1px 1px at 84% 12%,#fff,transparent),radial-gradient(1px 1px at 92% 58%,#fff,transparent),radial-gradient(1px 1px at 6% 64%,#fff,transparent),radial-gradient(1px 1px at 44% 8%,#fff,transparent),radial-gradient(1px 1px at 74% 44%,#fff,transparent),radial-gradient(1px 1px at 24% 46%,#fff,transparent);background-size:300px 300px}
+ #sky .s2{opacity:.7;background-image:radial-gradient(1.5px 1.5px at 18% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 62% 20%,#FFF3C4,transparent),radial-gradient(1.5px 1.5px at 80% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 38% 88%,#DCD6FF,transparent),radial-gradient(1.5px 1.5px at 90% 36%,#fff,transparent);background-size:520px 520px}
+ #sky .s3{background-image:radial-gradient(2px 2px at 26% 22%,#fff,transparent),radial-gradient(2px 2px at 72% 60%,#FFE9A8,transparent),radial-gradient(2px 2px at 48% 82%,#fff,transparent);background-size:700px 700px;animation:tw 5s ease-in-out infinite alternate}
+ #sky .s4{background-image:radial-gradient(2px 2px at 14% 76%,#fff,transparent),radial-gradient(2px 2px at 86% 24%,#E3DDFF,transparent),radial-gradient(2px 2px at 58% 40%,#fff,transparent);background-size:760px 760px;animation:tw 7s ease-in-out 1.5s infinite alternate}
+ #sky .glow{background:radial-gradient(ellipse at 50% 100%,rgba(120,100,200,.25),transparent 60%)}
+ @keyframes tw{0%{opacity:.3}100%{opacity:.9}}
+ #sky .shoot{inset:auto;top:12%;left:-10%;width:120px;height:1.5px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(30deg);opacity:0;animation:shoot 18s linear 7s infinite}
+ @keyframes shoot{0%{opacity:0;transform:translate3d(0,0,0) rotate(30deg)}1%{opacity:1}5%{opacity:0;transform:translate3d(70vw,40vw,0) rotate(30deg)}100%{opacity:0;transform:translate3d(70vw,40vw,0) rotate(30deg)}}
+ body.logged #sky .shoot{display:none}
+ body.home #sky .shoot{display:block}
+ .app,#gate,#report,#adm,.greet{position:relative;z-index:1}
+ #top,.topbar{background:rgba(11,16,38,.78)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)!important;color:#F2F0FF}
+ #top .who,#top #hello{color:#F2F0FF}
+ #top .more>button{background:rgba(255,255,255,.12)!important;color:#F2F0FF!important}
+ .tabbar{background:rgba(11,16,38,.82)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(255,255,255,.08)!important}
+ .tabbar button{color:#C9CDF0!important}.tabbar button.on{color:#FFD98A!important}.tabbar button.on b{color:#FFD98A!important}
+ @supports not (backdrop-filter:blur(1px)){#top,.topbar,.tabbar{background:rgba(11,16,38,.95)!important}}
+ .page{background:#fff;box-shadow:0 8px 32px rgba(5,8,25,.35)!important;border-color:rgba(255,255,255,.06)!important}
+ .greet{background:rgba(255,255,255,.95)!important;color:#1B2350!important}.greet .bday{color:#8A5A00!important;border-color:#00000014!important}
+ .adm{background:#fff;border-radius:20px;padding:16px;box-shadow:0 8px 32px rgba(5,8,25,.35)}
+ #footNote,#footNote a{color:#C9CDF0!important}
+ #gate .gcard,#gate>div{position:relative;z-index:1}
+}
+@media (prefers-reduced-motion:reduce){#sky .s3,#sky .s4,#sky .shoot{animation:none!important}#sky .shoot{display:none!important}}
+body.lite #sky .s3,body.lite #sky .s4{animation:none}body.lite #sky .shoot{display:none!important}
+@media print{html,body,body.logged{background:#fff!important}#sky{display:none!important}.page{box-shadow:none!important}}
 </style></head>
 <body>
 <script>
@@ -1138,6 +1171,7 @@ function constName(){try{const M=window.__MAP;const id=M&&M.all[0]&&M.all[0].p&&
 function setConstName(v){try{const M=window.__MAP;const id=M&&M.all[0]&&M.all[0].p&&M.all[0].p.id;localStorage.setItem('yw_const_'+(id||'me'),String(v||'').slice(0,16));}catch(e){}}
 
 </script>
+<div id="sky" aria-hidden="true"><i class="glow"></i><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="shoot"></i></div>
 <style>
 .gate{max-width:640px;margin:48px auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
 .gate h1{font-family:'Noto Serif KR',serif;font-size:28px;margin:0 0 4px}.gate .sub{color:var(--mute);margin-bottom:16px;font-size:14px}
@@ -1374,7 +1408,7 @@ async function doUid(){const u=$('uNew').value.trim();if(!/^[a-z0-9_]{4,20}$/.te
  try{const v=await run('setUid',S.token,u);me.uid=v;closeM('mUid');uidMenu();toast('아이디 '+v+' 를 만들었어요. 다음부터 아이디로도 들어올 수 있어요.');}catch(e){$('uMsg').textContent=e.message||String(e);}}
 function uidHint(el){const raw=el.value;const had=/[^a-zA-Z0-9_]/.test(raw);el.value=raw.toLowerCase().replace(/[^a-z0-9_]/g,'');const n=el.value.length;const m=$('rMsg');m.className='msg info';m.textContent=had?'아이디는 영어·숫자만 돼요. 자판을 영어(한/영)로 바꿔 주세요.':(n<4?'아이디 '+n+'자 · 4자 이상 필요해요':(/^01\d{8,9}$/.test(el.value)?'전화번호 말고 다른 아이디를 추천해요.':'좋아요! 아이디 '+n+'자'));}
 function mSec(b){const s=b.parentElement,on=!s.classList.contains('open');document.querySelectorAll('#menu .msec').forEach(x=>{x.classList.remove('open');x.querySelector('.mlab').setAttribute('aria-expanded','false');});if(on){s.classList.add('open');b.setAttribute('aria-expanded','true');}}
-function setFont(n){try{rawUi();}catch(e){}document.body.classList.toggle('bigtext',n===1);document.body.classList.toggle('bigtext2',n===2);try{localStorage.setItem('yw_big',String(n));}catch(e){}document.querySelectorAll('.fsz button').forEach(b=>b.classList.toggle('on',+b.dataset.f===n));}
+function setFont(n){try{if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=2)document.body.classList.add('lite');}catch(e){}try{rawUi();}catch(e){}document.body.classList.toggle('bigtext',n===1);document.body.classList.toggle('bigtext2',n===2);try{localStorage.setItem('yw_big',String(n));}catch(e){}document.querySelectorAll('.fsz button').forEach(b=>b.classList.toggle('on',+b.dataset.f===n));}
 function toggleBig(){setFont(document.body.classList.contains('bigtext')||document.body.classList.contains('bigtext2')?0:1);return;const on=!document.body.classList.contains('bigtext');document.body.classList.toggle('bigtext',on);localStorage.setItem('yw_big',on?'1':'0');$('bBig').textContent=on?'글씨 크게 ✓ (누르면 원래대로)':'글씨 크게';$('menu').classList.remove('open');}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const open=[...document.querySelectorAll('.modal')].filter(m=>m.style.display==='flex');if(open.length){open[open.length-1].style.display='none';return;}if(typeof closeSheet==='function')closeSheet();$('menu').classList.remove('open');});
 function a11y(){document.querySelectorAll('.modal').forEach(m=>{m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');});document.querySelectorAll('.msg').forEach(m=>m.setAttribute('aria-live','polite'));const t=$('toast');if(t){t.setAttribute('role','status');t.setAttribute('aria-live','polite');}const mb=document.querySelector('button[onclick*="classList.toggle(\'open\')"]');if(mb)mb.setAttribute('aria-label','더보기 메뉴');{const fz=+(localStorage.getItem('yw_big')||0);setFont(fz>2?0:fz);if(!localStorage.getItem('yw_fztip')){setTimeout(()=>{if(S.mode){toast('글씨가 작으면 오른쪽 위 ⋯ 에서 키울 수 있어요');try{localStorage.setItem('yw_fztip','1');}catch(e){}}},4000);}}}
