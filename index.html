@@ -510,6 +510,14 @@ details.lfold[open] .lfch{background:#fff!important;color:var(--pt)!important;bo
 
 .invintro{margin:10px 0;padding:14px;border-radius:14px;background:linear-gradient(135deg,#1B2350,#3A2C8F);color:#E5E2FF}.invintro b{color:#FFE7A8;font-size:16px}.invintro p{margin:6px 0 0;font-size:14.5px;line-height:1.65}.invintro p b{font-size:inherit}
 details.invmore{margin:8px 0;border:1px solid #E3DEF5;border-radius:12px;padding:8px 12px}details.invmore>summary{cursor:pointer;font-weight:700;color:#5B4BC4;font-size:14px}
+
+/* v58 월별 막대 날씨 색 */
+.mo em{font-size:16px!important;font-weight:900!important}
+.mo .mwd{display:block;font-style:normal;font-size:11.5px!important;font-weight:800;margin-top:-2px}
+.mb i{width:16px!important;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.mo{border-radius:12px}
+.mo.best{background:#FFF8E6!important}
+@media screen{.page{min-height:0!important}}
 </style></head>
 <body>
 <script>
@@ -1125,7 +1133,7 @@ function yearPage(r,ctx){const ds=r.pil.day[0];
  const F=yDetail(focus), T=yDetail(thisY);
  const months=monthsOfYear(focus.y).map(m=>({...m,sc:monthScore(r,focus.y,m)}));
  const mmax=Math.max(...months.map(m=>m.sc)), mmin=Math.min(...months.map(m=>m.sc));
- const mcol=v=>v>=85?'#4A3BB5':v>=80?'#6F60D8':v>=75?'#9C91E6':'#C9C2F0';const mh=v=>Math.round(28+(mmax===mmin?50:(v-mmin)/(mmax-mmin)*72));const mcells=months.map(m=>`<div class="mo ${m.sc===mmax?'best':''} ${m.sc===mmin?'worst':''}"><small>${m.label}</small><b>${gz(m.s,m.b)}</b><div class="mb"><i style="height:${mh(m.sc)}%;background:${mcol(DS(m.sc))}"></i></div><em>${m.sc===mmax?'★ ':''}${DS(m.sc)}</em><span>${TEN_EASY[tenGod(ds,m.s)]}</span></div>`).join('');
+ const mcol=v=>v>=90?'#F2B705':v>=85?'#F08A24':v>=80?'#1FA98E':v>=75?'#3D7BEA':v>=70?'#8C97AD':'#B9C0CE';const mtx=v=>v>=90?'#9A6B00':v>=85?'#B85A0C':v>=80?'#127A66':v>=75?'#2457B8':'#5A6275';const mwd=v=>v>=90?'눈부심':v>=85?'빛남':v>=80?'맑음':v>=75?'잔잔':v>=70?'구름':'쉼';const mh=v=>Math.round(28+(mmax===mmin?50:(v-mmin)/(mmax-mmin)*72));const mcells=months.map(m=>`<div class="mo ${m.sc===mmax?'best':''} ${m.sc===mmin?'worst':''}"><small>${m.label}</small><b>${gz(m.s,m.b)}</b><div class="mb"><i style="height:${mh(m.sc)}%;background:${mcol(DS(m.sc))}"></i></div><em style="color:${mtx(DS(m.sc))}">${m.sc===mmax?'★ ':''}${DS(m.sc)}</em><i class="mwd" style="color:${mtx(DS(m.sc))}">${mwd(DS(m.sc))}</i><span>${TEN_EASY[tenGod(ds,m.s)]}</span></div>`).join('');
  const ytable=yrs.map(Y=>{const d=yDetail(Y);return `<tr class="${Y===focus?'hl':''}"><td>${Y.y}</td><td>${gz(Y.s,Y.b)} ${gzk(Y.s,Y.b)}</td><td>${d.ts}/${d.tb}</td><td>${starStr(Y.sc)} ${DS(Y.sc)}</td><td>${Y.sc<50?'<b class="warn-t">조심</b> '+TEN_WARN[d.ts].split('. ')[0]:TEN[d.ts].luck.split('. ')[0]}.${Y.dwc?' <b>(대운 바뀌는 해)</b>':''}</td><td class="small">${Y.nt.filter(x=>!x.startsWith('대운이')).slice(0,4).join(', ')||'-'}</td></tr>`;}).join('');
  const keyFocus=`${focus.y}년 ${gzk(focus.s,focus.b)}년은 ${hon(r.p.name)}에게 천간 ${F.ts}, 지지 ${F.tb}의 해`;
  return `<section class="page" id="sec-year">${pageHead(r,`${thisY.y}~${focus.y}년 운세`,'올해 · 내년 · 달마다 운')}
@@ -1135,7 +1143,7 @@ function yearPage(r,ctx){const ds=r.pil.day[0];
  `${focus.y}년은 한마디로 "${({비견:'내 사람과 함께 뛰는 해',겁재:'승부를 거는 해',식신:'재능이 꽃피는 해',상관:'말과 아이디어로 판을 바꾸는 해',편재:'큰 기회가 오가는 해',정재:'차곡차곡 쌓는 해',편관:'책임이 커지고 단련되는 해',정관:'인정받고 자리 잡는 해',편인:'새로운 공부와 직관의 해',정인:'도움과 문서운의 해'})[F.ts]}"예요. 점수가 가장 좋은 달은 <b>${months.find(m=>m.sc===mmax).label}</b>, 조심할 달은 <b>${months.find(m=>m.sc===mmin).label}</b>이에요.`,
  `${focus.y}년엔 ${({비견:'혼자 가지 말고 같이 가세요. 사람이 길을 열어요.',겁재:'욕심 하나만 내려놓으면 큰 게 들어와요.',식신:'좋아하는 걸 하면 돈이 따라와요.',상관:'입이 복이자 화예요. 좋은 말만 골라 하세요.',편재:'문이 열려요. 다만 문턱에서 서두르지 마세요.',정재:'작은 약속을 지키면 큰 신뢰가 돌아와요.',편관:'버티면 감투가 와요. 몸부터 챙기세요.',정관:'바른 길로 가면 이름이 납니다.',편인:'첫 느낌을 믿으세요. 촉이 맞는 해예요.',정인:'윗사람 손을 잡으세요. 문서에 도장 찍을 일이 생겨요.'})[F.ts]}`,
  `좋은 달에 중요한 계약·발표·이동을 잡고, 조심할 달엔 큰 결정보다 정리와 휴식을 넣으세요.`)}
- <div class="card"><div class="ct">${focus.y}년 월별 운 흐름 <small>절기 기준 월(2월=입춘~)</small></div><div class="mlegend"><span><i style="background:#4A3BB5"></i>85↑ 아주 좋음</span><span><i style="background:#6F60D8"></i>80~84</span><span><i style="background:#9C91E6"></i>75~79</span><span><i style="background:#C9C2F0"></i>쉬어 가는 달</span><span class="g">★ 올해 가장 좋은 달</span></div><div class="months">${mcells}</div></div>
+ <div class="card"><div class="ct">${focus.y}년 월별 운 흐름 <small>절기 기준 월(2월=입춘~)</small></div><div class="mlegend"><span><i style="background:#F2B705"></i>눈부심 90↑</span><span><i style="background:#F08A24"></i>빛남 85↑</span><span><i style="background:#1FA98E"></i>맑음 80↑</span><span><i style="background:#3D7BEA"></i>잔잔 75↑</span><span><i style="background:#8C97AD"></i>구름 70↑</span><span><i style="background:#B9C0CE"></i>쉼</span><span class="g">★ 가장 좋은 달</span></div><div class="months">${mcells}</div></div>
  <div class="card"><div class="ct">앞으로 10년 세운표</div><table class="tbl small ytbl"><thead><tr><th>년도</th><th>간지</th><th>십성</th><th>운</th><th>키워드</th><th>내 사주와 부딪힘·합</th></tr></thead><tbody>${ytable}</tbody></table></div>
  </section>`;}
 
