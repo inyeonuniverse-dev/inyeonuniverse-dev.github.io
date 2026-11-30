@@ -494,6 +494,19 @@ details.lfold[open] .lfch{background:#fff!important;color:var(--pt)!important;bo
 .lkp{text-align:right}.lkp b{font-size:24px;color:#5B4BC4;margin-left:6px}.lkbadge{background:#FFF4D6;color:#7A5200;border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px}
 .lku{grid-column:1/-1;font-size:14px;color:#3A3F5C;background:#F6F3FF;border-radius:10px;padding:8px 10px}
 .lkbtn{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:space-between}.lkbtn select{padding:6px 8px;border-radius:10px;border:1px solid #D9D3F5}
+
+/* v57 그래프: 장식 없이, 값 따라 진하기 */
+.card.topic.t-seasons,.card.topic.t-calendar{background:#fff!important;border-top:1px solid #ECE6F7!important}
+.card.topic.t-seasons img.wm,.card.topic.t-calendar img.wm{display:none}
+.mb{position:relative;height:64px!important}.mb i{width:14px!important;border-radius:6px 6px 2px 2px!important}
+.mo.best .mb i,.mo.worst .mb i{background:inherit}
+.mo.best{background:#FFF8E6!important;box-shadow:0 0 0 1.5px #E0A82E inset;border-radius:12px}
+.mo.best em{color:#8A5A00;font-size:15px!important}
+.mo.worst em{color:#8A8FA3}
+.mtag{position:absolute;top:-4px;left:50%;transform:translate(-50%,-100%);font-size:11px!important;font-weight:800;color:#8A5A00;white-space:nowrap}
+.months{padding-top:14px}
+
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:4px 0 6px;font-size:12.5px;color:#5A5F73}.mlegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.mlegend .g{color:#8A5A00;font-weight:800}
 </style></head>
 <body>
 <script>
@@ -1088,14 +1101,14 @@ function sinsalPage(r){const names=[...new Set(r.sinsal.map(x=>x.name))];const o
 function luckPage(r,ctx){const now=ctx.year;const cur=r.dw.find(d=>now>=Math.floor(d.startYear)&&now<Math.floor(d.endYear))||r.dw[0];
  const pts=r.dw.map(d=>({d,sc:luckScore(r,d.s,d.b)}));
  const W=660,H=150; const x=i=>30+i*(W-60)/9, y=v=>H-20-(v-20)/80*(H-40);
- const svg=`<svg viewBox="0 0 ${W} ${H}" class="lchart"><line x1="20" x2="${W-20}" y1="${y(50)}" y2="${y(50)}" stroke="#bbb" stroke-dasharray="4 4"/><text x="${W-22}" y="${y(50)-4}" text-anchor="end" font-size="10" fill="#999">보통(50)</text><polyline fill="none" stroke="#6a5acd" stroke-width="2.5" points="${pts.map((p,i)=>x(i)+','+y(p.sc)).join(' ')}"/>${pts.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.sc)}" r="${p.d===cur?7:4}" fill="${p.d===cur?'#e04b3f':'#6a5acd'}"/><text x="${x(i)}" y="${y(p.sc)-10}" text-anchor="middle" font-size="11">${p.d===cur?'지금 ':''}${DS(p.sc)}</text><text x="${x(i)}" y="${H-4}" text-anchor="middle" font-size="11">${p.d.age}세</text>`).join('')}</svg>`;
+ const svg=`<svg viewBox="0 0 ${W} ${H}" class="lchart"><line x1="20" x2="${W-20}" y1="${y(50)}" y2="${y(50)}" stroke="#bbb" stroke-dasharray="4 4"/><polyline fill="none" stroke="#6a5acd" stroke-width="2.5" points="${pts.map((p,i)=>x(i)+','+y(p.sc)).join(' ')}"/>${pts.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.sc)}" r="${p.d===cur?8:4}" fill="${p.d===cur?'#E0A82E':'#6a5acd'}" ${p.d===cur?'stroke="#fff" stroke-width="3"':''}/><text x="${x(i)}" y="${y(p.sc)-12}" text-anchor="middle" font-size="${p.d===cur?13:11}" font-weight="${p.d===cur?800:500}" fill="${p.d===cur?'#8A5A00':'#3A3F5C'}">${p.d===cur?'지금 ':''}${DS(p.sc)}</text><text x="${x(i)}" y="${H-4}" text-anchor="middle" font-size="11">${p.d.age}세</text>`).join('')}</svg>`;
  const cells=pts.map(({d,sc})=>`<div class="dw ${d===cur?'cur':''}"><small>${d.age}세~</small>${stemCell(d.s)}${brCell(d.b)}<em>${tenGod(r.pil.day[0],d.s)}/${tenGodBr(r.pil.day[0],d.b)}</em><em>${unseong(r.pil.day[0],d.b)}</em><span class="yr">${Math.floor(d.startYear)}~</span></div>`).join('');
  const near=pts.filter(p=>p.d.startYear>=cur.startYear-10&&p.d.startYear<=cur.startYear+20);
  const det=near.map(({d,sc})=>{const ts=tenGod(r.pil.day[0],d.s), tb=tenGodBr(r.pil.day[0],d.b);const rd=brRel(d.b,r.pil.day[1]);
   return `<div class="card dwc ${d===cur?'curc':''}"><div class="ct">${d.age}세 ${gz(d.s,d.b)}(${gzk(d.s,d.b)}) 대운 <small>${Math.floor(d.startYear)}~${Math.floor(d.endYear)-1}년 · ${grade(sc)}${d===cur?' · 지금':''}</small></div>
   <p>${ts===tb?`<b>10년 내내 ${ts}(${TEN_EASY[ts]})</b> ${luckTxt(ts,sc,[r.yong,r.hee].includes(STE[d.s]))}`:`<b>앞 5년 ${ts}(${TEN_EASY[ts]})</b> ${luckTxt(ts,sc,[r.yong,r.hee].includes(STE[d.s]))} <b>뒤 5년 ${tb}(${TEN_EASY[tb]})</b> ${luckTxt(tb,sc)}`}${rd.length?` 일지와 ${rd.join(', ')} 관계라 ${rd.some(x=>x==='충')?'이사·이직·관계 변화가 생기기 쉬워요.':rd.some(x=>x.includes('합'))?((()=>{const hx=rd.find(x=>x.includes('합'));const he=EL.indexOf((hx.match(/\((.)\)/)||[])[1]);return (he===r.gi||he===r.gu)?'사람과 엮일 일이 늘지만, 합해서 생긴 기운은 나에게 버거울 수 있어 선을 지키면 좋아요.':'좋은 인연·협력이 들어오기 쉬워요.';})()):'잔잔한 마찰은 다듬는 과정으로 보세요.'}`:''}</p></div>`;}).join('');
  return `<section class="page">${pageHead(r,'대운 (10년마다 바뀌는 인생의 계절)',`대운수 ${r.dwNum} · ${r.fwd?'순행':'역행'}`)}
- <div class="card"><div class="ct">대운 점수 흐름 <small>용신·희신이 오면 상승, 기신·충이 오면 하락</small></div>${svg}</div>
+ <div class="card"><div class="ct">대운 점수 흐름 <small>점선은 보통(50) · 용신·희신이 오면 상승, 기신·충이 오면 하락</small></div>${svg}</div>
  <div class="dws">${cells}</div>
  ${det}
  ${voices(null,`대운은 10년마다 바뀌는 "인생의 계절"이에요. 지금 ${hon(r.p.name)}${josa(hon(r.p.name),'은','는')} <b>${gzk(cur.s,cur.b)} 대운</b>(${Math.floor(cur.startYear)}~${Math.floor(cur.endYear)-1}년)을 지나고 있어요.`,null,null)}
@@ -1109,7 +1122,7 @@ function yearPage(r,ctx){const ds=r.pil.day[0];
  const F=yDetail(focus), T=yDetail(thisY);
  const months=monthsOfYear(focus.y).map(m=>({...m,sc:monthScore(r,focus.y,m)}));
  const mmax=Math.max(...months.map(m=>m.sc)), mmin=Math.min(...months.map(m=>m.sc));
- const mcells=months.map(m=>`<div class="mo ${m.sc===mmax?'best':''} ${m.sc===mmin?'worst':''}"><small>${m.label}</small><b>${gz(m.s,m.b)}</b><div class="mb"><i style="height:${DS(m.sc)}%"></i></div><em>${DS(m.sc)}</em><span>${TEN_EASY[tenGod(ds,m.s)]}</span></div>`).join('');
+ const mcol=v=>v>=85?'#4A3BB5':v>=80?'#6F60D8':v>=75?'#9C91E6':'#C9C2F0';const mh=v=>Math.round(28+(mmax===mmin?50:(v-mmin)/(mmax-mmin)*72));const mcells=months.map(m=>`<div class="mo ${m.sc===mmax?'best':''} ${m.sc===mmin?'worst':''}"><small>${m.label}</small><b>${gz(m.s,m.b)}</b><div class="mb"><i style="height:${mh(m.sc)}%;background:${mcol(DS(m.sc))}"></i></div><em>${m.sc===mmax?'★ ':''}${DS(m.sc)}</em><span>${TEN_EASY[tenGod(ds,m.s)]}</span></div>`).join('');
  const ytable=yrs.map(Y=>{const d=yDetail(Y);return `<tr class="${Y===focus?'hl':''}"><td>${Y.y}</td><td>${gz(Y.s,Y.b)} ${gzk(Y.s,Y.b)}</td><td>${d.ts}/${d.tb}</td><td>${starStr(Y.sc)} ${DS(Y.sc)}</td><td>${Y.sc<50?'<b class="warn-t">조심</b> '+TEN_WARN[d.ts].split('. ')[0]:TEN[d.ts].luck.split('. ')[0]}.${Y.dwc?' <b>(대운 바뀌는 해)</b>':''}</td><td class="small">${Y.nt.filter(x=>!x.startsWith('대운이')).slice(0,4).join(', ')||'-'}</td></tr>`;}).join('');
  const keyFocus=`${focus.y}년 ${gzk(focus.s,focus.b)}년은 ${hon(r.p.name)}에게 천간 ${F.ts}, 지지 ${F.tb}의 해`;
  return `<section class="page" id="sec-year">${pageHead(r,`${thisY.y}~${focus.y}년 운세`,'올해 · 내년 · 달마다 운')}
@@ -1119,7 +1132,7 @@ function yearPage(r,ctx){const ds=r.pil.day[0];
  `${focus.y}년은 한마디로 "${({비견:'내 사람과 함께 뛰는 해',겁재:'승부를 거는 해',식신:'재능이 꽃피는 해',상관:'말과 아이디어로 판을 바꾸는 해',편재:'큰 기회가 오가는 해',정재:'차곡차곡 쌓는 해',편관:'책임이 커지고 단련되는 해',정관:'인정받고 자리 잡는 해',편인:'새로운 공부와 직관의 해',정인:'도움과 문서운의 해'})[F.ts]}"예요. 점수가 가장 좋은 달은 <b>${months.find(m=>m.sc===mmax).label}</b>, 조심할 달은 <b>${months.find(m=>m.sc===mmin).label}</b>이에요.`,
  `${focus.y}년엔 ${({비견:'혼자 가지 말고 같이 가세요. 사람이 길을 열어요.',겁재:'욕심 하나만 내려놓으면 큰 게 들어와요.',식신:'좋아하는 걸 하면 돈이 따라와요.',상관:'입이 복이자 화예요. 좋은 말만 골라 하세요.',편재:'문이 열려요. 다만 문턱에서 서두르지 마세요.',정재:'작은 약속을 지키면 큰 신뢰가 돌아와요.',편관:'버티면 감투가 와요. 몸부터 챙기세요.',정관:'바른 길로 가면 이름이 납니다.',편인:'첫 느낌을 믿으세요. 촉이 맞는 해예요.',정인:'윗사람 손을 잡으세요. 문서에 도장 찍을 일이 생겨요.'})[F.ts]}`,
  `좋은 달에 중요한 계약·발표·이동을 잡고, 조심할 달엔 큰 결정보다 정리와 휴식을 넣으세요.`)}
- <div class="card"><div class="ct">${focus.y}년 월별 운 흐름 <small>절기 기준 월(2월=입춘~) · 그달 글자에 그해 운과 대운 영향까지 합친 점수</small></div><div class="months">${mcells}</div></div>
+ <div class="card"><div class="ct">${focus.y}년 월별 운 흐름 <small>절기 기준 월(2월=입춘~)</small></div><div class="mlegend"><span><i style="background:#4A3BB5"></i>85↑ 아주 좋음</span><span><i style="background:#6F60D8"></i>80~84</span><span><i style="background:#9C91E6"></i>75~79</span><span><i style="background:#C9C2F0"></i>쉬어 가는 달</span><span class="g">★ 올해 가장 좋은 달</span></div><div class="months">${mcells}</div></div>
  <div class="card"><div class="ct">앞으로 10년 세운표</div><table class="tbl small ytbl"><thead><tr><th>년도</th><th>간지</th><th>십성</th><th>운</th><th>키워드</th><th>내 사주와 부딪힘·합</th></tr></thead><tbody>${ytable}</tbody></table></div>
  </section>`;}
 
