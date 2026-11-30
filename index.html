@@ -444,6 +444,23 @@ details.lfold[open] .lfch{background:#fff!important;color:var(--pt)!important;bo
 /* 별에게 묻기: 별의 한마디 강조 */
 .asksec.one p{font-family:'Noto Serif KR',serif;font-size:21px!important;line-height:1.5}
 .asksec.one h4::before{content:'✦ '}
+
+/* v54 */
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tchips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;font-size:13px;color:#E5E2FF;display:inline-flex;align-items:center;gap:5px}.tchips b{color:#FFE7A8}.tdot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tshare{margin-top:10px;background:rgba(255,217,138,.16)!important;color:#FFE7A8!important;border:1px solid rgba(255,217,138,.45)!important;border-radius:999px!important;padding:7px 14px!important;font-size:13.5px;font-weight:800}
+.cover h1.oneline{font-size:clamp(24px,6vw,34px);line-height:1.3}.cover h1.oneline span{display:inline!important;color:var(--sub);font-weight:700}
+.streak{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;margin:-6px auto 14px;color:#C9CDF0;font-size:13px;max-width:720px}
+.sdots{display:inline-flex;gap:5px}.sdots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18);display:inline-block}.sdots i.on{background:#FFD98A;box-shadow:0 0 8px #FFD98A99}
+#mapSvg text{paint-order:stroke;stroke:#0B1026;stroke-width:3px;stroke-linejoin:round}
+@media (max-width:820px){
+ .page table.rank tbody tr{background:#FBFAFF;border:1px solid #ECE6F7!important;border-radius:16px;margin:0 0 10px;padding:12px 14px!important}
+ .page table.rank tbody td:first-child{font-size:0!important}
+ .page table.rank tbody td:nth-child(2) b{font-size:18px}
+ .page table.rank tbody td:nth-child(6) b{font-size:26px;color:var(--pt)}
+}
+
+.today .tsc small{font-size:22px!important;margin-left:2px}
+.voices details.exd{padding:8px 12px!important}.voices details.exd>summary{padding:2px 0!important;margin:0!important;min-height:0!important;line-height:1.5}
 </style></head>
 <body>
 <script>
@@ -912,7 +929,7 @@ function coverPage(r,ctx){const I=ILGAN[r.pil.day[0]];const y=ELX[r.yong];
  return `<section class="page cover" id="sec-cover">
  <div class="cv-top"><div class="cv-badge">${ROPT.app?'✦ 인연우주':'사주 명식 리포트'}</div><div class="cv-date">${ctx.today}</div></div>
  ${todayCard(r,ctx)}
- <h1>${esc(r.p.name)}님의<span>사주 이야기</span></h1>${ROPT.app?universeTeaser(ctx):''}
+ <h1 class="oneline">${esc(r.p.name)}님의 <span>사주 이야기</span></h1>${ROPT.app?universeTeaser(ctx):''}
  <div class="cv-ilju"><div class="big${STE[r.pil.day[0]]===3?' metal':''}" style="background:${ELC[STE[r.pil.day[0]]]};color:${ELT[STE[r.pil.day[0]]]}">${ST[r.pil.day[0]]}${BR[r.pil.day[1]]}</div>
   <div><div class="k1">${ilju(r)} 일주</div><div class="k2">${I.img}의 기운을 타고난 사람</div><div class="kw">${I.kw.map(k=>`<span>#${k}</span>`).join('')}<span>#${({극신강:'에너지 폭발형',태강:'에너지 넘침',신강:'힘 있는 추진형',중화신강:'균형 잡힌 추진형',중화신약:'균형 잡힌 섬세형','중화(경계)':'딱 반반 균형형',신약:'섬세한 협력형',태약:'섬세한 팀플레이형',극약:'흐름을 타는 형'})[r.strength]}</span><span>#행운의 기운 ${EL[r.yong]}</span></div></div></div>
  <div class="cv-info"><div><b>생년월일</b>${r.Y}년 ${r.M}월 ${r.D}일 (양력) ${r.hasT?r.p.time:'시간 모름'}${typeof solarToLunar==='function'?(()=>{const l=solarToLunar(r.Y,r.M,r.D);return l?`<br><small style="color:var(--mute)">음력 ${l.y}년 ${l.m}월 ${l.d}일${l.leap?' (윤달)':''}</small>`:'';})():''}</div><div><b>성별</b>${r.p.gender==='M'?'남성':'여성'}</div><div><b>출생지</b>${esc(r.p.city||'서울')}${r.hasT?` (지역시 ${r.corrMin}분 보정 → ${r.solarStr.slice(11)})`:''}</div><div><b>절기</b>${r.prevTerm} 이후</div></div>
@@ -929,7 +946,7 @@ function todayCard(r,ctx){if(!ROPT.app)return '';const d=new Date();const kst=ne
  const jdn=Math.floor(Date.UTC(Y,M-1,D)/86400000+2440587.5+0.5);const di=(jdn+49)%60;const s=di%10,b=di%12;
  const nt=[];const sc=luckScore(r,s,b,{base:yearScore(r,Y),notes:nt});const tg=tenGod(r.pil.day[0],s);
  const best=todayStar(r,ctx.others||[]);
- return `<div class="today"><div class="th"><span>오늘의 운세</span><small>${M}월 ${D}일 · ${gzk(s,b)}일</small></div><div class="tb"><div class="tsc">${DS(sc)}<small>점</small></div><div>${starStr(sc)}<p>${(Y-r.Y)<20?YOUTH[tg]:luckTxt(tg,sc,[r.yong,r.hee].includes(STE[s]))}</p><p class="small">행운의 색 <b>${ELX[r.yong].color.split(',')[0]}</b> · 행운의 숫자 <b>${ELX[r.yong].num.split(',')[0]}</b>${best?` · 오늘 연락하면 좋은 사람 <b>${esc(best.o.p.name)}</b>`:''}</p></div></div></div>`;}
+ return `<div class="today"><div class="th"><span>오늘의 운세</span><small>${M}월 ${D}일 · ${gzk(s,b)}일</small></div><div class="tb"><div class="tsc">${DS(sc)}<small>점</small></div><div>${starStr(sc)}<p>${(Y-r.Y)<20?YOUTH[tg]:luckTxt(tg,sc,[r.yong,r.hee].includes(STE[s]))}</p><div class="tchips"><span><i class="tdot" style="background:${['#4E9F7A','#D0675B','#E0A82E','#C9CED8','#3E5BA9'][r.yong]}"></i>행운 색 <b>${ELX[r.yong].color.split(',')[0]}</b></span><span>행운 숫자 <b>${ELX[r.yong].num.split(',')[0]}</b></span>${best?`<span>오늘 연락할 별 <b>${esc(best.o.p.name)}</b></span>`:''}</div><button type="button" class="tshare noprint" onclick="shareToday()">✦ 오늘의 별 카드 공유</button></div></div></div>`;}
 function coverMore(r,ctx){const ds=r.pil.day[0];const cur=r.dw.find(d=>ctx.year>=Math.floor(d.startYear)&&ctx.year<Math.floor(d.endYear))||r.dw[0];
  const [ys,yb]=ganzhiOfYear(ctx.year+1); const ysc=yearScore(r,ctx.year+1); const csc=luckScore(r,cur.s,cur.b);
  const strip=['hour','day','month','year'].map(k=>{const v=r.pil[k];return `<div class="mcol"><small>${{hour:'시',day:'일',month:'월',year:'년'}[k]}</small>${v?stemCell(v[0])+brCell(v[1]):'<div class="ch unk">?</div><div class="ch unk">?</div>'}</div>`;}).join('');
@@ -1783,6 +1800,7 @@ function askAnswer(me,catId,other,seedExtra){const c=askCat(catId);if(!c)return 
 <div class="skybal" id="skyBal"></div><h3 class="skyh">별 조각 모으는 법</h3><div id="skyWays"></div>
 <div class="skysoon"><b>더 큰 별빛이 오고 있어요 <span>✦ 준비 중</span></b><p>별 조각을 더 담을 수 있는 길을 준비하고 있어요. 열리는 날, 이곳에서 가장 먼저 만나요.</p><small>웹사이트에서 먼저 열리고, 안드로이드 앱으로도 이어질 예정이에요. 아이폰은 웹사이트에서 함께할 수 있어요.</small></div>
 <p class="hint" style="margin-top:12px">별 조각은 무리하지 않고 모으는 만큼만 써요. 어린 친구는 보호자와 함께 이용해 주세요.</p></div></div>
+<div id="mToday" class="modal noprint"><div><div class="askhead"><h2 style="margin:0">오늘의 별 카드</h2><button class="linkbtn" onclick="closeM('mToday')">닫기</button></div><div id="todayImg" style="margin-top:10px"></div></div></div>
 <div id="mMe" class="modal noprint"><div><h2 style="margin-top:0">내 정보 고치기</h2><p class="hint">생일이나 태어난 시간을 고치면 내 사주와 궁합이 새로 계산돼요. 아이디와 비밀번호는 그대로예요.</p>
  <div class="two"><div class="fld"><label>이름</label><input id="mName" maxlength="20"></div><div class="fld"><label>성별</label><select id="mGender"><option value="M">남성</option><option value="F">여성</option></select></div></div>
  <div class="fld"><label>생일</label><div id="mDT"></div><div class="note">음력 생일이면 왼쪽에서 "음력"을 고르세요.</div></div>
@@ -1926,7 +1944,7 @@ function greetHtml(rec,others){const h=new Date().getHours();const nm=esc(String
  let g=fillN(pickDay(h<11?STORY.morning:h<18?STORY.day:STORY.night),nm);
  if(last&&(new Date(today)-new Date(last))/864e5>=14)g=fillN(pickDay(STORY.back),nm);
  const md=today.slice(5);const bd=(others||[]).filter(p=>p&&p.date&&p.date.slice(5)===md);
- return `<p class="greetline noprint">${g}</p>${bd.length?`<div class="greet bdayonly noprint"><div class="bday">오늘 생일인 행성이 있어요: <b>${bd.map(p=>esc(String(p.name))).join(', ')}</b>. 따뜻한 축하 한마디 건네 볼까요?</div></div>`:''}${askBarHtml()}`;}
+ return `<p class="greetline noprint">${g}</p>${bd.length?`<div class="greet bdayonly noprint"><div class="bday">오늘 생일인 행성이 있어요: <b>${bd.map(p=>esc(String(p.name))).join(', ')}</b>. 따뜻한 축하 한마디 건네 볼까요?</div></div>`:''}${askBarHtml()}${streakHtml()}`;}
 const LOADS=['별빛을 모으고 있어요','내 태양을 띄우고 있어요','새 궤도를 그리고 있어요','두 별 사이를 살피고 있어요'];
 function loading(id){const m=$(id);if(!m)return;m.className='msg ok';m.textContent=pickDay(STORY.loads,Math.floor(Math.random()*8))+'...';}
 function onboard(){if(localStorage.getItem('yw_onb'))return;localStorage.setItem('yw_onb','1');$('mOnb').style.display='flex';onbGo(0);}
@@ -2074,6 +2092,27 @@ function liteFold(){if(isDeep())return;const R=$('report');if(!R)return;const pa
   else if(p.id==='sec-dict')foldEls(kids,'용어 사전 펼치기 ▾');});}
 function toggleDeep(){const on=!isDeep();try{localStorage.setItem('yw_deep',on?'1':'0');}catch(e){}deepUi();$('menu').classList.remove('open');const me=S.recs&&S.recs[0];if(me)show(me,S.mode==='admin'&&window.__ALLMODE?S.list.filter(x=>x.id!==me.id).concat(me.partners||[]):(me.partners||[]));toast(on?'자세히 보기 모드: 근거 표와 전문 설명을 모두 펼쳐 보여요.':'가볍게 보기: 해석 위주로 보여 드려요.');}
 function deepUi(){const b=$('bDeep');if(b)b.innerHTML=(isDeep()?'자세히 보기 모드 ✓':'자세히 보기 모드')+' <small class="hint" style="display:block;font-size:11.5px">'+(isDeep()?'근거 표까지 모두 펼쳐져 있어요':'사주를 잘 아시나요? 근거 표까지 다 펼쳐요')+'</small>';}
+
+// ===== 오늘의 별 카드 공유 =====
+function wrapTxt(c,t,x,y,maxW,lh){const words=String(t).split('');let line='',yy=y;for(const ch of words){const test=line+ch;if(c.measureText(test).width>maxW&&line){c.fillText(line,x,yy);line=ch;yy+=lh;}else line=test;}if(line)c.fillText(line,x,yy);return yy;}
+function todayPng(){const T=document.querySelector('.today');if(!T)return null;const sc=(T.querySelector('.tsc')||{}).textContent||'';const num=sc.replace(/[^0-9]/g,'');const line=((T.querySelector('.tb p')||{}).textContent||'').trim();const date=((T.querySelector('.th small')||{}).textContent||'').trim();const chips=[...T.querySelectorAll('.tchips span')].map(s=>s.textContent.trim());
+ const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0B1026');bg.addColorStop(.55,'#1A1F4D');bg.addColorStop(1,'#2A2466');c.fillStyle=bg;c.fillRect(0,0,W,H);
+ for(let s=0;s<180;s++){c.globalAlpha=.15+(s%6)*.12;c.fillStyle='#fff';c.beginPath();c.arc((s*263)%W,(s*149+s*s*7)%H,(s%3)*.9+.7,0,7);c.fill();}c.globalAlpha=1;
+ c.textAlign='center';c.fillStyle='#FFD98A';c.font='800 36px sans-serif';c.fillText('✦ 인연우주 · 오늘의 별',W/2,150);c.fillStyle='#C9CDF0';c.font='500 34px sans-serif';c.fillText(date,W/2,205);
+ const g=c.createRadialGradient(W/2,470,20,W/2,470,230);g.addColorStop(0,'rgba(255,217,138,.35)');g.addColorStop(1,'rgba(255,217,138,0)');c.fillStyle=g;c.beginPath();c.arc(W/2,470,230,0,7);c.fill();
+ c.fillStyle='#fff';c.font='900 200px serif';c.fillText(num,W/2,540);c.font='700 48px sans-serif';c.fillStyle='#FFD98A';c.fillText('점',W/2+ (num.length>1?150:90),540);
+ const dn=+num||0;const n=dn>=90?5:dn>=80?4:dn>=70?3:2;c.font='60px sans-serif';c.fillStyle='#FFD98A';c.fillText('★'.repeat(n)+'☆'.repeat(5-n),W/2,650);
+ c.fillStyle='#F2F0FF';c.font='600 42px sans-serif';const ly=wrapTxt(c,line,W/2,770,860,64);
+ c.font='600 34px sans-serif';let cy=ly+110;chips.forEach(t=>{const w=c.measureText(t).width+60;c.fillStyle='rgba(255,255,255,.1)';const x=W/2-w/2;c.beginPath();c.roundRect?c.roundRect(x,cy-46,w,66,33):c.rect(x,cy-46,w,66);c.fill();c.fillStyle='#FFE7A8';c.fillText(t,W/2,cy);cy+=86;});
+ c.fillStyle='rgba(255,255,255,.85)';c.font='500 34px sans-serif';c.fillText('내 사주로 보는 오늘의 하늘',W/2,1210);c.fillStyle='#FFD98A';c.font='700 32px sans-serif';c.fillText('inyeonuniverse-dev.github.io',W/2,1270);return cv;}
+async function shareToday(){const cv=todayPng();if(!cv)return;const url=cv.toDataURL('image/png');if(window.InyeonApp&&InyeonApp.saveImage){InyeonApp.saveImage(url.split(',')[1]);return;}
+ try{const blob=await (await fetch(url)).blob();const f=new File([blob],'inyeon-today.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'오늘의 별'});return;}}catch(e){}
+ $('todayImg').innerHTML='<img alt="오늘의 별 카드" src="'+url+'" style="width:100%;border-radius:14px"><a class="pri big" style="display:block;text-align:center;margin-top:8px;padding:12px;border-radius:12px;background:#5B4BDB;color:#fff;text-decoration:none" download="inyeon-today.png" href="'+url+'">그림 저장하기</a><p class="hint">저장이 안 되면 그림을 길게 눌러 저장해 주세요.</p>';$('mToday').style.display='flex';}
+// ===== 7일 별자리 잇기 (방문 기록은 이 기기에만) =====
+function visitStreak(){const td=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);let v=[];try{v=JSON.parse(localStorage.getItem('yw_visits')||'[]');}catch(e){}if(!v.includes(td))v.push(td);v=v.slice(-30);try{localStorage.setItem('yw_visits',JSON.stringify(v));}catch(e){}
+ let n=0;let d=new Date(td+'T00:00:00Z');while(v.includes(d.toISOString().slice(0,10))){n++;d=new Date(d.getTime()-864e5);}return n;}
+function streakHtml(){const n=visitStreak();const k=((n-1)%7)+1;const done=n>0&&n%7===0;const dots=[...Array(7)].map((_,i)=>'<i class="'+(i<k?'on':'')+'"></i>').join('');
+ return '<div class="streak noprint"><span class="sdots">'+dots+'</span><span>'+(done?'이번 주 별자리 완성 ✦ '+(n/7>1?(n/7)+'번째':'')+' 축하해요!':'연속 '+n+'일째 · 별 '+k+'/7 이으면 별자리 완성')+'</span></div>';}
 </script>
 
 </body></html>
