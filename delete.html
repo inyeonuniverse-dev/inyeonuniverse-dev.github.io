@@ -1,0 +1,20 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>인연우주 계정 삭제</title><meta name="theme-color" content="#16163F"></head><body><style>body{margin:0;background:#FAF6EE;color:#1d1b2e;font-family:-apple-system,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;line-height:1.75;word-break:keep-all}main{max-width:720px;margin:0 auto;padding:22px 18px 60px}h1{font-size:24px;margin:8px 0 4px;color:#1B2350}h2{font-size:17px;margin:26px 0 6px;color:#1B2350}p,li{font-size:15px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #e6e3f0;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f3f1fb}a{color:#5B4BDB}.muted{color:#6b6880;font-size:13px}.box{background:#fff;border:1px solid #efe7d8;border-radius:14px;padding:14px 16px;margin:12px 0}nav a{margin-right:12px}</style><main><nav class="muted"><a href="https://inyeonuniverse-dev.github.io/" >인연우주 열기</a><a href="https://inyeonuniverse-dev.github.io/terms.html" >이용약관</a><a href="https://inyeonuniverse-dev.github.io/privacy.html" >개인정보처리방침</a><a href="https://inyeonuniverse-dev.github.io/dict.html" >사주 용어 사전</a></nav>
+<h1>인연우주 계정 삭제</h1>
+<div class="box"><b>앱에서 지우기</b><ol><li>인연우주에 로그인해요.</li><li>오른쪽 위 ⋯ 메뉴 → <b>계정 삭제</b>를 눌러요.</li><li>두 번 확인하고 비밀번호를 넣으면 바로 지워져요.</li></ol></div>
+<div class="box"><b>여기서 바로 지우기</b><p class="muted">앱이 없어도 아이디(또는 이름)와 비밀번호로 바로 지울 수 있어요.</p>
+<p><label>아이디 또는 이름<br><input id="dI" style="width:100%;padding:10px;font-size:16px;border:1px solid #d9d4e8;border-radius:10px"></label></p>
+<p><label>비밀번호<br><input id="dP" type="password" style="width:100%;padding:10px;font-size:16px;border:1px solid #d9d4e8;border-radius:10px"></label></p>
+<p id="dDw" style="display:none"><label>생일(같은 이름이 있어 확인해요)<br><input id="dD" type="date" style="padding:10px;font-size:16px;border:1px solid #d9d4e8;border-radius:10px"></label></p>
+<p><label><input type="checkbox" id="dC"> 내 사주 기록, 아이디·비밀번호, 궁합 볼 사람들이 모두 지워지고 되돌릴 수 없다는 것을 확인했어요.</label></p>
+<p><button id="dB" style="background:#c0392b;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:700">영구 삭제</button> <span id="dM" style="margin-left:8px"></span></p></div>
+<h2>지워지는 것</h2><p>내 사주 기록(이름·생일·태어난 시간과 곳), 아이디·비밀번호·찾기 질문, 내가 넣은 궁합 볼 사람들 정보가 모두 즉시 지워집니다. 따로 남겨 두는 정보는 없습니다.</p>
+<h2>로그인이 안 될 때</h2><p>앱 첫 화면의 <b>계정 찾기</b>로 비밀번호를 새로 정한 뒤 지우거나, <a href="mailto:inyeonuniverse@gmail.com">inyeonuniverse@gmail.com</a>으로 아이디와 찾기 질문의 정답을 적어 보내 주세요.</p>
+<script>
+document.getElementById('dB').onclick=function(){var m=document.getElementById('dM');m.style.color='#c0392b';
+ if(!document.getElementById('dC').checked){m.textContent='확인란을 눌러 주세요.';return;}
+ var i=document.getElementById('dI').value,p=document.getElementById('dP').value,d=document.getElementById('dD').value;
+ if(!i||!p){m.textContent='아이디(또는 이름)와 비밀번호를 넣어 주세요.';return;}
+ m.style.color='#6b6880';m.textContent='지우는 중...';
+ fetch(['https:','','script.goo'+'gle.com','macros','s','AKfycbzegNx8IKVqTxgsGo4tfPTivwESSi5UUCc2IJJh7YYjnI17FOCrGiA5CRN_B032qkPq','ex'+'ec'].join('/'),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'webDelete',args:[i,p,d]})}).then(function(x){return x.json();}).then(function(j){if(!j.ok)throw new Error(j.error);var r=j.data;if(r&&r.need==='date'){document.getElementById('dDw').style.display='block';m.textContent='같은 이름이 있어요. 생일을 넣고 다시 눌러 주세요.';return;}
+  m.style.color='#1F7A4D';m.textContent='지웠어요. 그동안 함께해 주셔서 고마웠어요.';document.getElementById('dB').disabled=true;}).catch(function(e){m.style.color='#c0392b';m.textContent=String((e&&e.message)||e).replace(/^(Error|Exception|예외):\s*/,'');});};
+</script></main></body></html>
