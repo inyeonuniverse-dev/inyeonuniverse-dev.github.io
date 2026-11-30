@@ -354,6 +354,20 @@ details.lfold[open]>summary{border-bottom:1px solid #ECE6F7;margin-bottom:8px}
 .lfnote{margin:0 0 8px;font-size:12.5px;color:#8A86A0}
 .page .phead+details.lfold{margin-top:6px}
 @media print{details.lfold{border:0;padding:0;background:none}details.lfold>summary,.lfnote{display:none}}
+
+/* v50 접힘 버튼 강조 */
+details.lfold{background:linear-gradient(135deg,#1B2350,#3A2C8F)!important;border:0!important;padding:0!important;border-radius:16px!important;box-shadow:0 6px 18px rgba(27,35,80,.25);overflow:hidden}
+details.lfold>summary{display:flex!important;align-items:center;gap:12px;padding:14px 16px!important;color:#fff!important}
+details.lfold .lfic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,217,138,.18);color:#FFD98A;font-size:16px}
+details.lfold .lft{flex:1;min-width:0}details.lfold .lft b{display:block;font-size:15.5px;color:#fff}details.lfold .lft small{display:block;font-size:12.5px;color:#C9CDF0;font-weight:500;margin-top:2px}
+details.lfold .lfch{flex:none;font-size:13px;font-weight:800;color:#1B2350;background:#FFD98A;border-radius:999px;padding:6px 12px}
+details.lfold[open] .lfch{background:#fff}details.lfold[open] .lfch::after{content:''}
+details.lfold[open]>summary{border-bottom:0!important;margin:0!important}
+details.lfold[open]{background:#F7F5FF!important;box-shadow:none}
+details.lfold[open]>summary{background:linear-gradient(135deg,#1B2350,#3A2C8F)}
+details.lfold>*:not(summary){margin-left:14px;margin-right:14px}
+details.lfold[open]>*:last-child{margin-bottom:14px}
+details.lfold>summary:hover .lfch{filter:brightness(1.05)}
 </style></head>
 <body>
 <script>
@@ -1970,7 +1984,7 @@ async function askPlanetHint(){try{await askLoad();const pc=Math.min(((S.recs&&S
 // ===== 가볍게 보기: 해석은 앞에, 근거 표·전문 설명은 접어 두기 =====
 function openAllFolds(){document.querySelectorAll('details.lfold').forEach(d=>d.open=true);}window.addEventListener('beforeprint',openAllFolds);
 function isDeep(){try{return localStorage.getItem('yw_deep')==='1';}catch(e){return false;}}
-function foldEls(els,label,open){els=els.filter(Boolean);if(!els.length)return;const d=document.createElement('details');d.className='lfold';if(open)d.open=true;d.innerHTML='<summary>'+label+'</summary><p class="lfnote">읽지 않아도 괜찮아요. 궁금한 분만 펼쳐 보세요.</p>';els[0].before(d);els.forEach(e=>d.appendChild(e));}
+function foldEls(els,label,open){els=els.filter(Boolean);if(!els.length)return;const d=document.createElement('details');d.className='lfold';if(open)d.open=true;const lb=label.replace(/\s*▾\s*$/,'');d.innerHTML='<summary><span class="lfic" aria-hidden="true">✦</span><span class="lft"><b>'+lb+'</b><small>궁금할 때만 펼쳐 보세요</small></span><span class="lfch" aria-hidden="true">펼치기</span></summary>';els[0].before(d);els.forEach(e=>d.appendChild(e));d.addEventListener('toggle',()=>{const c=d.querySelector('.lfch');if(c)c.textContent=d.open?'접기':'펼치기';});}
 function liteFold(){if(isDeep())return;const R=$('report');if(!R)return;const pages=[...R.querySelectorAll('section.page')];const ht=p=>((p.querySelector('.phead')||{}).textContent||'');
  const cov=$('sec-cover');if(cov)foldEls([cov.querySelector('.cv-info'),cov.querySelector('.cv-more')],'생년월일·사주 기둥 자세히 ▾');
  pages.forEach(p=>{const t=ht(p);const kids=[...p.children].filter(c=>!c.classList.contains('phead'));
