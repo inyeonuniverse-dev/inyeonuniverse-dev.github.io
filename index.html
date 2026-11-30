@@ -2031,7 +2031,7 @@ function liteFold(){if(isDeep())return;const R=$('report');if(!R)return;const pa
   if(t.includes('만세력')){const g=[...p.querySelectorAll(':scope > .grid2')];foldEls([p.querySelector(':scope > .howto'),g[1],p.querySelector(':scope > .card'),p.querySelector(':scope > .voices')],'표 읽는 법·신강약·합충 풀이 ▾');}
   else if(t.includes('타고난 성격'))foldEls([...p.querySelectorAll(':scope > .card')],'더 깊이 읽기 · 글자 구성과 인생 4막 ▾');
   else if(t.includes('분야별 풀이'))foldEls([p.querySelector(':scope > .card.mt')],'개운법 가이드 보기 ▾');
-  else if(t.includes('신살'))foldEls(kids,'타고난 별 표식 자세히 보기 ▾');
+  else if(t.includes('신살')){const i=kids.findIndex(c=>c.classList.contains('ct'));foldEls(i>=0?kids.slice(i):[],'12운성·12신살 자리별 풀이 보기 ▾');}
   else if(t.includes('대운'))foldEls([...p.querySelectorAll(':scope > .dwc:not(.curc)')],'다른 10년 풀이도 보기 ▾');
   else if(p.id==='sec-year'){const cs=[...p.querySelectorAll(':scope > .card')];foldEls(cs.filter(c=>/10년 세운표/.test(c.textContent)),'앞으로 10년 운세 표 보기 ▾');}
   else if(t.includes('사람들끼리'))foldEls(kids,'넣은 사람들끼리 궁합 보기 ▾');
