@@ -308,6 +308,43 @@ body.rawon.logged .rawband{display:flex}
 @media (prefers-reduced-motion:reduce){#sky .s3,#sky .s4,#sky .shoot{animation:none!important}#sky .shoot{display:none!important}}
 body.lite #sky .s3,body.lite #sky .s4{animation:none}body.lite #sky .shoot{display:none!important}
 @media print{html,body,body.logged{background:#fff!important}#sky{display:none!important}.page{box-shadow:none!important}}
+
+/* v48 별에게 묻기 */
+.greetline{margin:14px 12px 6px;color:#C9CDF0;font-size:14px;text-align:center;position:relative;z-index:1}
+.greet.bdayonly{padding:10px 14px}
+.askbar{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin:0 8px 14px;padding:13px 14px;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 8px 28px rgba(5,8,25,.35),0 0 0 1px rgba(255,217,138,.35);cursor:pointer;max-width:720px}
+@media (min-width:821px){.askbar{margin:0 auto 18px}}
+.askbar .askmg{font-size:18px}.askbar .asktx{flex:1;min-width:0;color:#6b6880;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.askbar .asktx b{color:#1B2350}
+#askPh{transition:opacity .25s}
+.askbadge{flex:none;font-size:12px;font-weight:800;color:#7A5200;background:#FFF1CC;border-radius:999px;padding:4px 10px}
+.starchip{background:rgba(255,217,138,.14)!important;color:#FFD98A!important;border:1px solid rgba(255,217,138,.45)!important;border-radius:999px!important;padding:6px 12px!important;font-weight:800;font-size:14px;position:relative;margin-right:6px}
+.starchip.zero{animation:breathe 3s ease-in-out infinite}.starchip .dot{position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:#FFD98A}
+@keyframes breathe{0%,100%{opacity:.6}50%{opacity:1}}
+#mAsk .askbox,#mSky .skybox{max-width:520px;width:100%;max-height:92vh;overflow-y:auto;border-radius:22px}
+.askhead{display:flex;justify-content:space-between;align-items:center}.askhead h2{margin:0}
+#askIn{width:100%;box-sizing:border-box;font-size:16px;padding:14px;border-radius:14px;border:1px solid #D9D4E8;margin-top:6px}
+.askchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.askchips .chip{border:1px solid #E3DEEF;background:#FAF8FF;border-radius:999px;padding:7px 12px;font-size:14px;min-height:38px}.askchips .chip.on{background:#1B2350;color:#FFD98A;border-color:#1B2350}
+.askcard{background:#fff;border:1px solid #ECE6F7;border-radius:18px;padding:16px;margin-top:8px;animation:askup .6s ease-out}
+@keyframes askup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.askhd{display:flex;align-items:center;gap:8px;font-size:17px;margin-bottom:6px}.askic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#1B2350;color:#FFD98A}
+.asksec{padding:10px 0;border-top:1px solid #F1EDF8}.asksec h4{margin:0 0 4px;font-size:13px;color:#5B4BD6;letter-spacing:.3px}.asksec p{margin:0;font-size:16px;line-height:1.7;color:#22203A}
+.asksec.one p{font-size:18px;font-weight:800;color:#1B2350}.askstar{display:inline-block;margin-left:4px}
+.asknote{margin:10px 0 0;font-size:13px;color:#6b6880}.askfree{margin:6px 2px;font-size:13.5px;color:#5B4BD6;font-weight:700}.askexp{margin:6px 2px;padding:10px 12px;border-radius:12px;background:#FFF6E5;color:#7A5200;font-size:14px}
+.askcard.safe p{font-size:16px;line-height:1.7}
+.askafter{flex-wrap:wrap}
+.askfall{position:relative;height:0}.askfall i{position:absolute;left:50%;top:-40px;width:6px;height:6px;border-radius:50%;background:#FFD98A;box-shadow:0 0 18px 6px #FFD98A99;animation:fall 1.2s ease-in forwards}
+@keyframes fall{0%{transform:translate(-50%,-60px);opacity:0}30%{opacity:1}80%{transform:translate(-50%,40px);opacity:1}100%{transform:translate(-50%,40px) scale(6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.askfall{display:none}.askcard{animation:none}}
+.askneed{text-align:center;padding:18px 6px}.askneed p{color:#6b6880}
+.skybox{background:linear-gradient(180deg,#151B3D,#232A5C)!important;color:#F2F0FF}.skybox .askhead h2{color:#fff}.skybox .linkbtn{color:#C9CDF0!important}
+.skybal{text-align:center;padding:16px 8px 10px}.skybal b{display:block;font-size:18px}.skybal small{display:block;color:#C9CDF0;margin-top:4px}
+.skybig{font-size:44px;color:#FFD98A;text-shadow:0 0 24px #FFD98A88;line-height:1}
+.skyh{font-size:14px;color:#C9CDF0;margin:14px 0 6px}
+.skyrow{display:block;width:100%;text-align:left;margin:6px 0;padding:14px!important;border-radius:14px!important;background:rgba(255,217,138,.12)!important;color:#FFE7A8!important;border:1px solid rgba(255,217,138,.35)!important;font-weight:700;font-size:15px}
+.skyrow.done{background:rgba(255,255,255,.06)!important;color:#C9CDF0!important;border-color:rgba(255,255,255,.12)!important}
+.skysoon{margin-top:14px;padding:14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25)}.skysoon b{display:block;color:#fff}.skysoon b span{font-size:12px;color:#FFD98A;margin-left:6px}.skysoon p{margin:6px 0;color:#D9DBF0;font-size:14.5px}.skysoon small{color:#AEB2D0}
+.skybox .hint{color:#AEB2D0!important}
+#askNeed .skybig{margin-bottom:6px}
 </style></head>
 <body>
 <script>
@@ -1011,7 +1048,7 @@ function relationPages(me,others,ctx){if(!others.length)return '';
   </section>`+(ROPT.app?'</details>':'');}).join('');
  return head+cards;}
 
-function buildReport(main,others,ctx){ROPT.app=!!ctx.app;const r=calc(main);const os=(others||[]).map(calc);ctx.others=os;
+function buildReport(main,others,ctx){ROPT.app=!!ctx.app;const r=calc(main);const os=(others||[]).map(calc);ctx.others=os;window.__ASKME={me:r,os:os};
  return coverPage(r,ctx)+glossaryPage(r,ctx)+chartPage(r)+personalityPage(r)+lifePage(r)+sinsalPage(r)+luckPage(r,ctx)+yearPage(r,ctx)+mapPage(r,os,ctx)+relationPages(r,os,ctx)+pairsPage(r,os,ctx)+dictPage(r,ctx);}
 
 // ==== v22 교체분 ====
@@ -1170,6 +1207,369 @@ function todayStar(me,os){if(!os||!os.length)return null;const sc=os.map((o,i)=>
 function constName(){try{const M=window.__MAP;const id=M&&M.all[0]&&M.all[0].p&&M.all[0].p.id;return localStorage.getItem('yw_const_'+(id||'me'))||'';}catch(e){return '';}}
 function setConstName(v){try{const M=window.__MAP;const id=M&&M.all[0]&&M.all[0].p&&M.all[0].p.id;localStorage.setItem('yw_const_'+(id||'me'),String(v||'').slice(0,16));}catch(e){}}
 
+const ASKT = {
+  cats: [
+    { id: "love", label: "연애운", icon: "♡", kw: ["연애", "사랑", "애인", "남친", "여친", "남자친구", "여자친구", "솔로", "연애운", "만남", "소개팅", "연인", "모솔", "데이트", "연얘"], focus: "partner", person: false, ph: "요즘 연애운은 어때?" },
+    { id: "reunion", label: "재회", icon: "☽", kw: ["재회", "다시 만날", "헤어진", "헤어졌", "전남친", "전여친", "전애인", "구남친", "구여친", "이별", "재결합", "연락올까", "돌아올까", "잊을수", "잊을 수"], focus: "partner", person: false, ph: "헤어진 사람과 다시 만날 수 있을까?" },
+    { id: "crush", label: "썸·고백", icon: "✧", kw: ["썸", "고백", "짝사랑", "좋아하는 사람", "호감", "썸남", "썸녀", "고백할까", "플러팅", "관심 있", "좋아하는데", "짝남", "짝녀", "고빽"], focus: "expr", person: false, ph: "좋아하는 사람한테 고백해도 될까?" },
+    { id: "marriage", label: "결혼", icon: "◇", kw: ["결혼", "결혼운", "혼인", "배우자", "남편", "아내", "신랑", "신부", "상견례", "프러포즈", "프로포즈", "청혼", "웨딩", "결혼할까", "갤혼"], focus: "partner", person: false, ph: "내년에 결혼해도 괜찮을까?" },
+    { id: "compat", label: "궁합", icon: "⇄", kw: ["궁합", "잘맞", "잘 맞", "맞을까", "케미", "상성", "우리 사이", "둘이", "궁햡", "찰떡", "어울리", "궁합운"], focus: "none", person: true, ph: "나랑 이 사람, 잘 맞을까?" },
+    { id: "jobchange", label: "이직·퇴사", icon: "↗", kw: ["이직", "퇴사", "사표", "회사 그만", "직장 옮", "이직할까", "퇴사할까", "전직", "그만둘까", "이직운", "퇴직", "회사 때려", "이칙", "퇴사각"], focus: "career", person: false, ph: "지금 이직해도 될까?" },
+    { id: "job", label: "취업", icon: "☆", kw: ["취업", "취직", "면접", "입사", "서류", "채용", "공채", "자소서", "구직", "알바", "아르바이트", "일자리", "취준", "인턴", "최종면접"], focus: "career", person: false, ph: "이번 상반기에 취업할 수 있을까?" },
+    { id: "exam", label: "시험·합격", icon: "✎", kw: ["시험", "합격", "수능", "공시", "자격증", "불합격", "입시", "내신", "모의고사", "토익", "붙을까", "떨어질까", "기말", "중간고사", "편입"], focus: "learn", person: false, ph: "이번 시험 붙을 수 있을까?" },
+    { id: "study", label: "공부 집중", icon: "◷", kw: ["공부", "집중", "집중력", "성적", "공부운", "학업", "숙제", "과제", "독서", "공부 안", "의욕", "슬럼프", "학교", "공뷰"], focus: "learn", person: false, ph: "요즘 공부에 집중이 안 돼요" },
+    { id: "money", label: "금전운", icon: "✦", kw: ["돈", "금전", "금전운", "재물", "재물운", "돈복", "월급", "용돈", "저축", "부자", "지출", "수입", "통장", "돈 모으", "금전운좀"], focus: "wealth", person: false, ph: "올해 돈이 좀 모일까?" },
+    { id: "invest", label: "투자 성향", icon: "◈", kw: ["투자", "투자성향", "투자 성향", "투자운", "재테크", "펀드", "부동산", "청약", "적금", "손실", "수익", "리스크", "투자해도", "투자할까", "튜자"], focus: "wealth", person: false, ph: "나는 어떤 투자 성향일까?" },
+    { id: "biz", label: "사업·부업", icon: "◆", kw: ["사업", "부업", "창업", "장사", "가게", "사업운", "쇼핑몰", "스마트스토어", "프리랜서", "투잡", "N잡", "유튜브", "개업", "동업", "매출"], focus: "expr", person: false, ph: "부업을 시작해 볼까?" },
+    { id: "people", label: "인간관계", icon: "☺", kw: ["친구", "인간관계", "대인관계", "동료", "직장상사", "상사", "선배", "후배", "손절", "갈등", "사람들", "인싸", "아싸", "절친", "왕따"], focus: "self", person: false, ph: "친구 관계가 너무 어려워요" },
+    { id: "family", label: "가족", icon: "⌂", kw: ["가족", "부모", "부모님", "엄마", "아빠", "형제", "동생", "언니", "오빠", "누나", "시댁", "처가", "집안", "가정", "자식"], focus: "learn", person: false, ph: "부모님과 자꾸 부딪혀요" },
+    { id: "health", label: "건강 습관", icon: "✚", kw: ["건강", "운동", "다이어트", "살빼", "살 빼", "수면", "피곤", "체력", "스트레스", "식습관", "컨디션", "습관", "피로", "헬스", "살찌"], focus: "none", person: false, ph: "어떤 건강 습관이 나한테 맞을까?" },
+    { id: "month", label: "이번 달 흐름", icon: "◐", kw: ["이번달", "이번 달", "이달", "다음달", "운세", "요즘", "흐름", "한달", "이번주", "이번 주", "총운", "전체운", "올해", "요즘 운"], focus: "none", person: false, ph: "이번 달 내 흐름은 어때?" }
+  ],
+
+  one: {
+    love: {
+      hi: ["마음을 열면 좋은 인연이 다가오기 쉬운 때예요.", "먼저 건넨 인사가 따뜻하게 돌아오기 좋아요."],
+      mid: ["서두르지 않으면 자연스러운 만남이 이어져요.", "곁에 있는 인연을 천천히 살펴보기 좋아요."],
+      lo: ["쉬어 가는 시기, 나를 아끼는 연습에 쓰기 좋아요.", "지금은 마음을 채우는 시간, 인연은 그다음이에요."]
+    },
+    reunion: {
+      hi: ["다시 이어질 실마리가 보이는 흐름이에요.", "진심을 담은 짧은 안부가 닿기 좋은 때예요."],
+      mid: ["답을 정하기보다 내 마음부터 확인해 보세요.", "거리를 두고 보면 길이 더 잘 보여요."],
+      lo: ["지금은 붙잡기보다 나를 돌보는 게 먼저예요.", "쉬어 가는 시기, 마음의 상처를 아물게 해요."]
+    },
+    crush: {
+      hi: ["마음을 표현하기 좋은 별빛이 비치고 있어요.", "용기 낸 한마디가 좋은 신호로 닿기 쉬워요."],
+      mid: ["고백보다 대화를 조금 더 늘려 보면 좋아요.", "상대의 반응을 살피며 한 걸음씩 다가가요."],
+      lo: ["쉬어 가는 시기, 친해지는 시간으로 쓰기 좋아요.", "급한 고백보다 편한 사이를 먼저 만들어요."]
+    },
+    marriage: {
+      hi: ["함께할 미래를 구체적으로 그려 보기 좋아요.", "두 궤도가 나란히 맞춰지기 쉬운 흐름이에요."],
+      mid: ["결정보다 대화를 한 번 더 나눠 보면 좋아요.", "현실적인 계획을 차근차근 맞춰 가기 좋아요."],
+      lo: ["쉬어 가는 시기, 서로를 더 알아 가기 좋아요.", "서두르기보다 준비를 다지는 데 쓰면 좋아요."]
+    },
+    compat: {
+      hi: ["서로의 빛이 잘 어우러지는 흐름이에요.", "함께할수록 힘이 붙기 쉬운 시기예요."],
+      mid: ["다른 점을 알아 가면 더 가까워질 수 있어요.", "작은 배려가 두 사람의 궤도를 맞춰 줘요."],
+      lo: ["쉬어 가는 시기, 서로의 속도를 존중해 봐요.", "조금 떨어져 보면 서로가 더 잘 보여요."]
+    },
+    jobchange: {
+      hi: ["새 궤도로 옮겨 가기 좋은 바람이 불어요.", "준비해 온 만큼 기회를 잡기 좋은 때예요."],
+      mid: ["정보를 더 모은 뒤 움직여도 늦지 않아요.", "옮길 곳과 지금 자리를 나란히 비교해 봐요."],
+      lo: ["쉬어 가는 시기, 이력과 실력을 다지기 좋아요.", "지금은 떠나기보다 다음 길을 준비할 때예요."]
+    },
+    job: {
+      hi: ["문을 두드리면 열리기 쉬운 흐름이에요.", "준비한 만큼 결과로 이어지기 좋은 때예요."],
+      mid: ["꾸준히 지원하면 맞는 자리가 보여요.", "범위를 조금 넓혀 보면 기회가 늘어나요."],
+      lo: ["쉬어 가는 시기, 실력을 쌓는 데 쓰기 좋아요.", "결과보다 준비의 질을 높이기 좋은 때예요."]
+    },
+    exam: {
+      hi: ["쌓아 온 공부가 결과로 빛나기 좋은 때예요.", "집중력이 잘 모이는 흐름, 마무리에 힘써요."],
+      mid: ["약한 부분을 채우면 충분히 해볼 만해요.", "평소 리듬을 지키는 게 가장 좋은 전략이에요."],
+      lo: ["쉬어 가는 시기, 기초를 다지기 좋아요.", "속도보다 꾸준함이 힘이 되는 때예요."]
+    },
+    study: {
+      hi: ["몰입이 잘 되는 때, 어려운 과목에 도전해요.", "공부 습관을 새로 들이기 좋은 흐름이에요."],
+      mid: ["짧게 자주 하는 공부가 잘 맞는 때예요.", "환경만 조금 바꿔도 집중이 달라져요."],
+      lo: ["쉬어 가는 시기, 무리보다 리듬을 지켜요.", "집중이 흩어져도 괜찮아요, 작게 다시 시작해요."]
+    },
+    money: {
+      hi: ["들어오는 흐름이 좋으니 잘 모아 두세요.", "작은 기회가 쌓여 결실이 되기 좋은 때예요."],
+      mid: ["들어오고 나가는 균형을 살피면 충분해요.", "큰 지출 전에 한 번 더 생각하면 좋아요."],
+      lo: ["쉬어 가는 시기, 지출을 다듬기 좋은 때예요.", "지키는 것도 버는 것, 아껴 두면 힘이 돼요."]
+    },
+    invest: {
+      hi: ["보는 눈이 밝아지는 때, 공부부터 탄탄히 해요.", "판단력이 맑은 흐름, 원칙을 세우기 좋아요."],
+      mid: ["욕심보다 원칙을 지키면 마음이 편해요.", "나누어 살펴보는 습관이 도움이 되는 때예요."],
+      lo: ["쉬어 가는 시기, 무리한 결정은 미뤄 두세요.", "지금은 지키는 쪽이 마음 편한 흐름이에요."]
+    },
+    biz: {
+      hi: ["아이디어를 세상에 내놓기 좋은 때예요.", "작게 시작한 일이 자라기 좋은 흐름이에요."],
+      mid: ["작은 규모로 시험해 보면 길이 보여요.", "계획을 다듬으며 반응을 살피기 좋아요."],
+      lo: ["쉬어 가는 시기, 기획과 준비에 쓰기 좋아요.", "확장보다 기본을 다지면 다음이 편해요."]
+    },
+    people: {
+      hi: ["좋은 사람들이 곁으로 모여드는 흐름이에요.", "먼저 손 내밀면 관계가 넓어지기 좋아요."],
+      mid: ["가까운 몇 사람에게 마음을 쓰기 좋아요.", "적당한 거리가 관계를 편하게 해 줘요."],
+      lo: ["쉬어 가는 시기, 혼자만의 시간도 괜찮아요.", "애쓰기보다 편한 사람 곁에서 쉬어 가요."]
+    },
+    family: {
+      hi: ["마음을 나누면 가족과 더 가까워지는 때예요.", "집 안에 따뜻한 기운이 도는 흐름이에요."],
+      mid: ["작은 대화가 쌓여 오해를 풀어 줘요.", "서로의 사정을 한 번 더 들어 보기 좋아요."],
+      lo: ["쉬어 가는 시기, 말보다 배려가 힘이 돼요.", "잠시 거리를 두고 마음을 고르는 것도 괜찮아요."]
+    },
+    health: {
+      hi: ["새 습관을 시작하기 좋은 활기찬 흐름이에요.", "몸을 움직이면 기운이 더 살아나는 때예요."],
+      mid: ["무리하지 않고 리듬을 지키는 게 좋아요.", "잠과 식사부터 챙기면 하루가 가벼워져요."],
+      lo: ["쉬어 가는 시기, 충분한 휴식이 먼저예요.", "속도를 늦추고 몸의 신호에 귀 기울여요."]
+    },
+    month: {
+      hi: ["이번 달은 마음먹은 일을 시작하기 좋아요.", "작은 도전이 기분 좋은 결과로 이어지기 쉬워요."],
+      mid: ["평소의 리듬을 지키면 무난히 흘러가요.", "급한 일보다 중요한 일 하나에 집중해요."],
+      lo: ["쉬어 가는 시기, 다음 달을 준비하기 좋아요.", "속도를 줄이면 놓친 것들이 보이는 달이에요."]
+    }
+  },
+
+  sky: {
+    love: {
+      many: ["인연의 별이 하늘에 여럿 떠 있는 사주예요. 사람을 끌어당기는 힘이 있어 만남의 기회가 자주 찾아와요. 선택지가 많을수록 내 마음의 기준을 분명히 해 두면 좋아요.", "연애 기운이 풍성한 편이라 관심을 받는 일이 낯설지 않아요. 여러 사람 사이에서 마음이 흔들릴 수 있으니, 오래 편안한 사람이 누구인지 살펴보세요."],
+      some: ["인연의 별이 적당히 자리한 사주예요. 억지로 찾지 않아도 생활 속에서 자연스럽게 사람을 만나는 편이에요.", "연애 기운이 균형 있게 놓여 있어요. 한 사람과 차근차근 믿음을 쌓을 때 가장 빛나는 타입이에요."],
+      none: ["인연의 별이 하늘에 드러나 있지 않은 사주예요. 연애보다 내 일과 취미에 먼저 마음이 가는 편이라, 만남이 늦게 와도 깊게 이어지기 쉬워요.", "연애 기운이 조용한 편이에요. 그래서 친구처럼 편한 관계에서 사랑이 시작되는 경우가 많아요. 운의 흐름에서 인연의 별이 들어오는 때를 눈여겨보세요."]
+    },
+    reunion: {
+      many: ["인연의 별이 많은 사주라 한 번 맺은 정을 쉽게 놓지 못하는 편이에요. 다시 만나고 싶다면 예전에 엇갈린 이유부터 차분히 떠올려 보세요.", "사람과의 연결이 풍성한 사주예요. 지난 인연이 돌아오는 일도 있지만, 새로운 궤도가 열리는 일도 많아요. 두 길을 모두 열어 두면 좋아요."],
+      some: ["인연의 별이 알맞게 자리한 사주예요. 헤어진 뒤에도 좋은 기억을 간직하는 편이라 대화의 문이 완전히 닫히진 않아요.", "관계를 소중히 여기는 균형 잡힌 사주예요. 재회를 바란다면 감정보다 달라진 내 모습을 먼저 보여 주는 게 좋아요."],
+      none: ["인연의 별이 조용한 사주라 지나간 관계를 스스로 정리하는 힘이 있어요. 그 사람이 그리운 건지, 그때의 내가 그리운 건지 한 번 살펴보세요.", "연애 기운이 드러나지 않은 편이라 혼자 있는 시간에 마음이 단단해져요. 재회보다 나에게 맞는 사람을 알아 가는 데 이 힘을 써 보세요."]
+    },
+    crush: {
+      many: ["표현의 별이 많은 사주예요. 말과 행동으로 마음을 드러내는 데 능숙해서 썸을 즐겁게 이끌어 가요. 마음이 앞서 말이 빨라질 수 있으니 상대의 속도도 함께 봐 주세요.", "재치와 센스가 돋보이는 사주라 대화만으로도 호감을 얻기 쉬워요. 가벼운 농담 사이에 진심 한 줄을 섞으면 더 잘 전해져요."],
+      some: ["표현의 별이 적당히 있는 사주예요. 평소엔 담백하지만 마음먹으면 진심을 또렷하게 전할 줄 알아요.", "말과 행동의 균형이 좋은 편이에요. 큰 이벤트보다 작은 챙김으로 마음을 보여 줄 때 더 빛나요."],
+      none: ["표현의 별이 조용한 사주예요. 마음은 깊은데 겉으로 드러내기 어려워 상대가 눈치채지 못할 때가 있어요. 말이 어렵다면 짧은 메시지로 시작해 보세요.", "속마음을 아끼는 편이라 썸이 길어지기 쉬워요. 대신 한번 전한 마음은 무게가 있어서 상대에게 오래 남아요."]
+    },
+    marriage: {
+      many: ["인연의 별이 여럿 뜬 사주라 함께하는 삶에 관심이 큰 편이에요. 좋은 사람을 만날 기회도 많으니 생활 습관과 가치관이 맞는지 꼼꼼히 살펴보세요.", "가정을 꾸리는 일에 마음이 잘 가는 사주예요. 기대가 큰 만큼 서로 바라는 결혼의 모습을 미리 이야기해 두면 좋아요."],
+      some: ["인연의 별이 알맞게 놓인 사주예요. 결혼을 서두르기보다 때가 되면 자연스럽게 결정하는 편이에요.", "안정적인 관계를 중요하게 여기는 균형 잡힌 사주예요. 믿음이 쌓인 사람과 함께할 때 마음이 가장 편해져요."],
+      none: ["인연의 별이 드러나지 않은 사주라 내 삶의 속도를 먼저 챙기는 편이에요. 결혼이 늦게 와도 서로를 존중하는 관계로 이어지기 쉬워요.", "혼자서도 잘 지내는 힘이 있는 사주예요. 그래서 결혼도 의무감보다 진짜 원하는 마음으로 선택할 수 있어요."]
+    },
+    compat: {
+      strong: ["내 힘이 센 사주라 관계에서도 중심을 잡고 이끄는 편이에요. 상대의 의견을 한 번 더 물어 주면 궁합이 훨씬 부드러워져요.", "자기 색이 뚜렷한 사주예요. 나와 다른 성향의 사람을 만나면 서로 부족한 점을 채워 주는 좋은 짝이 되기 쉬워요."],
+      weak: ["주변의 도움이 힘이 되는 사주라 상대의 마음을 잘 헤아리는 편이에요. 맞춰 주다 지치지 않도록 내 마음도 꼭 표현해 주세요.", "함께할 때 더 단단해지는 사주예요. 나를 응원해 주는 사람과 있을 때 가장 편안하고 밝은 모습이 나와요."]
+    },
+    jobchange: {
+      many: ["일과 책임의 별이 많은 사주예요. 조직 안에서 인정받는 힘이 크지만 그만큼 부담도 쌓이기 쉬워요. 일이 싫은 건지 환경이 맞지 않는 건지 나눠서 생각해 보세요.", "책임감이 강한 사주라 한 곳에서 버티는 힘이 있어요. 그래서 지칠 때까지 참기 쉬우니, 내 마음의 신호를 너무 늦게 듣지 않도록 해 주세요."],
+      some: ["일의 별이 알맞게 놓인 사주예요. 규칙과 자유 사이에서 균형을 찾는 편이라 나와 맞는 조직 문화를 알면 선택이 쉬워져요.", "직장 운이 고르게 자리한 편이에요. 큰 변화보다 한 단계씩 커 가는 이동이 잘 맞아요."],
+      none: ["일의 별이 조용한 사주예요. 정해진 틀보다 내 방식대로 일할 때 힘이 나는 편이라 자율성이 큰 곳을 찾으면 좋아요.", "조직의 규칙에 얽매이기 싫어하는 성향이 있어요. 회사 이름보다 일하는 방식이 나와 맞는지 먼저 살펴보세요."]
+    },
+    job: {
+      many: ["일의 별이 많은 사주라 조직 안에서 역할을 맡는 데 강해요. 면접에서 성실함과 책임감을 보여 주면 좋은 인상을 남기기 쉬워요.", "직업에 대한 의식이 뚜렷한 사주예요. 기준이 높아 스스로를 몰아붙이기 쉬우니 한 번의 결과로 나를 평가하지 마세요."],
+      some: ["일의 별이 적당히 있는 사주예요. 다양한 분야에 적응하는 힘이 있어 처음 들어간 곳에서도 금방 자리를 잡아요.", "균형 잡힌 직업 운을 가진 편이에요. 하고 싶은 일과 잘하는 일이 겹치는 지점을 찾으면 길이 선명해져요."],
+      none: ["일의 별이 조용한 사주예요. 정해진 자리보다 내 재능을 펼칠 무대를 찾는 편이라 전문 기술이나 자격이 큰 힘이 돼요.", "자유로운 성향이 강한 사주예요. 큰 조직만 바라보기보다 나와 맞는 일하는 방식을 먼저 찾아보면 좋아요."]
+    },
+    exam: {
+      many: ["배움의 별이 많은 사주예요. 이해력과 흡수력이 좋아 공부를 시작하면 깊이 파고드는 편이에요. 생각이 많아 시작이 늦어질 수 있으니 계획을 작게 쪼개 보세요.", "지식을 모으는 힘이 큰 사주예요. 자료는 많은데 실전이 부족할 수 있으니 문제 풀이와 시간 재기를 꼭 함께 해 주세요."],
+      some: ["배움의 별이 알맞게 자리한 사주예요. 이론과 실전의 균형이 좋아서 꾸준히만 하면 결과가 따라오는 편이에요.", "공부 운이 고른 편이에요. 나에게 맞는 공부 시간대를 찾으면 효율이 크게 올라가요."],
+      none: ["배움의 별이 조용한 사주예요. 오래 앉아 외우기보다 직접 해 보며 익히는 게 잘 맞아요. 문제를 먼저 풀고 개념을 찾아보는 방식도 좋아요.", "책보다 경험에서 배우는 타입이에요. 친구에게 설명해 주거나 스터디를 하면 기억이 훨씬 오래 남아요."]
+    },
+    study: {
+      many: ["배움의 별이 많아 궁금한 게 많은 사주예요. 관심사가 넓어 이것저것 손대기 쉬우니 하루에 한 과목씩 주인공을 정해 보세요.", "생각이 깊은 사주라 한번 몰입하면 시간 가는 줄 몰라요. 대신 쉬는 시간을 정해 두지 않으면 금방 지칠 수 있어요."],
+      some: ["배움의 별이 적당히 있는 사주예요. 계획을 세우면 꽤 잘 지키는 편이라 작은 목표를 연달아 이루는 방식이 잘 맞아요.", "집중력과 활동성의 균형이 좋은 사주예요. 공부 사이에 가볍게 몸을 움직이면 집중이 더 오래가요."],
+      none: ["배움의 별이 조용한 사주라 오래 앉아 있기 힘들 수 있어요. 25분 공부, 5분 휴식처럼 짧게 끊어 가는 방식이 잘 맞아요.", "몸으로 익히는 데 강한 사주예요. 손으로 쓰고, 그리고, 말로 해 보는 공부가 머리에 더 잘 남아요."]
+    },
+    money: {
+      many: ["재물의 별이 많은 사주예요. 돈의 흐름을 읽는 감각이 있어 기회를 잘 알아봐요. 들어온 만큼 나가기도 쉬우니 모으는 통장을 따로 두면 좋아요.", "현실 감각이 뛰어난 사주라 계산이 빠른 편이에요. 관심이 여러 곳에 흩어지지 않게 목표 금액을 하나 정해 두세요."],
+      some: ["재물의 별이 알맞게 있는 사주예요. 크게 벌기보다 꾸준히 모으는 데 강해서 시간이 지날수록 든든해져요.", "돈에 대한 감각이 균형 잡힌 편이에요. 쓸 때와 아낄 때를 구분할 줄 알아서 무리한 지출이 적어요."],
+      none: ["재물의 별이 조용한 사주예요. 돈보다 일의 의미나 사람을 중요하게 여기는 편이라, 자동 저축처럼 신경 쓰지 않아도 모이는 장치를 만들어 두면 좋아요.", "돈 욕심이 크지 않은 담백한 사주예요. 실력과 신용이 쌓이면 재물이 따라오는 흐름이라 내 가치를 키우는 데 힘을 쓰면 좋아요."]
+    },
+    invest: {
+      many: ["재물의 별이 많아 기회를 빨리 알아보는 사주예요. 과감한 면이 있는 만큼 감당할 수 있는 손실의 범위를 먼저 정해 두는 게 중요해요.", "돈의 흐름에 관심이 많은 성향이에요. 정보가 많을수록 마음이 급해질 수 있으니 결정 전에 하루 쉬어 가는 규칙을 만들어 보세요."],
+      some: ["재물의 별이 알맞게 있는 사주예요. 안정과 기회 사이에서 균형을 잡는 편이라 원칙을 정하고 꾸준히 지키는 방식이 잘 맞아요.", "신중함과 도전 정신이 고루 있는 성향이에요. 남의 말보다 내가 이해한 것만 하는 습관이 큰 힘이 돼요."],
+      none: ["재물의 별이 조용한 사주라 위험을 크게 지기보다 안정을 택하는 성향이에요. 이 신중함은 큰 장점이니 충분히 공부한 뒤 움직여요.", "돈을 불리는 것보다 지키는 데 마음이 편한 사주예요. 다른 사람의 수익 이야기에 흔들리지 말고 내 속도를 지켜 주세요."]
+    },
+    biz: {
+      many: ["표현과 재능의 별이 많은 사주예요. 아이디어가 넘치고 만드는 힘이 좋아 부업이나 창작으로 이어 가기 좋아요. 여러 일을 한꺼번에 벌이기보다 하나를 끝까지 키워 보세요.", "손재주와 말솜씨가 돋보이는 사주예요. 내가 잘하는 것을 콘텐츠나 서비스로 만들면 사람들이 알아봐 주기 쉬워요."],
+      some: ["재능의 별이 알맞게 있는 사주예요. 본업과 부업의 균형을 잡는 데 강해서 무리하지 않고 꾸준히 키워 가기 좋아요.", "아이디어와 실행력이 고루 있는 편이에요. 작은 실험을 반복하며 맞는 방향을 찾는 방식이 잘 맞아요."],
+      none: ["표현의 별이 조용한 사주예요. 혼자 화려하게 시작하기보다 믿을 만한 사람과 함께하거나 검증된 방식을 따르는 게 잘 맞아요.", "신중하게 움직이는 사주라 준비 기간이 긴 편이에요. 그 대신 한번 시작하면 쉽게 흔들리지 않는 힘이 있어요."]
+    },
+    people: {
+      many: ["나와 같은 별이 많은 사주예요. 친구와 동료가 많고 함께할 때 힘이 나지만, 비교나 경쟁으로 마음이 지칠 때도 있어요. 모두와 잘 지내려 애쓰지 않아도 괜찮아요.", "자존심과 의리가 강한 사주예요. 내 사람은 끝까지 챙기는 편이라, 가끔은 나 자신도 그만큼 챙겨 주세요."],
+      some: ["나와 같은 별이 알맞게 있는 사주예요. 혼자서도, 함께여도 잘 지내는 편이라 관계의 균형을 잘 잡아요.", "친구와 적당한 거리를 유지할 줄 아는 사주예요. 깊은 친구 몇 명이 오래 곁에 남는 타입이에요."],
+      none: ["나와 같은 별이 조용한 사주라 넓은 관계보다 깊은 관계를 좋아해요. 낯을 가려도 괜찮아요, 천천히 다가가면 진짜 내 사람이 생겨요.", "혼자 있는 시간에서 에너지를 얻는 사주예요. 사람에게 지쳤다면 잠시 거리를 두고 충전하는 것도 좋은 방법이에요."]
+    },
+    family: {
+      many: ["돌봄의 별이 많은 사주예요. 가족의 지원을 받는 인연이 깊지만, 그만큼 기대나 간섭이 부담으로 느껴질 때도 있어요. 고마움과 내 생각을 함께 전해 보세요.", "가족과의 정이 깊은 사주라 집이 마음의 기둥이 돼요. 가족 일에 너무 마음을 쏟다 보면 내 일이 밀릴 수 있으니 균형을 챙겨 주세요."],
+      some: ["돌봄의 별이 알맞게 있는 사주예요. 가족과 적당한 거리를 두며 서로를 존중하는 관계를 만들기 좋아요.", "가족에게 기대기도, 기대게 해 주기도 하는 균형 잡힌 사주예요. 평소의 작은 안부가 관계를 단단하게 지켜 줘요."],
+      none: ["돌봄의 별이 조용한 사주라 일찍부터 스스로 해내는 힘이 있어요. 도움을 청하는 게 어색할 수 있지만, 작은 부탁부터 해 보면 마음이 가까워져요.", "독립심이 강한 사주예요. 가족에게 표현이 서툴러도 마음은 깊으니, 말이 어렵다면 짧은 메시지로 시작해 보세요."]
+    },
+    health: {
+      strong: ["내 힘이 센 사주라 에너지가 넘치는 편이에요. 그만큼 무리하기도 쉬우니 땀 흘리는 운동으로 기운을 풀어 주면 좋아요.", "추진력이 강한 사주라 한번 시작한 습관을 밀고 나가는 힘이 있어요. 쉬는 날도 계획에 넣어 두면 오래 갈 수 있어요."],
+      weak: ["주변의 도움이 힘이 되는 사주라 에너지를 아껴 쓰는 게 중요해요. 강한 운동보다 스트레칭이나 걷기처럼 부드러운 습관이 잘 맞아요.", "충전이 필요한 때를 잘 알아채야 하는 사주예요. 함께 운동할 친구나 정해진 잠자리 시간이 꾸준함을 도와줘요."]
+    },
+    month: {
+      strong: ["내 힘이 센 사주라 한 달의 흐름을 스스로 끌고 가는 편이에요. 목표를 많이 잡기보다 꼭 이룰 한 가지를 정하면 좋아요.", "주도적으로 움직일 때 운이 살아나는 사주예요. 먼저 계획을 세우고 움직이면 흐름을 내 편으로 만들기 쉬워요."],
+      weak: ["주변의 도움이 힘이 되는 사주라 혼자보다 함께할 때 일이 잘 풀려요. 이번 달엔 도움을 청하는 데 망설이지 마세요.", "환경의 영향을 잘 받는 사주예요. 좋은 사람, 편한 공간 곁에 머물면 한 달의 흐름이 한결 부드러워져요."]
+    }
+  },
+
+  skyAdd: {
+    strong: ["내 힘이 센 사주라 스스로 길을 내는 힘이 있어요. 혼자 다 짊어지기보다 힘을 나눌 곳을 찾으면 더 멀리 가요.", "중심이 단단한 사주예요. 다른 사람의 의견을 한 번 들어 보면 운이 더 부드럽게 흘러요."],
+    weak: ["주변의 도움이 힘이 되는 사주예요. 좋은 사람과 환경을 곁에 두면 내 별빛이 훨씬 밝아져요.", "섬세하게 흐름을 읽는 사주예요. 믿는 사람에게 기대는 것도 지혜로운 선택이에요."]
+  },
+
+  act: {
+    love: {
+      목: "아침에 초록색 소품 하나를 챙기고, 새로 알게 된 사람에게 가벼운 인사를 건네 보세요.",
+      화: "햇볕 좋은 날 밝은 색 옷을 입고 나가 보세요. 웃으며 먼저 말을 거는 하루가 좋아요.",
+      토: "작은 약속 하나를 정해서 꼭 지켜 보세요. 믿음직한 모습이 인연을 불러와요.",
+      금: "방이나 사진첩을 정리하며 지난 마음을 비워 보세요. 새 인연이 들어올 자리가 생겨요.",
+      수: "잠들기 전 내가 바라는 연애의 모습을 세 줄로 적어 보세요. 마음이 또렷해져요."
+    },
+    reunion: {
+      목: "아침 산책을 하며 그 사람과의 좋았던 기억과 아쉬웠던 점을 하나씩 떠올려 보세요.",
+      화: "하고 싶은 말을 편지처럼 써 보고, 바로 보내지 말고 하루 뒤에 다시 읽어 보세요.",
+      토: "집 안 한 곳을 정리하며 그 사람과 관련된 물건을 어떻게 할지 차분히 정해 보세요.",
+      금: "연락할지 말지 기준 하나를 정해 보세요. '일주일 뒤에도 같은 마음이면'처럼요.",
+      수: "밤에 따뜻한 물 한 잔을 마시며 지금 내 감정을 솔직하게 일기로 남겨 보세요."
+    },
+    crush: {
+      목: "아침에 상대에게 '좋은 하루 보내요' 같은 짧은 안부를 보내 보세요. 새 시작의 기운이 실려요.",
+      화: "상대의 좋은 점 하나를 찾아 직접 칭찬해 보세요. 밝은 표현이 거리를 좁혀 줘요.",
+      토: "상대가 지나가듯 말한 것을 기억해 두었다가 다음 대화에서 꺼내 보세요.",
+      금: "고백할지 말지 마음속 기한을 정하고, 그날까지는 이리저리 흔들리지 않기로 해요.",
+      수: "밤 산책을 하며 전하고 싶은 말을 한 문장으로 다듬어 메모해 두세요."
+    },
+    marriage: {
+      목: "함께하고 싶은 일 세 가지를 적어 보고, 그중 하나를 이번 주에 시작해 보세요.",
+      화: "서로에게 고마운 점을 말로 전하는 시간을 짧게라도 가져 보세요.",
+      토: "집, 생활비, 가족 행사처럼 현실적인 주제 하나를 골라 편하게 이야기해 보세요.",
+      금: "결혼에 대해 꼭 지키고 싶은 나만의 원칙 하나를 정리해 보세요.",
+      수: "조용한 저녁, 5년 뒤 우리의 하루를 상상하며 기록해 보세요."
+    },
+    compat: {
+      목: "함께 아침 산책이나 공원 나들이를 계획해 보세요. 나란히 걷는 시간이 대화를 열어 줘요.",
+      화: "서로의 좋은 점을 하나씩 말해 주는 시간을 가져 보세요.",
+      토: "두 사람만의 작은 약속을 하나 정하고 꾸준히 지켜 보세요.",
+      금: "서로 불편했던 점을 하나씩만 솔직하게 말하고, 함께 지킬 규칙을 정해 보세요.",
+      수: "따뜻한 차 한 잔을 함께 마시며 천천히 이야기 나누는 저녁을 만들어 보세요."
+    },
+    jobchange: {
+      목: "아침에 관심 있는 회사나 직무 하나를 찾아보고 메모해 두세요. 작은 시작이 길을 열어요.",
+      화: "내가 잘해 낸 일 세 가지를 자랑하듯 적어 보세요. 이력서의 첫 문장이 돼요.",
+      토: "지금 회사에 남는 이유와 떠나는 이유를 표로 나눠 정리해 보세요.",
+      금: "이직을 결정할 마감일을 하나 정해 달력에 적어 두세요.",
+      수: "밤에 하루 동안 일하며 느낀 감정을 기록해 보세요. 일주일이면 패턴이 보여요."
+    },
+    job: {
+      목: "아침마다 채용 공고 하나씩 읽는 습관을 시작해 보세요.",
+      화: "거울 앞에서 1분 자기소개를 소리 내어 연습해 보세요.",
+      토: "지원한 곳과 일정, 결과를 한 장의 표로 정리해 보세요.",
+      금: "이번 주에 낼 지원서 개수를 정하고 그 약속을 지켜 보세요.",
+      수: "자기 전 오늘 배운 것 한 가지를 기록해 두세요. 면접에서 꺼낼 이야기가 돼요."
+    },
+    exam: {
+      목: "아침에 일어나 10분 동안 어제 공부한 내용을 훑어보세요.",
+      화: "외운 내용을 누군가에게 설명하듯 소리 내어 말해 보세요.",
+      토: "책상을 정리하고 시험까지의 일정을 한 장으로 만들어 붙여 두세요.",
+      금: "틀린 문제만 모은 오답 노트를 만들고, 매일 정해진 개수만큼 다시 풀어 보세요.",
+      수: "자기 전 오늘 공부한 핵심 세 줄을 적고, 물 한 잔 마신 뒤 푹 자요."
+    },
+    study: {
+      목: "책상 위에 작은 화분을 두고 아침 공부 30분으로 하루를 시작해 보세요.",
+      화: "공부를 시작하기 전 오늘 목표를 크게 써서 보이는 곳에 붙여 두세요.",
+      토: "휴대폰을 정해진 자리에 두고 공부하기로 스스로와 약속해 보세요.",
+      금: "책상 위에 꼭 필요한 것만 남기고 치워 보세요. 집중이 한결 쉬워져요.",
+      수: "공부 전에 물 한 잔 마시고, 끝나면 공부한 시간을 기록해 보세요."
+    },
+    money: {
+      목: "이번 주 지출을 기록하는 가계부를 시작해 보세요. 작은 씨앗이 돼요.",
+      화: "내가 가진 재능으로 작은 수입을 만들 방법 하나를 떠올려 보세요.",
+      토: "지갑과 통장을 정리하고, 매달 자동으로 모이는 저축을 하나 만들어 보세요.",
+      금: "쓰지 않는 구독 서비스나 물건을 정리하고, 지출 규칙 하나를 정해 보세요.",
+      수: "자기 전 오늘 쓴 돈을 짧게 기록하며 하루를 마무리해 보세요."
+    },
+    invest: {
+      목: "아침에 경제 기사 하나를 읽고 모르는 단어 하나를 찾아보는 습관을 시작해 보세요.",
+      화: "내 투자 성향을 친구에게 설명하듯 말해 보세요. 생각이 정리돼요.",
+      토: "가진 돈을 생활비, 비상금, 모으는 돈으로 나누어 적어 보세요.",
+      금: "결정 전에 지킬 나만의 원칙 세 가지를 적어 메모장에 넣어 두세요.",
+      수: "결정하고 싶은 일이 생기면 바로 하지 말고 하룻밤 자고 다시 생각해 보세요."
+    },
+    biz: {
+      목: "떠오르는 아이디어를 아침마다 하나씩 적어 보세요. 일주일 뒤 가장 끌리는 걸 골라요.",
+      화: "내가 하는 일을 지인이나 SNS에 한 번 소개해 보세요. 반응이 첫 신호가 돼요.",
+      토: "부업에 쓸 시간과 비용의 상한선을 정해 두고 지켜 보세요.",
+      금: "할 일 목록에서 당장 필요 없는 일 하나를 과감히 지워 보세요.",
+      수: "밤에 오늘 만난 고객이나 사람들의 반응을 기록해 두세요. 다음 기획의 재료가 돼요."
+    },
+    people: {
+      목: "오랫동안 연락 못 한 친구 한 명에게 안부를 건네 보세요.",
+      화: "주변 사람에게 고맙다는 말을 직접 전해 보세요. 밝은 말 한마디가 관계를 데워요.",
+      토: "약속 시간을 지키고, 작은 약속도 꼭 지켜 보세요. 믿음이 차곡차곡 쌓여요.",
+      금: "마음을 지치게 하는 관계에 대해 나만의 선을 하나 정해 보세요.",
+      수: "혼자 밤 산책을 하며 요즘 곁에 있어 고마운 사람을 떠올려 보세요."
+    },
+    family: {
+      목: "주말 아침, 가족에게 짧은 산책을 함께하자고 제안해 보세요.",
+      화: "가족 한 사람에게 고마웠던 일을 말로 전해 보세요.",
+      토: "가족이 함께 식사하는 날을 하나 정하고 그 약속을 지켜 보세요.",
+      금: "집 안 공용 공간 한 곳을 함께 정리하며 자연스럽게 이야기를 나눠 보세요.",
+      수: "부모님이나 형제에게 오늘 하루를 묻는 짧은 메시지를 저녁에 보내 보세요."
+    },
+    health: {
+      목: "아침에 10분 동안 동네를 걷거나 가볍게 스트레칭해 보세요.",
+      화: "햇볕을 쬐며 15분 걷는 시간을 하루에 넣어 보세요.",
+      토: "식사 시간을 일정하게 정하고 그 시간을 지키는 연습을 해 보세요.",
+      금: "잠자리 주변을 깔끔하게 정리하고 매일 같은 시간에 눕는 규칙을 만들어 보세요.",
+      수: "물을 자주 마시고, 자기 전 휴대폰을 내려놓고 10분 쉬어 보세요."
+    },
+    month: {
+      목: "이번 달에 새로 시작할 작은 일 하나를 정해 첫날 바로 해 보세요.",
+      화: "이번 달 목표를 친구에게 말해 보세요. 말로 꺼내면 힘이 붙어요.",
+      토: "이번 달 중요한 약속과 일정을 달력에 모두 적어 정리해 보세요.",
+      금: "지난달에 미뤄 둔 일 하나를 이번 주 안에 끝내기로 정해 보세요.",
+      수: "매일 밤 그날 있었던 좋은 일 하나를 기록하는 한 달을 만들어 보세요."
+    }
+  },
+
+  flow: {
+    hi: ["{year}은 {yband}에 가까운 해예요. {month}은 별빛이 밝게 비치는 달이라 마음먹은 일을 움직여 보기 좋아요.", "{month}은 하늘의 흐름이 내 편에 서 있는 달이에요. {year}의 결은 {yband}에 가깝고, 올해 가장 힘이 실리는 달은 {best}이에요."],
+    mid: ["{year}은 {yband}에 가까운 해예요. {month}은 잔잔한 달이라 하던 일을 꾸준히 이어 가기 좋고, 크게 움직이고 싶다면 {best}을 눈여겨보세요.", "{month}은 무난하게 흐르는 달이에요. {year}의 결은 {yband}에 가깝고, 올해 가장 빛나는 때는 {best}이에요."],
+    lo: ["{month}은 잠시 쉬어 가는 달이에요. {year}은 {yband}에 가까운 해라, 지금 차분히 준비해 두면 {best} 같은 밝은 달에 힘을 쓰기 좋아요.", "{year}은 {yband}의 결을 지닌 해예요. {month}은 숨을 고르는 달이니 정리와 준비에 쓰고, 힘을 쓸 때는 {best}처럼 흐름이 밝은 달을 골라 보세요."]
+  },
+
+  pair: {
+    hi: ["나와 {who}의 궤도가 요즘 잘 맞물려요. '{badge}'라는 별명처럼 함께할수록 빛이 커지는 때예요.", "'{badge}'인 우리 사이에 따뜻한 바람이 불어요. {who}에게 먼저 반가운 말을 건네 보세요."],
+    mid: ["나와 {who}의 사이는 지금 잔잔하게 흐르고 있어요. '{badge}'답게 작은 배려 하나가 거리를 더 좁혀 줘요.", "{who}의 속도와 나의 속도가 조금 다를 수 있어요. 서로의 리듬을 인정하면 '{badge}'의 빛이 더 또렷해져요."],
+    lo: ["요즘은 {who}의 궤도와 살짝 엇갈리기 쉬운 때예요. '{badge}'인 만큼 서두르지 말고 한 템포 쉬어 가요.", "{who}의 마음이 잘 보이지 않아도 괜찮아요. 잠시 여유를 두고 다정한 말 한마디를 건네면 '{badge}'의 빛이 다시 살아나요."]
+  },
+
+  safe: {
+    crisis: "지금 많이 힘든 마음이 느껴져요. 이 질문에는 별의 답보다 곁에서 이야기를 들어 줄 사람이 더 필요해요. 자살예방상담전화 109, 정신건강위기상담 1577-0199에 연락하면 언제든 함께 이야기해 줄 거예요.",
+    expert: "건강, 법률, 투자 종목처럼 중요한 문제는 꼭 해당 분야 전문가와 상담해 주세요. 인연우주는 그 과정에서 마음의 흐름만 살며시 비춰 드릴게요.",
+    unknown: "별이 고민을 잘 알아듣지 못했어요, 아래 칩에서 가까운 주제를 골라 주세요.",
+    note: "재미와 자기 이해를 위한 참고용이에요. 중요한 결정은 꼭 여러 정보를 함께 살펴 주세요."
+  },
+
+  crisisKw: ["자살", "자해", "죽고싶", "죽고 싶", "죽을래", "살기싫", "살기 싫", "사라지고싶", "사라지고 싶", "극단적 선택", "손목 긋", "유서", "뛰어내리", "끝내고싶", "끝내고 싶", "죽어버리", "그만 살고", "살 이유"],
+
+  expertKw: ["병원", "병명", "진단", "질병", "우울증", "공황장애", "약 먹", "복용", "처방", "수술", "치료", "암 진단", "임신", "소송", "고소", "고발", "변호사", "합의금", "이혼소송", "주식", "종목", "코인", "비트코인", "이더리움", "대출", "레버리지", "매수", "매도", "상장"],
+
+  free: {
+    first: "오늘의 무료 질문으로 별에게 물어봤어요.",
+    used: "오늘의 무료 질문은 이미 별에게 전해졌어요. 더 묻고 싶다면 별 조각 주머니에서 별 조각을 꺼내 이어서 물어볼 수 있어요.",
+    same: "같은 질문은 언제든 무료로 다시 보여 드려요."
+  }
+};
+
+
+// ===== 별에게 묻기: 답변 만들기 (기기 안에서 계산, 외부 서비스 없음) =====
+function askHash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h);}
+function askPick(arr,seed){if(!arr||!arr.length)return '';return arr[askHash(seed)%arr.length];}
+function askCat(id){return (ASKT.cats||[]).find(c=>c.id===id)||null;}
+function askClassify(text){const t=String(text||'').replace(/\s+/g,'').toLowerCase();if(!t)return null;let best=null,bs=0;
+ for(const c of ASKT.cats){let s=0;for(const k of (c.kw||[]))if(k&&t.includes(String(k).replace(/\s+/g,'').toLowerCase()))s+=String(k).length>1?2:1;if(s>bs){bs=s;best=c.id;}}return best;}
+function askFlag(text){const t=String(text||'').replace(/\s+/g,'');if((ASKT.crisisKw||[]).some(k=>t.includes(k)))return 'crisis';if((ASKT.expertKw||[]).some(k=>t.includes(k)))return 'expert';return null;}
+function askBand(sc){return sc>=70?'hi':sc>=54?'mid':'lo';}
+function askFocusN(r,focus){const g=r.grp||{};const f=focus==='partner'?(r.p&&r.p.gender==='F'?'관성':'재성'):({expr:'식상',career:'관성',learn:'인성',wealth:'재성',self:'비겁'})[focus];return f?Math.round(g[f]||0):null;}
+function askFlowInfo(r){const now=new Date(Date.now()+9*3600e3);const Y=now.getUTCFullYear(),m=now.getUTCMonth()+1;
+ const ms=(cm,cy)=>{const sy=cm===1?cy-1:cy;const idx=cm===1?11:cm-2;try{return monthScore(r,sy,monthsOfYear(sy)[idx]);}catch(e){return 60;}};
+ const ys=yearScore(r,Y);const cur=ms(m,Y);let best={m:m,s:cur};
+ for(let k=1;k<6;k++){const cm=((m-1+k)%12)+1;const cy=Y+Math.floor((m-1+k)/12);const s=ms(cm,cy);if(s>best.s)best={m:cm,s:s,y:cy};}
+ return {Y,m,ys,cur,best};}
+function askAnswer(me,catId,other,seedExtra){const c=askCat(catId);if(!c)return '';const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);const seed=today+'|'+catId+'|'+(seedExtra||'');
+ const F=askFlowInfo(me);const mix=catId==='month'?F.cur:Math.round(F.ys*0.4+F.cur*0.6);const band=askBand(mix);
+ const one=askPick((ASKT.one[catId]||{})[band],seed+'1');
+ let skyTxt='';const sk=ASKT.sky[catId]||{};
+ if(c.focus==='none'){skyTxt=askPick(me.strong?sk.strong:sk.weak,seed+'2');}
+ else{const n=askFocusN(me,c.focus);const lv=n>=3?'many':n>=1?'some':'none';skyTxt=askPick(sk[lv],seed+'2')+' '+askPick(me.strong?ASKT.skyAdd.strong:ASKT.skyAdd.weak,seed+'2b');}
+ const fl=askPick(ASKT.flow[band],seed+'3').split('{year}').join(F.Y+'년').split('{yband}').join(grade(F.ys)).split('{month}').join(F.m+'월').split('{best}').join((F.best.y&&F.best.y>F.Y?'내년 ':'')+F.best.m+'월');
+ let pair='';if(other){try{const ab=relation(me,other),ba=relation(other,me);const avg=Math.round((ab.overall+ba.overall)/2);const bd=badgeFor(me,true,other,ab,avg);const pb=avg>=80?'hi':avg>=65?'mid':'lo';
+  pair=askPick(ASKT.pair[pb],seed+'4').split('{who}').join(esc(String(other.p.name))).split('{badge}').join('「'+esc(bd[0])+'」');}catch(e){}}
+ const act=((ASKT.act[catId]||{})[EL[me.yong]])||'';
+ const st=[['별의 한마디',one,'one'],['지금 나의 하늘',skyTxt,'sky'],[F.Y+'년 · '+F.m+'월 흐름',fl+' <span class="askstar">'+starStr(mix)+'</span>','flow']];
+ if(pair)st.push(['인연 궤도',pair,'pair']);
+ st.push(['작은 행동 하나',act,'act']);
+ return '<div class="askcard"><div class="askhd"><span class="askic">'+esc(c.icon||'✦')+'</span><b>'+esc(c.label)+'</b>'+(other?' <small>· '+esc(String(other.p.name))+'</small>':'')+'</div>'+st.map(s=>'<div class="asksec '+s[2]+'"><h4>'+s[0]+'</h4><p>'+s[1]+'</p></div>').join('')+'<p class="asknote">'+esc(ASKT.safe.note)+'</p></div>';}
+
 </script>
 <div id="sky" aria-hidden="true"><i class="glow"></i><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="shoot"></i></div>
 <style>
@@ -1241,7 +1641,7 @@ function setConstName(v){try{const M=window.__MAP;const id=M&&M.all[0]&&M.all[0]
  </div>
 </div>
 <div id="top" class="topbar noprint hidden">
-<span class="who" role="button" tabindex="0" onclick="goSec('sec-cover')" style="cursor:pointer"><span class="logo">✦</span> <span id="hello"></span></span><button class="pri sm" onclick="openPart()">+ 인연 추가</button>
+<span class="who" role="button" tabindex="0" onclick="goSec('sec-cover')" style="cursor:pointer"><span class="logo">✦</span> <span id="hello"></span></span><button id="starChip" class="starchip" onclick="openSky()" aria-label="별 조각 하늘">✦ 0</button><button class="pri sm" onclick="openPart()">+ 인연 추가</button>
  <span class="more"><button class="sm" onclick="$('menu').classList.toggle('open')">⋯</button><span class="menu" id="menu"><div id="myUid" class="hidden" style="padding:8px 14px 4px;font-size:12.5px;color:var(--mute)"></div><button id="bAdmin" class="hidden" onclick="toggleAdmin()" style="color:#5b4bd6;font-weight:800">관리자 화면</button>
 <div class="msec"><button class="mlab" onclick="mSec(this)" aria-expanded="false">보기 설정</button><div class="mbody"><div class="fsz" role="group" aria-label="글씨 크기"><span>글씨 크기</span><button data-f="0" onclick="setFont(0)">보통</button><button data-f="1" onclick="setFont(1)">크게</button><button data-f="2" onclick="setFont(2)">아주 크게</button></div><button id="bRaw" onclick="toggleRaw()">원래 별빛 보기 <small class="hint" style="display:block;font-size:11.5px">점수를 계산된 그대로</small></button>
 </div></div><div class="msec"><button class="mlab" onclick="mSec(this)" aria-expanded="false">저장·공유</button><div class="mbody"><button onclick="$('menu').classList.remove('open');savePdf()">PDF로 저장하기</button><button onclick="$('menu').classList.remove('open');const b=document.querySelector('.mapshare button');if(b){goSec('sec-map');setTimeout(()=>b.click(),500);}">내 우주 공유하기</button>
@@ -1275,6 +1675,15 @@ function setConstName(v){try{const M=window.__MAP;const id=M&&M.all[0]&&M.all[0]
 <li><i>⏻</i><span>마음이 불편해지면 언제든 메뉴에서 <b>다시 끌 수 있어요.</b></span></li></ul>
 <div class="rawbtns"><button class="rawkeep" onclick="closeM('mRaw')">그대로 둘게요</button><button class="rawgo" onclick="toggleRaw(true)">원래 점수 볼게요</button></div></div></div>
 <div id="rawBand" class="rawband noprint">원래 점수로 보는 중이에요 · <button class="linkbtn" onclick="toggleRaw(true)">부드럽게 돌아가기</button></div>
+<div id="mAsk" class="modal noprint"><div class="askbox"><div class="askhead"><h2>별에게 묻기</h2><button class="linkbtn" onclick="closeM('mAsk')" aria-label="닫기">닫기</button></div><p class="hint">내 사주와 지금의 하늘을 함께 보고 답해요.</p>
+<div id="askForm"><input id="askIn" maxlength="80" placeholder="이직해도 될까요?" onkeydown="if(event.key==='Enter')askGo()"><div class="fld" style="margin:10px 0 6px"><label>누구와 관련된 고민인가요? <small class="hint">(선택)</small></label><select id="askWho"></select></div>
+<div class="askchips" id="askChips"></div><div class="msg" id="askMsg"></div><button class="pri big" id="askGo" onclick="askGo()" style="width:100%">별에게 물어보기</button></div>
+<div id="askNeed" style="display:none" class="askneed"><div class="skybig">✦</div><b>오늘의 무료 별빛은 다 썼어요.</b><p>별 조각을 모으면 바로 이어서 물을 수 있어요.</p><div class="btns col"><button class="pri big" onclick="closeM('mAsk');openSky()">별 조각 모으러 가기</button><button onclick="closeM('mAsk')">내일 다시 묻기</button></div></div>
+<div id="askOut"></div></div></div>
+<div id="mSky" class="modal noprint"><div class="skybox"><div class="askhead"><h2>별 조각 하늘</h2><button class="linkbtn" onclick="closeM('mSky')">닫기</button></div>
+<div class="skybal" id="skyBal"></div><h3 class="skyh">별 조각 모으는 법</h3><div id="skyWays"></div>
+<div class="skysoon"><b>더 큰 별빛이 오고 있어요 <span>✦ 준비 중</span></b><p>별 조각을 더 담을 수 있는 길을 준비하고 있어요. 열리는 날, 이곳에서 가장 먼저 만나요.</p><small>웹사이트에서 먼저 열리고, 안드로이드 앱으로도 이어질 예정이에요. 아이폰은 웹사이트에서 함께할 수 있어요.</small></div>
+<p class="hint" style="margin-top:12px">별 조각은 무리하지 않고 모으는 만큼만 써요. 어린 친구는 보호자와 함께 이용해 주세요.</p></div></div>
 <div id="mMe" class="modal noprint"><div><h2 style="margin-top:0">내 정보 고치기</h2><p class="hint">생일이나 태어난 시간을 고치면 내 사주와 궁합이 새로 계산돼요. 아이디와 비밀번호는 그대로예요.</p>
  <div class="two"><div class="fld"><label>이름</label><input id="mName" maxlength="20"></div><div class="fld"><label>성별</label><select id="mGender"><option value="M">남성</option><option value="F">여성</option></select></div></div>
  <div class="fld"><label>생일</label><div id="mDT"></div><div class="note">음력 생일이면 왼쪽에서 "음력"을 고르세요.</div></div>
@@ -1350,9 +1759,9 @@ function tab(t){['login','reg','find'].forEach(k=>{const f={login:'fLogin',reg:'
 function ctx(){const d=new Date();return {year:d.getFullYear(),today:`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`,verified:VERIFIED,pairs:true,app:true};}
 function toP(r){return {name:r.name,gender:r.gender,date:r.date,time:r.time||null,city:r.city,lon:CITIES[r.city]||126.98,yaja:!!r.yaja,dwNum:r.dwNum||undefined,rel:r.rel||null};}
 function goSec(id){const e=document.getElementById(id)||document.getElementById(id==='sec-rel'?'sec-map':'sec-cover');if(e)e.scrollIntoView({behavior:'smooth'});}
-function show(rec,others,goRel){$('report').innerHTML=greetHtml(rec,others)+buildReport(toP(rec),(others||[]).map(toP),ctx());if(typeof drawMap==='function')drawMap();if(window.innerWidth>=900)document.querySelectorAll('details.exd').forEach(d=>d.open=true);document.title=rec.name+'님의 인연우주';if(goRel){goSec('sec-map');return;}
+function show(rec,others,goRel){$('report').innerHTML=greetHtml(rec,others)+buildReport(toP(rec),(others||[]).map(toP),ctx());setTimeout(()=>{askPhRotate();starChipUpd();},0);if(typeof drawMap==='function')drawMap();if(window.innerWidth>=900)document.querySelectorAll('details.exd').forEach(d=>d.open=true);document.title=rec.name+'님의 인연우주';if(goRel){goSec('sec-map');return;}
  if(goRel){const t=[...document.querySelectorAll('.page')].find(p=>p.textContent.includes('관계운 총정리'));if(t){t.scrollIntoView({behavior:'smooth'});return;}}window.scrollTo(0,0);}
-function enter(res,name){try{if(res.token&&res.keep)localStorage.setItem('yw_tok',res.token);else localStorage.removeItem('yw_tok');localStorage.setItem('yw_seen','1');}catch(e){}if(res.recs&&res.recs[0]&&res.recs[0].name)name=res.recs[0].name;S.mode=res.mode;S.token=res.token||null;S.name=name;S.recs=res.recs;setTimeout(uidMenu,0);
+function enter(res,name){try{if(res.token&&res.keep)localStorage.setItem('yw_tok',res.token);else localStorage.removeItem('yw_tok');localStorage.setItem('yw_seen','1');}catch(e){}if(res.recs&&res.recs[0]&&res.recs[0].name)name=res.recs[0].name;S.mode=res.mode;S.token=res.token||null;setTimeout(askLoad,600);S.name=name;S.recs=res.recs;setTimeout(uidMenu,0);
  $('gate').classList.add('hidden');$('top').classList.remove('hidden');$('tabbar').classList.remove('hidden');document.body.classList.add('logged');$('hello').textContent=`${name}님`;
  $('bAdmin').classList.toggle('hidden',res.mode!=='admin');
  if(res.mode==='admin')loadAdmin();
@@ -1418,7 +1827,7 @@ function greetHtml(rec,others){const h=new Date().getHours();const nm=esc(String
  let g=fillN(pickDay(h<11?STORY.morning:h<18?STORY.day:STORY.night),nm);
  if(last&&(new Date(today)-new Date(last))/864e5>=14)g=fillN(pickDay(STORY.back),nm);
  const md=today.slice(5);const bd=(others||[]).filter(p=>p&&p.date&&p.date.slice(5)===md);
- return `<div class="greet noprint">${g}${bd.length?`<div class="bday">오늘 생일인 행성이 있어요: <b>${bd.map(p=>esc(String(p.name))).join(', ')}</b>. 따뜻한 축하 한마디 건네 볼까요?</div>`:''}</div>`;}
+ return `<p class="greetline noprint">${g}</p>${bd.length?`<div class="greet bdayonly noprint"><div class="bday">오늘 생일인 행성이 있어요: <b>${bd.map(p=>esc(String(p.name))).join(', ')}</b>. 따뜻한 축하 한마디 건네 볼까요?</div></div>`:''}${askBarHtml()}`;}
 const LOADS=['별빛을 모으고 있어요','내 태양을 띄우고 있어요','새 궤도를 그리고 있어요','두 별 사이를 살피고 있어요'];
 function loading(id){const m=$(id);if(!m)return;m.className='msg ok';m.textContent=pickDay(STORY.loads,Math.floor(Math.random()*8))+'...';}
 function onboard(){if(localStorage.getItem('yw_onb'))return;localStorage.setItem('yw_onb','1');$('mOnb').style.display='flex';onbGo(0);}
@@ -1465,7 +1874,7 @@ function logout(){try{localStorage.removeItem('yw_tok');}catch(e){}if(S.token)ru
 function openPart(){$('menu').classList.remove('open');const me=S.mode==='admin'?(S.list.find(x=>x.id===S.owner)||S.recs[0]):S.recs[0];setP('partList',(me&&me.partners)||[]);addP('partList');const pl=$('partList');const nw=pl.lastElementChild;pl.insertBefore(nw,pl.firstChild);nw.classList.add('newrow');$('pAgree').checked=false;$('ptMsg').textContent='';$('mPart').style.display='flex';setTimeout(()=>{const i=nw.querySelector('[data-k=name]');if(i)i.focus();},80);}
 async function doPart(){const m=$('ptMsg');m.className='msg';const full=readP('partList','ptMsg');if(full===null)return;if(full.length&&!$('pAgree').checked){m.textContent='위의 확인란을 눌러 주세요.';$('pAgree').closest('label').scrollIntoView({block:'center'});return;}localStorage.setItem('yw_pc','1');if(S.recs[0])saveReal(S.recs[0].id,full);window.__prevNames=new Set(((S.recs[0]||{}).partners||[]).map(p=>p.name+'|'+p.date));const list=full.map(p=>{const q=Object.assign({},p);delete q.real;return q;});
  try{let me;if(S.mode==='admin'){const o=S.list.find(x=>x.id===S.owner)||S.recs[0];await run('adminSave',S.token,Object.assign({},o,{partners:list}));await loadAdmin();me=S.list.find(x=>x.id===o.id);show(me,S.list.filter(x=>x.id!==me.id).concat(me.partners||[]),true);}
- else{const p=await run('savePartners',S.token,list);S.recs[0].partners=p;me=S.recs[0];show(me,p,true);}closeM('mPart');setTimeout(()=>revealNew(list),400);}catch(e){m.textContent=e.message||String(e);}}
+ else{const p=await run('savePartners',S.token,list);S.recs[0].partners=p;me=S.recs[0];show(me,p,true);}closeM('mPart');setTimeout(()=>revealNew(list),400);askPlanetHint();}catch(e){m.textContent=e.message||String(e);}}
 function toggleAdmin(){$('menu').classList.remove('open');$('adm').classList.toggle('hidden');document.body.classList.toggle('admmode',!$('adm').classList.contains('hidden'));if(!$('adm').classList.contains('hidden'))$('adm').scrollIntoView({behavior:'smooth'});}
 async function loadAdmin(){try{const d=await run('adminList',S.token);S.list=d.list;S.owner=d.owner;S.admStats=d.stats||{};loadFb();renderAdmin();}catch(e){alert(e.message||e);}}
 const A={page:1};
@@ -1505,6 +1914,49 @@ async function setOwner(id){if(!confirm('이 사람을 관리자로 바꿀까요
 async function delOne(id){const r=S.list.find(x=>x.id===id);if(!confirm(r.name+' 기록을 삭제할까요? 되돌릴 수 없어요.'))return;try{await run('adminDelete',S.token,id);await loadAdmin();}catch(e){alert(e.message);}}
 document.addEventListener('click',e=>{if(!e.target.closest('.more'))$('menu').classList.remove('open');});
 $('heroImg').src=HERO_IMG;a11y();autoResume();$('rDT').innerHTML=dtHtml('');$('rTM').innerHTML=tmHtml('');$('fDT').innerHTML=dtHtml('');$('lDT').innerHTML=dtHtml('');
+
+// ===== 별에게 묻기 · 별 조각 하늘 (화면) =====
+const ASKS={st:null,cat:null,who:-1};
+const ASK_PH=['이직해도 될까요?','그 사람은 내게 어떤 인연일까요?','이번 달, 무엇을 조심하면 좋을까요?'];
+function askToday(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,10);}
+function askBarHtml(){return '<div class="askbar noprint" role="button" tabindex="0" onclick="openAsk()" onkeydown="if(event.key===\'Enter\')openAsk()"><span class="askmg">🔍</span><span class="asktx"><b>별에게 묻기</b> · <span id="askPh">'+ASK_PH[DAYN()%3]+'</span></span><span class="askbadge" id="askBadge">오늘 무료 1</span></div>';}
+function askBadgeTxt(){const s=ASKS.st;if(!s)return '오늘 무료 1';return s.freeLeft>0?'오늘 무료 1':s.stars>0?'✦ 1개로 묻기':'별빛 채우기';}
+function starChipUpd(){const s=ASKS.st;const c=$('starChip');if(c&&s){c.innerHTML='✦ '+s.stars+(askHasGift()?'<i class="dot"></i>':'');c.classList.toggle('zero',!s.stars);}const b=$('askBadge');if(b)b.textContent=askBadgeTxt();}
+function askHasGift(){const s=ASKS.st;if(!s)return false;const pc=((S.recs&&S.recs[0]&&S.recs[0].partners)||[]).length;return !s.welcome||!s.claimed||Math.min(pc,10)>s.planetGiven;}
+async function askLoad(){if(!S.token)return;try{ASKS.st=await run('askState',S.token);}catch(e){}starChipUpd();}
+let askPhT=null;function askPhRotate(){clearInterval(askPhT);let i=DAYN();askPhT=setInterval(()=>{const e=$('askPh');if(!e){clearInterval(askPhT);return;}i++;e.style.opacity=0;setTimeout(()=>{e.textContent=ASK_PH[i%3];e.style.opacity=1;},250);},4000);}
+function askOthers(){const A=window.__ASKME;return A&&A.os?A.os:[];}
+function openAsk(cat){const s=ASKS.st;$('askOut').innerHTML='';$('askNeed').style.display='none';$('askForm').style.display='';$('askMsg').textContent='';
+ $('askChips').innerHTML=ASKT.cats.map(c=>'<button type="button" class="chip'+(cat===c.id?' on':'')+'" data-c="'+c.id+'" onclick="askChip(\''+c.id+'\')">'+esc(c.icon)+' '+esc(c.label)+'</button>').join('');
+ const os=askOthers();$('askWho').innerHTML='<option value="-1">나 혼자</option>'+os.map((o,i)=>'<option value="'+i+'">'+esc(String(o.p.name))+(o.p.rel?' ('+esc(o.p.rel)+')':'')+'</option>').join('');$('askWho').value=String(ASKS.who>=0&&ASKS.who<os.length?ASKS.who:-1);
+ ASKS.cat=cat||null;$('askIn').value='';$('askIn').placeholder=ASK_PH[DAYN()%3];askBtnUpd();$('mAsk').style.display='flex';
+ if(s&&s.freeLeft===0&&!s.stars){askShowNeed();}else setTimeout(()=>$('askIn').focus(),80);}
+function askChip(id){ASKS.cat=ASKS.cat===id?null:id;document.querySelectorAll('#askChips .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===ASKS.cat));const c=askCat(id);if(c&&c.person&&$('askWho').value==='-1'&&askOthers().length){$('askMsg').className='msg info';$('askMsg').textContent='누구와의 궁합인지 위에서 골라 주세요.';}}
+function askBtnUpd(){const s=ASKS.st;const b=$('askGo');if(b)b.textContent=s&&s.freeLeft===0&&s.stars>0?'✦ 1로 물어보기':'별에게 물어보기';}
+function askShowNeed(){$('askForm').style.display='none';$('askOut').innerHTML='';$('askNeed').style.display='';}
+async function askGo(){const m=$('askMsg');m.className='msg';m.textContent='';const text=$('askIn').value.trim();const flag=askFlag(text);
+ if(flag==='crisis'){$('askOut').innerHTML='<div class="askcard safe"><p>'+esc(ASKT.safe.crisis)+'</p></div>';return;}
+ let cat=ASKS.cat||askClassify(text);if(!cat){m.className='msg info';m.textContent=ASKT.safe.unknown;return;}
+ const os=askOthers();const wi=+$('askWho').value;const other=wi>=0?os[wi]:null;const c=askCat(cat);
+ if(c.person&&!other){m.className='msg info';m.textContent=os.length?'누구와의 궁합인지 「누구와 관련된 고민인가요?」에서 골라 주세요.':'먼저 「+ 인연 추가」로 그 사람을 행성으로 넣어 주세요.';return;}
+ const me=window.__ASKME&&window.__ASKME.me;if(!me){m.textContent='내 사주를 먼저 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.';return;}
+ const key='yw_ask_'+askToday()+'_'+cat+'_'+(other?String(other.p.name):'');let note='';
+ let cached=null;try{cached=localStorage.getItem(key);}catch(e){}
+ if(!cached){const b=$('askGo');b.disabled=true;loading('askMsg');let res;try{res=await run('askUse',S.token,cat);}catch(e){b.disabled=false;m.className='msg';m.textContent=e.message||String(e);return;}b.disabled=false;m.className='msg';m.textContent='';
+  if(res.need){ASKS.st=res.state;starChipUpd();askShowNeed();return;}ASKS.st=res.state;starChipUpd();askBtnUpd();note=res.used==='free'?ASKT.free.first:'별 조각 1개로 물었어요. 남은 별 조각 '+res.state.stars+'개.';try{localStorage.setItem(key,'1');}catch(e){}}
+ else note=ASKT.free.same;
+ const html=(flag==='expert'?'<p class="askexp">'+esc(ASKT.safe.expert)+'</p>':'')+'<p class="askfree">'+esc(note)+'</p>'+askAnswer(me,cat,other,text.slice(0,20))+'<div class="btns askafter"><button onclick="askShare()">답변 공유</button><button onclick="openAsk()">다른 걸 묻기</button>'+(other?'':(os.length?'<button onclick="ASKS.who=0;openAsk(\'compat\')">인연에게도 물어보기</button>':''))+'</div>';
+ $('askForm').style.display='none';$('askOut').innerHTML='<div class="askfall"><i></i></div>'+html;setTimeout(()=>{const f=$('askOut').querySelector('.askfall');if(f)f.remove();},1300);$('askOut').scrollIntoView({block:'start'});}
+async function askShare(){const card=$('askOut').querySelector('.askcard');if(!card)return;const t='[인연우주 · 별에게 묻기]\n'+[...card.querySelectorAll('.asksec')].slice(0,1).map(s=>s.querySelector('p').textContent).join('\n')+'\n\n나도 별에게 물어보기 → '+APP_LINK;
+ try{if(navigator.share){await navigator.share({title:'인연우주',text:t});return;}}catch(e){}try{await navigator.clipboard.writeText(t);toast('복사했어요. 카톡에 붙여넣기 하면 돼요.');}catch(e){toast('공유하지 못했어요.');}}
+// 별 조각 하늘
+function openSky(){$('menu').classList.remove('open');skyRender();$('mSky').style.display='flex';askLoad().then(skyRender);}
+function skyRender(){const s=ASKS.st||{stars:0,freeLeft:1,welcome:false,claimed:false,planetGiven:0};const pc=Math.min(((S.recs&&S.recs[0]&&S.recs[0].partners)||[]).length,10);
+ $('skyBal').innerHTML='<div class="skybig">✦</div><b>지금 내 하늘에 별 조각 '+s.stars+'개</b><small>'+(s.freeLeft>0?'오늘 첫 질문은 무료예요':'오늘의 무료 질문은 썼어요 · 별 조각 1개로 이어서 물을 수 있어요')+'</small>';
+ const row=(done,a,b,fn)=>'<button class="skyrow'+(done?' done':'')+'" '+(done?'disabled':'onclick="'+fn+'"')+'>'+(done?b:a)+'</button>';
+ $('skyWays').innerHTML=row(s.welcome,'첫 선물 ✦3 받기','첫 선물 받았어요 ✓',"skyClaim('welcome')")+row(s.claimed,'오늘의 별빛 ✦1 줍기','오늘은 주웠어요, 내일 또 만나요',"skyClaim('daily')")+(pc>s.planetGiven?row(false,'인연 별 ✦'+(pc-s.planetGiven)+' 받기 · 인연 별 '+s.planetGiven+'/10','',"skyClaim('planet')"):'<button class="skyrow" onclick="closeM(\'mSky\');openPart()">새 인연 맞이하기 ✦+1 · 인연 별 '+s.planetGiven+'/10</button>');}
+async function skyClaim(k){try{const r=await run('starClaim',S.token,k);ASKS.st=r.state;starChipUpd();skyRender();if(r.added)toast('별 조각 '+r.added+'개를 주웠어요 ✦');}catch(e){toast(e.message||String(e));}}
+async function askPlanetHint(){try{await askLoad();const pc=Math.min(((S.recs&&S.recs[0]&&S.recs[0].partners)||[]).length,10);if(ASKS.st&&pc>ASKS.st.planetGiven)setTimeout(()=>toast('새 인연이 왔어요. ✦ 별 조각 하늘에서 인연 별을 받아 가세요'),2500);}catch(e){}}
 </script>
 
 </body></html>
