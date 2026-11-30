@@ -408,6 +408,42 @@ details.lfold table .stars,details.lfold table i.s{white-space:nowrap}
 details.lfold[open]{overflow-x:auto!important}
 
 @media (max-width:374px){.page table.mse th,.page table.mse td{padding-left:2px!important;padding-right:2px!important}.page table.mse{font-size:12px}}
+
+/* v53 디자인 정리 (합동 리뷰 TOP5) */
+:root{--ink2:#1B1F3B;--sub:#5B6072;--pt:#5B4BC4;--gold:#E0A82E}
+.page{color:var(--ink2)}
+/* 1. 설명 박스 한 가지 스타일로 통일 */
+.voices{align-items:start}
+.vbox,.vbox.ex,.vbox.easy,.vbox.shin,.vbox.tip{background:#F6F3FF!important;border-left:3px solid #7C6BE0!important;border-radius:12px!important;color:var(--ink2)}
+.vbox .vt,.vbox.ex .vt,.vbox.easy .vt,.vbox.shin .vt,.vbox.tip .vt{color:var(--pt)!important;font-size:13px!important;font-weight:800!important;letter-spacing:.2px}
+.vbox.easy .vt::before{content:'✦ '}.vbox.shin .vt::before{content:'☾ '}.vbox.tip .vt::before{content:'✧ '}.vbox.ex .vt::before{content:'◇ '}
+.vbox.shin{border-left-color:#E0A82E!important}
+/* 2. 명리 해설 보기 줄: 얇게 */
+.voices details.vbox,.voices details{padding:10px 12px!important;background:transparent!important;border:1px solid #D9D3F5!important;border-left-width:1px!important}
+.voices details>summary{font-size:14.5px;color:var(--pt);font-weight:700;cursor:pointer}
+/* 3. 표·점수 색 진정 */
+.heat td.h3{background:#E3F4EA!important;color:#1D6B45!important}.heat td.h2{background:#FFF6DB!important;color:#7A5A00!important}.heat td.h1{background:#F7F2FF!important;color:#5B4BC4!important}
+.stars .s.on,i.s.on{color:var(--gold)!important}
+.curc{border-color:var(--gold)!important;background:#FFFBF0!important;box-shadow:0 0 0 1px var(--gold) inset}
+.dw.cur,.dws .cur{outline-color:var(--gold)!important;border-color:var(--gold)!important}
+/* 4. 글자 크기·위계 */
+@media (max-width:820px){.page{font-size:16px}.page .vbox{font-size:15.5px!important}.page .card p,.page .dwc p{font-size:15.5px!important}}
+.page .phead .sub,.page .phead small{color:var(--sub)}
+.kw span{background:#F3F0FF!important;border-color:#E6E0FF!important;color:var(--pt)!important;font-weight:600;font-size:13.5px!important;padding:4px 12px!important}
+.cv-3>div .ct,.cv-3 b.lb{color:var(--pt)}
+/* 5. 펼치기 바: 연보라 바탕 + 보라 버튼 (눈에 띄되 무겁지 않게) */
+details.lfold{background:#EEE9FF!important;box-shadow:none!important;border:1.5px solid #C9BFF7!important}
+details.lfold>summary{color:var(--ink2)!important}
+details.lfold .lft b{color:var(--ink2)!important}details.lfold .lft small{color:var(--sub)!important}
+details.lfold .lfic{background:#fff!important;color:var(--pt)!important}
+details.lfold .lfch{background:var(--pt)!important;color:#fff!important}
+details.lfold[open]>summary{background:#EEE9FF!important}
+details.lfold[open] .lfch{background:#fff!important;color:var(--pt)!important;box-shadow:0 0 0 1.5px var(--pt) inset}
+/* 메뉴 글씨 크기 라벨 */
+#menu .fsz span{color:#3A3F5C!important;font-weight:700}
+/* 별에게 묻기: 별의 한마디 강조 */
+.asksec.one p{font-family:'Noto Serif KR',serif;font-size:21px!important;line-height:1.5}
+.asksec.one h4::before{content:'✦ '}
 </style></head>
 <body>
 <script>
@@ -1985,7 +2021,7 @@ function askToday(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,1
 function askBarHtml(){return '<div class="askbar noprint" role="button" tabindex="0" onclick="openAsk()" onkeydown="if(event.key===\'Enter\')openAsk()"><span class="askmg">🔍</span><span class="asktx"><b>별에게 묻기</b> · <span id="askPh">'+ASK_PH[DAYN()%3]+'</span></span><span class="askbadge" id="askBadge">오늘 무료 1</span></div>';}
 function askBadgeTxt(){const s=ASKS.st;if(!s)return '오늘 무료 1';return s.freeLeft>0?'오늘 무료 1':s.stars>0?'✦ 1개로 묻기':'별빛 채우기';}
 function starChipUpd(){const s=ASKS.st;const c=$('starChip');if(c&&s){c.innerHTML='✦ '+s.stars+(askHasGift()?'<i class="dot"></i>':'');c.classList.toggle('zero',!s.stars);}const b=$('askBadge');if(b)b.textContent=askBadgeTxt();}
-function askHasGift(){const s=ASKS.st;if(!s)return false;const pc=((S.recs&&S.recs[0]&&S.recs[0].partners)||[]).length;return !s.welcome||!s.claimed||Math.min(pc,10)>s.planetGiven;}
+function askHasGift(){const s=ASKS.st;if(!s)return false;const pc=((S.recs&&S.recs[0]&&S.recs[0].partners)||[]).length;return !s.welcome||Math.min(pc,10)>s.planetGiven;}
 async function askLoad(){if(!S.token)return;try{ASKS.st=await run('askState',S.token);}catch(e){}starChipUpd();}
 let askPhT=null;function askPhRotate(){clearInterval(askPhT);let i=DAYN();askPhT=setInterval(()=>{const e=$('askPh');if(!e){clearInterval(askPhT);return;}i++;e.style.opacity=0;setTimeout(()=>{e.textContent=ASK_PH[i%3];e.style.opacity=1;},250);},4000);}
 function askOthers(){const A=window.__ASKME;return A&&A.os?A.os:[];}
@@ -2017,7 +2053,7 @@ function openSky(){$('menu').classList.remove('open');skyRender();$('mSky').styl
 function skyRender(){const s=ASKS.st||{stars:0,freeLeft:1,welcome:false,claimed:false,planetGiven:0};const pc=Math.min(((S.recs&&S.recs[0]&&S.recs[0].partners)||[]).length,10);
  $('skyBal').innerHTML='<div class="skybig">✦</div><b>지금 내 하늘에 별 조각 '+s.stars+'개</b><small>'+(s.freeLeft>0?'오늘 첫 질문은 무료예요':'오늘의 무료 질문은 썼어요 · 별 조각 1개로 이어서 물을 수 있어요')+'</small>';
  const row=(done,a,b,fn)=>'<button class="skyrow'+(done?' done':'')+'" '+(done?'disabled':'onclick="'+fn+'"')+'>'+(done?b:a)+'</button>';
- $('skyWays').innerHTML=row(s.welcome,'첫 선물 ✦3 받기','첫 선물 받았어요 ✓',"skyClaim('welcome')")+row(s.claimed,'오늘의 별빛 ✦1 줍기','오늘은 주웠어요, 내일 또 만나요',"skyClaim('daily')")+(pc>s.planetGiven?row(false,'인연 별 ✦'+(pc-s.planetGiven)+' 받기 · 인연 별 '+s.planetGiven+'/10','',"skyClaim('planet')"):'<button class="skyrow" onclick="closeM(\'mSky\');openPart()">새 인연 맞이하기 ✦+1 · 인연 별 '+s.planetGiven+'/10</button>');}
+ $('skyWays').innerHTML=row(s.welcome,'첫 선물 ✦3 받기','첫 선물 받았어요 ✓',"skyClaim('welcome')")+(pc>s.planetGiven?row(false,'인연 별 ✦'+(pc-s.planetGiven)+' 받기 · 인연 별 '+s.planetGiven+'/10','',"skyClaim('planet')"):'<button class="skyrow" onclick="closeM(\'mSky\');openPart()">새 인연 맞이하기 ✦+1 · 인연 별 '+s.planetGiven+'/10</button>');}
 async function skyClaim(k){try{const r=await run('starClaim',S.token,k);ASKS.st=r.state;starChipUpd();skyRender();if(r.added)toast('별 조각 '+r.added+'개를 주웠어요 ✦');}catch(e){toast(e.message||String(e));}}
 async function askPlanetHint(){try{await askLoad();const pc=Math.min(((S.recs&&S.recs[0]&&S.recs[0].partners)||[]).length,10);if(ASKS.st&&pc>ASKS.st.planetGiven)setTimeout(()=>toast('새 인연이 왔어요. ✦ 별 조각 하늘에서 인연 별을 받아 가세요'),2500);}catch(e){}}
 
