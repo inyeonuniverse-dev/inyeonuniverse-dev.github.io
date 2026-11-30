@@ -480,6 +480,20 @@ details.lfold[open] .lfch{background:#fff!important;color:var(--pt)!important;bo
 .mapshare button,.page button.pri{min-height:44px}
 .tabbar button{color:#B8B4D8!important}
 .cv-3>div>.ct,.cv-3 .ct{font-size:14px!important;font-weight:800!important}
+
+/* v56 초대·이어진 별 */
+.spick{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1.5px solid #E3DEF5;border-radius:14px;margin:8px 0;cursor:pointer;background:#fff}
+.spick:has(input:checked){border-color:#5B4BC4;background:#F6F3FF}
+.spick input{margin-top:4px;accent-color:#5B4BC4}.spick b{display:block;font-size:15px;color:#1B1F3B}.spick b small{font-size:11px;background:#5B4BC4;color:#fff;border-radius:6px;padding:1px 6px;margin-left:4px;font-weight:700}.spick span>small{display:block;color:#5A5F73;font-size:13px;margin-top:2px;line-height:1.5}
+.invlink{margin:12px 0 6px;padding:12px;border-radius:12px;background:#F6F3FF;color:#3E2FA8;font-weight:700;word-break:break-all;font-size:14px}
+.invbanner{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#1B2350,#3A2C8F);color:#FFE7A8;font-size:15px}
+.invbanner b{color:#fff}
+.linkbox{margin-top:16px}.lkhead b{font-size:17px;color:#1B1F3B}.lkhead small{display:block;color:#5A5F73;margin:2px 0 8px}
+.lkrow{border-top:1px solid #EFEAF6;padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}
+.lkn small{display:block;color:#5A5F73;font-size:12.5px}.lkn b{font-size:16px}
+.lkp{text-align:right}.lkp b{font-size:24px;color:#5B4BC4;margin-left:6px}.lkbadge{background:#FFF4D6;color:#7A5200;border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px}
+.lku{grid-column:1/-1;font-size:14px;color:#3A3F5C;background:#F6F3FF;border-radius:10px;padding:8px 10px}
+.lkbtn{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:space-between}.lkbtn select{padding:6px 8px;border-radius:10px;border:1px solid #D9D3F5}
 </style></head>
 <body>
 <script>
@@ -1119,9 +1133,9 @@ function relSummary(A,B,ab,ba){const pos=ab.reasons.filter(x=>x.pt>0).sort((a,b)
 const MAPELC=['#4CB782','#F0645A','#E3A93B','#C9CED8','#3E5BA9'];const PLN=['목성','화성','토성','금성','수성'];const PLG=[['#9BE7BF','#2F8F5E'],['#FFB4A2','#D9483B'],['#FFE19A','#D18E1C'],['#FFFFFF','#9AA3B2'],['#9CB8FF','#2C46A0']];
 window.__MAP=null;
 function mapPage(me,os,ctx){if(!ctx.app)return '';
- if(!os.length)return `<section class="page mapp" id="sec-map">${pageHead(me,'인연 우주','내 주변 사람들이 도는 나만의 우주')}<div class="mapempty"><div class="mi">✦</div><div class="stage">새벽 우주</div><b>${pickDay(STORY.emptyTitle)}</b><p class="small">${pickDay(STORY.emptyBody,1)}</p><button class="pri" onclick="openPart()">첫 인연 넣기</button></div></section>`;
+ if(!os.length)return `<section class="page mapp" id="sec-map">${pageHead(me,'인연 우주','내 주변 사람들이 도는 나만의 우주')}<div class="mapempty"><div class="mi">✦</div><div class="stage">새벽 우주</div><b>${pickDay(STORY.emptyTitle)}</b><p class="small">${pickDay(STORY.emptyBody,1)}</p><button class="pri" onclick="openPart()">첫 인연 넣기</button></div><div class="card linkbox noprint" id="linkBox"></div></section>`;
  window.__MAP={all:[me,...os],center:0,sel:null};
- return `<section class="page mapp" id="sec-map">${pageHead(me,'인연 우주',`${stageOf(os.length)[0]} · 행성 ${os.length}개`)+`<p class="stagemsg" id="stageMsg">${stageMsgFor(os.length)}</p>${nextStageLine(os.length)}${os.length>=5?`<div class="constbox" id="constBox"></div>`:''}`}<div id="mapCenterBar" class="mcbar"></div><div class="relmapwrap" id="mapSvg"></div><div class="mchips" id="mapChips"></div><div class="card"><div class="ct" id="mapRankTitle">케미 순위</div><div id="mapRank"></div></div><p class="small" id="mapMeans"></p></section>`;}
+ return `<section class="page mapp" id="sec-map">${pageHead(me,'인연 우주',`${stageOf(os.length)[0]} · 행성 ${os.length}개`)+`<p class="stagemsg" id="stageMsg">${stageMsgFor(os.length)}</p>${nextStageLine(os.length)}${os.length>=5?`<div class="constbox" id="constBox"></div>`:''}`}<div id="mapCenterBar" class="mcbar"></div><div class="relmapwrap" id="mapSvg"></div><div class="mchips" id="mapChips"></div><div class="card"><div class="ct" id="mapRankTitle">케미 순위</div><div id="mapRank"></div></div><p class="small" id="mapMeans"></p><div class="card linkbox noprint" id="linkBox"></div></section>`;}
 function mapCenter(i){const M=window.__MAP;M.center=i;M.sel=null;closeSheet();drawMap();document.getElementById('sec-map').scrollIntoView({behavior:'smooth'});}
 function mapTap(i){const M=window.__MAP;M.sel=i;drawMap();const A=M.all[M.center],B=M.all[i];const ab=relation(A,B),ba=relation(B,A);const avg=Math.round((ab.overall+ba.overall)/2);
  const nA=M.center===0?'나':esc(String(A.p.name)), nB=i===0?'나':esc(String(B.p.name));
@@ -1754,7 +1768,7 @@ function askAnswer(me,catId,other,seedExtra){const c=askCat(catId);if(!c)return 
   <p class="hint" style="margin-top:12px;text-align:center">처음이면 <a href="#" onclick="tab('reg');return false">처음 왔어요</a> · 비밀번호를 잊었으면 <a href="#" onclick="tab('find');return false">비밀번호 찾기</a></p>
  </div>
  <div id="fReg">
-  <div class="guide">내 정보를 넣고 <b>비밀번호를 새로 만들면</b> 바로 내 사주가 나와요. 다음부터는 <b>아이디</b>와 비밀번호로 들어오면 돼요.<br></div>
+  <div class="invbanner" id="invBanner" style="display:none"></div><div class="guide">내 정보를 넣고 <b>비밀번호를 새로 만들면</b> 바로 내 사주가 나와요. 다음부터는 <b>아이디</b>와 비밀번호로 들어오면 돼요.<br></div>
   <div class="fld"><label>아이디 <small style="color:var(--mute)">(영어 소문자·숫자 4~20자, 다음부터 이걸로 들어와요)</small></label><input id="rUid" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="예: minji0505" oninput="uidHint(this)"></div>
   <div class="two"><div class="fld"><label>이름</label><input id="rName" oninput="clr('rMsg')"></div><div class="fld"><label>성별</label><select id="rGender"><option value="">골라 주세요</option><option value="M">남성</option><option value="F">여성</option></select></div></div>
   <div class="fld"><label>생일</label><div id="rDT"></div><div class="note">음력 생일이면 왼쪽에서 "음력"을 고르세요. 알아서 바꿔 계산해요.</div></div>
@@ -1763,7 +1777,7 @@ function askAnswer(me,catId,other,seedExtra){const c=askCat(catId);if(!c)return 
   <div class="fld"><label>비밀번호 찾기 질문 <small style="color:var(--mute)">(비밀번호를 잊었을 때 이 질문으로 찾아요)</small></label><select id="rHintQ" onchange="$('rHintQ2').classList.toggle('hidden',this.value!=='직접')"><option value="">질문을 골라 주세요</option><option>내가 졸업한 초등학교 이름은?</option><option>가장 좋아하는 음식은?</option><option>처음 키운 반려동물 이름은?</option><option>내 보물 1호는?</option><option value="직접">직접 쓸게요</option></select><input id="rHintQ2" class="hidden" placeholder="질문을 직접 써 주세요" style="margin-top:6px"></div>
   <div class="fld"><label>찾기 질문 정답</label><input id="rHintA" placeholder="예: 떡볶이" oninput="clr('rMsg')"><div class="note">비밀번호를 잊었을 때 이 정답을 맞히면 비밀번호를 새로 정할 수 있어요. <b>나중에도 바로 떠오르는 쉬운 답</b>으로 써 주세요. (띄어쓰기는 상관없어요)</div></div>
   <div class="psec"><h3>내 곁에 띄울 첫 행성 <small style="color:var(--mute);font-weight:400">(안 넣어도 돼요 · 여러 명 가능)</small></h3><div class="note">넣은 사람은 내 우주에 행성으로 떠올라요.</div><div id="rPartners"></div><button onclick="addP('rPartners')">+ 행성 띄우기</button></div>
-  <div class="agree" id="rAgreeBox"><label class="chk"><input type="checkbox" id="rAge14"> 만 14세 이상이에요</label><label class="chk"><input type="checkbox" id="rAgree"> <span><a href="https://inyeonuniverse-dev.github.io/terms.html" target="_blank">이용약관</a>과 <a href="https://inyeonuniverse-dev.github.io/privacy.html" target="_blank">개인정보처리방침</a>에 동의해요</span></label></div>
+  <div class="fld" id="regShare" style="display:none"><label>초대한 분에게 내 별을 얼마나 보여 줄까요?</label><div id="regSharePick"></div></div><div class="agree" id="rAgreeBox"><label class="chk"><input type="checkbox" id="rAge14"> 만 14세 이상이에요</label><label class="chk"><input type="checkbox" id="rAgree"> <span><a href="https://inyeonuniverse-dev.github.io/terms.html" target="_blank">이용약관</a>과 <a href="https://inyeonuniverse-dev.github.io/privacy.html" target="_blank">개인정보처리방침</a>에 동의해요</span></label></div>
   <div class="msg" id="rMsg" aria-live="polite"></div><button class="pri big" onclick="doReg()">내 태양 띄우기</button>
  </div>
  <div id="fFind" class="hidden">
@@ -1779,7 +1793,7 @@ function askAnswer(me,catId,other,seedExtra){const c=askCat(catId);if(!c)return 
 <span class="who" role="button" tabindex="0" onclick="goSec('sec-cover')" style="cursor:pointer"><span class="logo">✦</span> <span id="hello"></span></span><button id="starChip" class="starchip" onclick="openSky()" aria-label="별 조각 하늘">✦ 0</button><button class="pri sm" onclick="openPart()">+ 인연 추가</button>
  <span class="more"><button class="sm" onclick="$('menu').classList.toggle('open')">⋯</button><span class="menu" id="menu"><div id="myUid" class="hidden" style="padding:8px 14px 4px;font-size:12.5px;color:var(--mute)"></div><button id="bAdmin" class="hidden" onclick="toggleAdmin()" style="color:#5b4bd6;font-weight:800">관리자 화면</button>
 <div class="msec"><button class="mlab" onclick="mSec(this)" aria-expanded="false">보기 설정</button><div class="mbody"><div class="fsz" role="group" aria-label="글씨 크기"><span>글씨 크기</span><button data-f="0" onclick="setFont(0)">보통</button><button data-f="1" onclick="setFont(1)">크게</button><button data-f="2" onclick="setFont(2)">아주 크게</button></div><button id="bDeep" onclick="toggleDeep()">자세히 보기 모드</button><button id="bRaw" onclick="toggleRaw()">원래 별빛 보기 <small class="hint" style="display:block;font-size:11.5px">점수를 계산된 그대로</small></button>
-</div></div><div class="msec"><button class="mlab" onclick="mSec(this)" aria-expanded="false">저장·공유</button><div class="mbody"><button onclick="$('menu').classList.remove('open');savePdf()">PDF로 저장하기</button><button onclick="$('menu').classList.remove('open');const b=document.querySelector('.mapshare button');if(b){goSec('sec-map');setTimeout(()=>b.click(),500);}">내 우주 공유하기</button>
+</div></div><div class="msec"><button class="mlab" onclick="mSec(this)" aria-expanded="false">저장·공유</button><div class="mbody"><button onclick="openInvite()">✦ 친구 초대하기</button><button onclick="$('menu').classList.remove('open');savePdf()">PDF로 저장하기</button><button onclick="$('menu').classList.remove('open');const b=document.querySelector('.mapshare button');if(b){goSec('sec-map');setTimeout(()=>b.click(),500);}">내 우주 공유하기</button>
 </div></div><div class="msec"><button class="mlab" onclick="mSec(this)" aria-expanded="false">내 계정</button><div class="mbody"><button id="bUid" class="hidden" onclick="openUid()" style="color:#5b4bd6;font-weight:700">아이디 만들기 <small style="background:#5b4bd6;color:#fff;border-radius:6px;padding:1px 5px;font-size:10px">NEW</small></button><button onclick="openMe()">내 정보 고치기</button><button onclick="openPw()">비밀번호·힌트 바꾸기</button>
 </div></div><div class="msec"><button class="mlab" onclick="mSec(this)" aria-expanded="false">도움·문의</button><div class="mbody"><button onclick="$('menu').classList.remove('open');goSec('sec-dict');setTimeout(()=>{const d=document.querySelector('#sec-dict details.lfold');if(d)d.open=true;},300)">용어 사전</button><button onclick="openFb()">건의하기</button><button onclick="window.open('mailto:inyeonuniverse@gmail.com?subject='+encodeURIComponent('[인연우주] 문의'),'_top')">문의하기 (이메일)</button><button onclick="deleteMe()" class="mdel">계정 삭제</button>
 </div></div><button onclick="logout()" style="border-top:1px solid #EFE7D8;margin-top:6px">로그아웃</button></span></span></div>
@@ -1820,6 +1834,8 @@ function askAnswer(me,catId,other,seedExtra){const c=askCat(catId);if(!c)return 
 <div class="skysoon"><b>더 큰 별빛이 오고 있어요 <span>✦ 준비 중</span></b><p>별 조각을 더 담을 수 있는 길을 준비하고 있어요. 열리는 날, 이곳에서 가장 먼저 만나요.</p><small>웹사이트에서 먼저 열리고, 안드로이드 앱으로도 이어질 예정이에요. 아이폰은 웹사이트에서 함께할 수 있어요.</small></div>
 <p class="hint" style="margin-top:12px">별 조각은 무리하지 않고 모으는 만큼만 써요. 어린 친구는 보호자와 함께 이용해 주세요.</p></div></div>
 <div id="mToday" class="modal noprint"><div><div class="askhead"><h2 style="margin:0">오늘의 별 카드</h2><button class="linkbtn" onclick="closeM('mToday')">닫기</button></div><div id="todayImg" style="margin-top:10px"></div></div></div>
+<div id="mInvite" class="modal noprint"><div><div class="askhead"><h2 style="margin:0">친구 초대하기</h2><button class="linkbtn" onclick="closeM('mInvite')">닫기</button></div><p class="hint">친구에게 내 별을 얼마나 보여 줄지 골라 주세요. 언제든 바꾸거나 끊을 수 있어요. 이름·생일은 절대 보이지 않아요.</p><div id="invPick"></div><div class="msg" id="invMsg"></div><button class="pri big" style="width:100%" onclick="makeInvite()">초대 링크 만들기</button><div id="invOut"></div></div></div>
+<div id="mInvAcc" class="modal noprint"><div><h2 style="margin-top:0">✦ <span id="invAccName"></span>님의 초대예요</h2><p class="hint">서로의 우주에 별로 이어져요. 내 별을 얼마나 보여 줄지 골라 주세요. 상대도 허락한 만큼만 보여요.</p><div id="invAccPick"></div><div class="msg" id="invAccMsg"></div><div class="btns"><button onclick="sessionStorage.removeItem('yw_inv');closeM('mInvAcc')">다음에</button><button class="pri" onclick="acceptInvite()">별 이어 주기</button></div></div></div>
 <div id="mMe" class="modal noprint"><div><h2 style="margin-top:0">내 정보 고치기</h2><p class="hint">생일이나 태어난 시간을 고치면 내 사주와 궁합이 새로 계산돼요. 아이디와 비밀번호는 그대로예요.</p>
  <div class="two"><div class="fld"><label>이름</label><input id="mName" maxlength="20"></div><div class="fld"><label>성별</label><select id="mGender"><option value="M">남성</option><option value="F">여성</option></select></div></div>
  <div class="fld"><label>생일</label><div id="mDT"></div><div class="note">음력 생일이면 왼쪽에서 "음력"을 고르세요.</div></div>
@@ -1895,7 +1911,7 @@ function tab(t){['login','reg','find'].forEach(k=>{const f={login:'fLogin',reg:'
 function ctx(){const d=new Date();return {year:d.getFullYear(),today:`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`,verified:VERIFIED,pairs:true,app:true};}
 function toP(r){return {name:r.name,gender:r.gender,date:r.date,time:r.time||null,city:r.city,lon:CITIES[r.city]||126.98,yaja:!!r.yaja,dwNum:r.dwNum||undefined,rel:r.rel||null};}
 function goSec(id){const e=document.getElementById(id)||document.getElementById(id==='sec-rel'?'sec-map':'sec-cover');if(e)e.scrollIntoView({behavior:'smooth'});}
-function show(rec,others,goRel){$('report').innerHTML=greetHtml(rec,others)+buildReport(toP(rec),(others||[]).map(toP),ctx());try{liteFold();}catch(e){}try{decorateTopics();}catch(e){}setTimeout(()=>{askPhRotate();starChipUpd();},0);if(typeof drawMap==='function')drawMap();if(window.innerWidth>=900)document.querySelectorAll('details.exd').forEach(d=>d.open=true);document.title=rec.name+'님의 인연우주';if(goRel){goSec('sec-map');return;}
+function show(rec,others,goRel){$('report').innerHTML=greetHtml(rec,others)+buildReport(toP(rec),(others||[]).map(toP),ctx());try{liteFold();}catch(e){}try{decorateTopics();}catch(e){}setTimeout(()=>{askPhRotate();starChipUpd();loadLinks();invAfterLogin();},0);if(typeof drawMap==='function')drawMap();if(window.innerWidth>=900)document.querySelectorAll('details.exd').forEach(d=>d.open=true);document.title=rec.name+'님의 인연우주';if(goRel){goSec('sec-map');return;}
  if(goRel){const t=[...document.querySelectorAll('.page')].find(p=>p.textContent.includes('관계운 총정리'));if(t){t.scrollIntoView({behavior:'smooth'});return;}}window.scrollTo(0,0);}
 function enter(res,name){try{if(res.token&&res.keep)localStorage.setItem('yw_tok',res.token);else localStorage.removeItem('yw_tok');localStorage.setItem('yw_seen','1');}catch(e){}if(res.recs&&res.recs[0]&&res.recs[0].name)name=res.recs[0].name;S.mode=res.mode;S.token=res.token||null;setTimeout(askLoad,600);S.name=name;S.recs=res.recs;setTimeout(uidMenu,0);
  $('gate').classList.add('hidden');$('top').classList.remove('hidden');$('tabbar').classList.remove('hidden');document.body.classList.add('logged');$('hello').textContent=`${name}님`;
@@ -1921,7 +1937,7 @@ async function doReg(){clr('rMsg');document.querySelectorAll('#fReg .bad-in').fo
  const partners=readP('rPartners','rMsg');if(partners===null)return;
  const x={uid,name,gender:$('rGender').value,date,time:readTime($('rTM')),city:$('rCity').value,partners:partners.map(p=>{const q=Object.assign({},p);delete q.real;return q;}),agree:true,age14:true};
  loading('rMsg');
- try{const r=await run('register',x,pw,{q:hq,a:ha},{dev:devId()});$('rMsg').className='msg';$('rMsg').textContent='';saveReal(r.recs[0].id,partners);enter(r,name);showDone(uid);}catch(e){$('rMsg').className='msg';$('rMsg').textContent=e.message||String(e);}}
+ try{const r=await run('register',x,pw,{q:hq,a:ha},{dev:devId(),invite:INV_CODE||null,share:(document.querySelector('input[name=regShareMode]:checked')||{}).value||'quiet'});try{sessionStorage.removeItem('yw_inv');}catch(e){}window.__INVDONE=1;$('rMsg').className='msg';$('rMsg').textContent='';saveReal(r.recs[0].id,partners);enter(r,name);showDone(uid);}catch(e){$('rMsg').className='msg';$('rMsg').textContent=e.message||String(e);}}
 
 async function doHints(){clr('fMsg');$('fHints').innerHTML='';const n=$('fName').value.trim(),d=readDate($('fDT'));if(!n)return bad('fName','fMsg','이름을 넣어 주세요.');if(!d||d==='PART'||d==='BAD'){$('fMsg').textContent=d==='BAD'?'달력에 없는 날짜예요.':'생일(년도 4자리·월·일)을 모두 넣어 주세요.';return;}
  try{const hs=await run('findHints',n,d);$('fHints').innerHTML=hs.map((h,i)=>`<div class="prow"><div style="font-weight:700;margin-bottom:8px">${hs.length>1?(i+1)+'. ':''}${esc(h.q)}</div><label>정답</label><input id="ha_${h.id}" placeholder="정답 (띄어쓰기 상관없어요)"><label style="margin-top:8px">새 비밀번호 <small style="color:var(--mute)">(6자 이상)</small></label><input id="np_${h.id}" type="password" autocomplete="new-password"><label style="margin-top:8px">새 비밀번호 한 번 더</label><input id="np2_${h.id}" type="password" autocomplete="new-password"><button class="pri big" style="margin-top:10px" onclick="doRecover('${h.id}')">새 비밀번호로 바꾸고 들어가기</button></div>`).join('')+'<p class="hint">정답이 맞으면 비밀번호를 새로 정할 수 있어요. 예전 비밀번호는 보안을 위해 누구도 볼 수 없어요.</p>';}catch(e){$('fMsg').textContent=e.message;}}
@@ -2049,7 +2065,7 @@ async function unlockName(id){const r=S.list.find(x=>x.id===id);try{await run('a
 async function setOwner(id){if(!confirm('이 사람을 관리자로 바꿀까요? 바꾸면 지금 관리자 기록은 일반 기록이 돼요.'))return;try{await run('adminSetOwner',S.token,id);await loadAdmin();}catch(e){alert(e.message);}}
 async function delOne(id){const r=S.list.find(x=>x.id===id);if(!confirm(r.name+' 기록을 삭제할까요? 되돌릴 수 없어요.'))return;try{await run('adminDelete',S.token,id);await loadAdmin();}catch(e){alert(e.message);}}
 document.addEventListener('click',e=>{if(!e.target.closest('.more'))$('menu').classList.remove('open');});
-$('heroImg').src=HERO_IMG;a11y();autoResume();$('rDT').innerHTML=dtHtml('');$('rTM').innerHTML=tmHtml('');$('fDT').innerHTML=dtHtml('');$('lDT').innerHTML=dtHtml('');
+$('heroImg').src=HERO_IMG;setTimeout(invGateInit,300);a11y();autoResume();$('rDT').innerHTML=dtHtml('');$('rTM').innerHTML=tmHtml('');$('fDT').innerHTML=dtHtml('');$('lDT').innerHTML=dtHtml('');
 
 // ===== 별에게 묻기 · 별 조각 하늘 (화면) =====
 const ASKS={st:null,cat:null,who:-1};
@@ -2139,6 +2155,27 @@ const TOPIC_RULES=[[/일과 직업|직업/,'work'],[/돈|재물/,'money'],[/연�
 function decorateTopics(){document.querySelectorAll('#report .card, #report .grid2 > div').forEach(c=>{if(c.classList.contains('topic'))return;const t=c.querySelector(':scope > .ct');if(!t)return;const tx=t.textContent;const r=TOPIC_RULES.find(x=>x[0].test(tx));if(!r)return;const k=r[1];c.classList.add('topic','t-'+k);
  const ic=document.createElement('span');ic.className='tic';ic.setAttribute('aria-hidden','true');ic.innerHTML='<img alt="" src="'+TOPIC_IC[k]+'">';t.prepend(ic);
  const wm=document.createElement('img');wm.className='wm';wm.alt='';wm.setAttribute('aria-hidden','true');wm.src=TOPIC_IC[k];c.appendChild(wm);});}
+
+// ===== 친구 초대 · 연결된 별 =====
+const SHOW_TXT={quiet:['조용히 연결','서로의 우주에 별로만 이어져요. 점수나 풀이는 보이지 않아요.'],pair:['우리 둘 궁합만','둘 다 허락하면 우리 둘 궁합 점수와 별명이 보여요.'],universe:['내 우주 같이 보기','우리 둘 궁합에 더해, 내 우주의 단계와 행성 수(가족·친구 몇 명)까지 보여요. 이름·생일은 보이지 않아요.']};
+const INV_CODE=(()=>{try{const q=new URLSearchParams(location.search).get('inv');if(q){sessionStorage.setItem('yw_inv',q);history.replaceState(null,'',location.pathname);}return sessionStorage.getItem('yw_inv');}catch(e){return null;}})();
+function showPick(name,def){return Object.entries(SHOW_TXT).map(([k,v])=>'<label class="spick"><input type="radio" name="'+name+'" value="'+k+'"'+(k===(def||'quiet')?' checked':'')+'><span><b>'+v[0]+(k==='quiet'?' <small>추천</small>':'')+'</b><small>'+v[1]+'</small></span></label>').join('');}
+function openInvite(){$('menu').classList.remove('open');$('invPick').innerHTML=showPick('invMode','quiet');$('invOut').innerHTML='';$('invMsg').textContent='';$('mInvite').style.display='flex';}
+async function makeInvite(){const m=$('invMsg');const mode=(document.querySelector('input[name=invMode]:checked')||{}).value||'quiet';loading('invMsg');try{const r=await run('inviteCreate',S.token,mode);m.textContent='';const url=APP_LINK+'?inv='+r.code;const t=(S.name||'')+'님이 인연우주로 초대했어요. 내 우주에 별로 이어져 볼래요? '+url;
+ $('invOut').innerHTML='<div class="invlink">'+esc(url)+'</div><div class="btns"><button class="pri" onclick="invShare(this)" data-t="'+esc(t)+'">초대 보내기</button><button onclick="invCopy(this)" data-u="'+esc(url)+'">링크 복사</button></div><p class="hint">링크는 30일 동안 쓸 수 있어요. 친구가 이 링크로 가입하면 둘 다 별 조각 2개를 받아요.</p>';}catch(e){m.className='msg';m.textContent=e.message||String(e);}}
+async function invShare(b){const t=b.dataset.t;try{if(navigator.share){await navigator.share({title:'인연우주 초대',text:t});return;}}catch(e){}try{await navigator.clipboard.writeText(t);toast('초대 글을 복사했어요. 카톡에 붙여넣기 하면 돼요.');}catch(e){}}
+async function invCopy(b){try{await navigator.clipboard.writeText(b.dataset.u);toast('링크를 복사했어요.');}catch(e){toast('링크를 길게 눌러 복사해 주세요.');}}
+async function invGateInit(){if(!INV_CODE)return;try{const r=await run('inviteInfo',INV_CODE);if(!r.ok){sessionStorage.removeItem('yw_inv');return;}window.__INV=r;const g=$('invBanner');if(g){g.innerHTML='✦ <b>'+esc(r.from)+'</b>님이 인연우주로 초대했어요';g.style.display='';}const sp=$('regShare');if(sp){sp.style.display='';$('regSharePick').innerHTML=showPick('regShareMode','quiet');}}catch(e){}}
+async function invAfterLogin(){if(!INV_CODE||!S.token||window.__INVDONE)return;window.__INVDONE=1;try{const r=window.__INV||await run('inviteInfo',INV_CODE);if(!r.ok)return;$('invAccName').textContent=r.from;$('invAccPick').innerHTML=showPick('accMode','quiet');$('mInvAcc').style.display='flex';}catch(e){}}
+async function acceptInvite(){const mode=(document.querySelector('input[name=accMode]:checked')||{}).value||'quiet';try{await run('inviteAccept',S.token,INV_CODE,mode);sessionStorage.removeItem('yw_inv');closeM('mInvAcc');toast('별이 이어졌어요 ✦');loadLinks();}catch(e){$('invAccMsg').textContent=e.message||String(e);}}
+async function loadLinks(){const box=$('linkBox');if(!box||!S.token)return;let L=[];try{L=await run('linkList',S.token);}catch(e){return;}
+ const lab=k=>SHOW_TXT[k]?SHOW_TXT[k][0]:k;
+ box.innerHTML='<div class="lkhead"><b>이어진 별</b><small>초대로 연결된 사람 · 서로 허락한 만큼만 보여요</small></div>'+(L.length?L.map(x=>'<div class="lkrow"><div class="lkn"><b>'+esc(x.name)+'</b><small>내가 보여 주는 것: '+lab(x.iShow)+' · 상대가 보여 주는 것: '+lab(x.oShow)+'</small></div>'+
+  (x.pair?'<div class="lkp"><span class="lkbadge">'+esc(x.pair.badge)+'</span>'+(x.pair.score>=70?'<b>'+x.pair.score+'</b>':'')+'</div>':'<div class="lkp hint">'+(x.iShow==='quiet'||x.oShow==='quiet'?'조용히 이어진 별이에요':'')+'</div>')+
+  (x.universe?'<div class="lku">'+esc(x.name)+'님의 우주: <b>'+esc(x.universe.stage)+'</b> · 행성 '+x.universe.planets+'개'+(Object.keys(x.universe.kinds).length?' ('+Object.entries(x.universe.kinds).map(([k,v])=>k+' '+v).join(', ')+')':'')+'</div>':'')+
+  '<div class="lkbtn"><select onchange="linkMode(\''+x.id+'\',this.value)">'+Object.keys(SHOW_TXT).map(k=>'<option value="'+k+'"'+(k===x.iShow?' selected':'')+'>'+lab(k)+'</option>').join('')+'</select><button class="linkbtn" onclick="linkCutUi(\''+x.id+'\')">연결 끊기</button></div></div>').join(''):'<p class="hint">아직 이어진 별이 없어요. 친구를 초대하면 서로의 우주에 별로 이어져요.</p>')+'<button class="pri" style="width:100%;margin-top:8px" onclick="openInvite()">✦ 친구 초대하기</button>';}
+async function linkMode(id,v){try{await run('linkSet',S.token,id,v);toast('보여 주는 범위를 바꿨어요.');loadLinks();}catch(e){toast(e.message||String(e));}}
+async function linkCutUi(id){if(!confirm('이 별과의 연결을 끊을까요? 상대의 화면에서도 사라져요.'))return;try{await run('linkCut',S.token,id);toast('연결을 끊었어요.');loadLinks();}catch(e){toast(e.message||String(e));}}
 </script>
 
 </body></html>
