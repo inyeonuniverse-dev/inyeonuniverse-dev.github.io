@@ -266,6 +266,15 @@ body.admmode .admband{display:flex}
 #menu .fsz{grid-template-columns:repeat(3,minmax(64px,1fr))}#menu .fsz button{white-space:nowrap}
 
 #menu .mdel{color:#9A93B0!important;font-size:13px!important;min-height:38px}
+
+/* v46 원래 별빛 보기 안내 */
+#mRaw .rawbox{background:radial-gradient(circle at 20% 0%,#3A2C8F,#1B1F4B 60%);color:#F1EEFF;max-width:440px;border-radius:22px;padding:24px 22px;position:relative;overflow:hidden}
+#mRaw .rawbox::before{content:'';position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 15%,#fff9,transparent),radial-gradient(1.5px 1.5px at 85% 60%,#fff6,transparent),radial-gradient(1px 1px at 40% 80%,#fff7,transparent);pointer-events:none}
+.rawhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.rawhead h2{margin:0;font-size:19px;color:#fff;flex:1 1 200px}.rawmoon{font-size:22px;color:#FFD66B}.rawtag{font-size:11.5px;background:#ffffff22;color:#E5DDFF;padding:3px 9px;border-radius:99px}
+.rawlist{list-style:none;padding:0;margin:0 0 16px}.rawlist li{display:flex;gap:10px;font-size:15.5px;line-height:1.6;padding:6px 0;border-bottom:1px solid #ffffff14}.rawlist li i{font-style:normal;color:#FFD66B;width:18px;flex:none;text-align:center}.rawlist b{color:#FFE7A3}
+.rawbtns{display:flex;flex-direction:column;gap:8px}.rawkeep{background:#FFD66B!important;color:#2A2205!important;font-weight:900;font-size:16px;padding:14px!important;border-radius:14px!important;border:0!important}.rawgo{background:transparent!important;color:#E5DDFF!important;border:1px solid #ffffff55!important;border-radius:14px!important;padding:10px!important;font-size:14px}
+.rawband{display:none;position:sticky;top:56px;z-index:38;max-width:720px;margin:0 auto;background:#EDE7FFee;color:#3E2FA8;font-size:13px;height:30px;align-items:center;justify-content:center;gap:4px;border-radius:0 0 12px 12px}.rawband .linkbtn{text-decoration:underline;color:#3E2FA8!important;font-weight:700}
+body.rawon.logged .rawband{display:flex}
 </style></head>
 <body>
 <script>
@@ -1056,7 +1065,7 @@ const DICT_EXTRA=[
  ['계산','야자시·조자시','밤 11시~새벽 1시(자시)를 어느 날로 볼지에 대한 두 가지 방식이에요. 학파마다 달라요.'],
  ['운의 흐름','대운','10년마다 바뀌는 인생의 계절. 대운수는 몇 살부터 첫 대운이 시작되는지를 말해요.'],
  ['운의 흐름','순행·역행','대운이 앞으로(순행) 흐르는지 거꾸로(역행) 흐르는지. 태어난 해의 음양과 성별로 정해져요.'],
- ['기본','점수 보는 법','화면의 점수는 원점수를 40 + 0.6 × 원점수(최대 99)로 바꿔 보여 줘요. 순서와 간격은 그대로예요. 메뉴의 \'원점수 보기\'를 켜면 계산된 원래 점수를 볼 수 있어요. 가족·배우자는 점수 대신 잘 맞는 점과 맞춰 갈 점으로 보여 줘요.'],
+ ['기본','점수 보는 법','화면의 점수는 원점수를 40 + 0.6 × 원점수(최대 99)로 바꿔 보여 줘요. 순서와 간격은 그대로예요. 마음이 다치지 않도록 부드럽게 다듬은 점수예요. 메뉴의 \'원래 별빛 보기\'를 켜면 계산된 그대로의 점수를 볼 수 있어요(낮게 보일 수 있어요). 가족·배우자는 점수 대신 잘 맞는 점과 맞춰 갈 점으로 보여 줘요.'],
  ['운의 흐름','세운·월운·일진','한 해의 운(세운), 한 달의 운(월운), 하루의 운(일진)이에요. 대운이 계절이라면 세운은 그해 날씨예요.'],
  ['운의 흐름','용신','내 사주의 균형을 맞춰 주는 가장 필요한 기운. 행운의 색·방향·습관이 여기서 나와요.'],
  ['운의 흐름','희신·기신·구신·한신','희신은 용신을 돕는 기운, 기신은 균형을 흐트러뜨리기 쉬운 기운, 구신은 기신을 돕는 기운, 한신은 큰 영향이 없는 기운이에요.'],
@@ -1200,7 +1209,7 @@ function setConstName(v){try{const M=window.__MAP;const id=M&&M.all[0]&&M.all[0]
 <div id="top" class="topbar noprint hidden">
 <span class="who" role="button" tabindex="0" onclick="goSec('sec-cover')" style="cursor:pointer"><span class="logo">✦</span> <span id="hello"></span></span><button class="pri sm" onclick="openPart()">+ 인연 추가</button>
  <span class="more"><button class="sm" onclick="$('menu').classList.toggle('open')">⋯</button><span class="menu" id="menu"><div id="myUid" class="hidden" style="padding:8px 14px 4px;font-size:12.5px;color:var(--mute)"></div><button id="bAdmin" class="hidden" onclick="toggleAdmin()" style="color:#5b4bd6;font-weight:800">관리자 화면</button>
-<div class="msec"><button class="mlab" onclick="mSec(this)" aria-expanded="false">보기 설정</button><div class="mbody"><div class="fsz" role="group" aria-label="글씨 크기"><span>글씨 크기</span><button data-f="0" onclick="setFont(0)">보통</button><button data-f="1" onclick="setFont(1)">크게</button><button data-f="2" onclick="setFont(2)">아주 크게</button></div><button id="bRaw" onclick="toggleRaw()">점수 자세히 보기</button>
+<div class="msec"><button class="mlab" onclick="mSec(this)" aria-expanded="false">보기 설정</button><div class="mbody"><div class="fsz" role="group" aria-label="글씨 크기"><span>글씨 크기</span><button data-f="0" onclick="setFont(0)">보통</button><button data-f="1" onclick="setFont(1)">크게</button><button data-f="2" onclick="setFont(2)">아주 크게</button></div><button id="bRaw" onclick="toggleRaw()">원래 별빛 보기 <small class="hint" style="display:block;font-size:11.5px">점수를 계산된 그대로</small></button>
 </div></div><div class="msec"><button class="mlab" onclick="mSec(this)" aria-expanded="false">저장·공유</button><div class="mbody"><button onclick="$('menu').classList.remove('open');savePdf()">PDF로 저장하기</button><button onclick="$('menu').classList.remove('open');const b=document.querySelector('.mapshare button');if(b){goSec('sec-map');setTimeout(()=>b.click(),500);}">내 우주 공유하기</button>
 </div></div><div class="msec"><button class="mlab" onclick="mSec(this)" aria-expanded="false">내 계정</button><div class="mbody"><button id="bUid" class="hidden" onclick="openUid()" style="color:#5b4bd6;font-weight:700">아이디 만들기 <small style="background:#5b4bd6;color:#fff;border-radius:6px;padding:1px 5px;font-size:10px">NEW</small></button><button onclick="openMe()">내 정보 고치기</button><button onclick="openPw()">비밀번호·힌트 바꾸기</button>
 </div></div><div class="msec"><button class="mlab" onclick="mSec(this)" aria-expanded="false">도움·문의</button><div class="mbody"><button onclick="$('menu').classList.remove('open');goSec('sec-dict')">용어 사전</button><button onclick="openFb()">건의하기</button><button onclick="window.open('mailto:inyeonuniverse@gmail.com?subject='+encodeURIComponent('[인연우주] 문의'),'_top')">문의하기 (이메일)</button><button onclick="deleteMe()" class="mdel">계정 삭제</button>
@@ -1223,6 +1232,15 @@ function setConstName(v){try{const M=window.__MAP;const id=M&&M.all[0]&&M.all[0]
  <p class="hint">이 목록은 관리자(나)만 볼 수 있어요. 미리 넣어 둔 사람은 "처음 왔어요"에서 이름·생일을 똑같이 넣고 비밀번호를 만들면 자기 기록으로 들어가요. 비밀번호를 잊은 사람은 "처음 왔어요"에서 새로 만들면 되고(궁합 사람은 다시 입력), 그러면 목록에 같은 이름이 하나 더 생겨요. 안 쓰는 예전 기록은 삭제해도 돼요.</p>
 </div>
 <div id="mDelList" class="modal noprint"><div><h2 style="margin-top:0">지운 사람</h2><p class="hint">계정을 지운 사람의 이름·아이디·지운 날만 남겨요. 생일 같은 정보는 남기지 않아요.</p><div id="delBox"></div><div class="btns"><button onclick="closeM('mDelList')">닫기</button></div></div></div>
+<div id="mRaw" class="modal noprint"><div class="rawbox"><div class="rawhead"><span class="rawmoon">☾</span><h2>별빛 그대로 보기 전에, 잠깐요</h2><span class="rawtag">먼저 읽어 주세요</span></div>
+<ul class="rawlist"><li><i>✦</i><span>지금까지 보신 점수는 마음이 다치지 않도록 <b>별빛을 부드럽게 다듬어</b> 보여 드린 거예요. 순서와 간격은 그대로예요.</span></li>
+<li><i>☄</i><span>원래 점수로 보면 숫자가 <b>낮게 보이는 인연</b>도 있을 수 있어요.</span></li>
+<li><i>◎</i><span>이 점수는 '맞다, 안 맞다'가 아니라 <b>서로 맞춰 가는 방식의 차이</b>예요. 궤도가 다를 뿐, 나쁜 인연이란 뜻이 아니에요.</span></li>
+<li><i>☾</i><span>가족(나를 도는 달)과 쌍성은 여기서도 <b>점수 없이</b> 지금처럼 보여요.</span></li>
+<li><i>♡</i><span>다른 사람에게 보여 줄 때는 숫자보다 <b>따뜻한 말 한마디</b>를 함께 건네 주세요.</span></li>
+<li><i>⏻</i><span>마음이 불편해지면 언제든 메뉴에서 <b>다시 끌 수 있어요.</b></span></li></ul>
+<div class="rawbtns"><button class="rawkeep" onclick="closeM('mRaw')">그대로 둘게요</button><button class="rawgo" onclick="toggleRaw(true)">원래 점수 볼게요</button></div></div></div>
+<div id="rawBand" class="rawband noprint">원래 점수로 보는 중이에요 · <button class="linkbtn" onclick="toggleRaw(true)">부드럽게 돌아가기</button></div>
 <div id="mMe" class="modal noprint"><div><h2 style="margin-top:0">내 정보 고치기</h2><p class="hint">생일이나 태어난 시간을 고치면 내 사주와 궁합이 새로 계산돼요. 아이디와 비밀번호는 그대로예요.</p>
  <div class="two"><div class="fld"><label>이름</label><input id="mName" maxlength="20"></div><div class="fld"><label>성별</label><select id="mGender"><option value="M">남성</option><option value="F">여성</option></select></div></div>
  <div class="fld"><label>생일</label><div id="mDT"></div><div class="note">음력 생일이면 왼쪽에서 "음력"을 고르세요.</div></div>
@@ -1356,7 +1374,7 @@ async function doUid(){const u=$('uNew').value.trim();if(!/^[a-z0-9_]{4,20}$/.te
  try{const v=await run('setUid',S.token,u);me.uid=v;closeM('mUid');uidMenu();toast('아이디 '+v+' 를 만들었어요. 다음부터 아이디로도 들어올 수 있어요.');}catch(e){$('uMsg').textContent=e.message||String(e);}}
 function uidHint(el){const raw=el.value;const had=/[^a-zA-Z0-9_]/.test(raw);el.value=raw.toLowerCase().replace(/[^a-z0-9_]/g,'');const n=el.value.length;const m=$('rMsg');m.className='msg info';m.textContent=had?'아이디는 영어·숫자만 돼요. 자판을 영어(한/영)로 바꿔 주세요.':(n<4?'아이디 '+n+'자 · 4자 이상 필요해요':(/^01\d{8,9}$/.test(el.value)?'전화번호 말고 다른 아이디를 추천해요.':'좋아요! 아이디 '+n+'자'));}
 function mSec(b){const s=b.parentElement,on=!s.classList.contains('open');document.querySelectorAll('#menu .msec').forEach(x=>{x.classList.remove('open');x.querySelector('.mlab').setAttribute('aria-expanded','false');});if(on){s.classList.add('open');b.setAttribute('aria-expanded','true');}}
-function setFont(n){document.body.classList.toggle('bigtext',n===1);document.body.classList.toggle('bigtext2',n===2);try{localStorage.setItem('yw_big',String(n));}catch(e){}document.querySelectorAll('.fsz button').forEach(b=>b.classList.toggle('on',+b.dataset.f===n));}
+function setFont(n){try{rawUi();}catch(e){}document.body.classList.toggle('bigtext',n===1);document.body.classList.toggle('bigtext2',n===2);try{localStorage.setItem('yw_big',String(n));}catch(e){}document.querySelectorAll('.fsz button').forEach(b=>b.classList.toggle('on',+b.dataset.f===n));}
 function toggleBig(){setFont(document.body.classList.contains('bigtext')||document.body.classList.contains('bigtext2')?0:1);return;const on=!document.body.classList.contains('bigtext');document.body.classList.toggle('bigtext',on);localStorage.setItem('yw_big',on?'1':'0');$('bBig').textContent=on?'글씨 크게 ✓ (누르면 원래대로)':'글씨 크게';$('menu').classList.remove('open');}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const open=[...document.querySelectorAll('.modal')].filter(m=>m.style.display==='flex');if(open.length){open[open.length-1].style.display='none';return;}if(typeof closeSheet==='function')closeSheet();$('menu').classList.remove('open');});
 function a11y(){document.querySelectorAll('.modal').forEach(m=>{m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');});document.querySelectorAll('.msg').forEach(m=>m.setAttribute('aria-live','polite'));const t=$('toast');if(t){t.setAttribute('role','status');t.setAttribute('aria-live','polite');}const mb=document.querySelector('button[onclick*="classList.toggle(\'open\')"]');if(mb)mb.setAttribute('aria-label','더보기 메뉴');{const fz=+(localStorage.getItem('yw_big')||0);setFont(fz>2?0:fz);if(!localStorage.getItem('yw_fztip')){setTimeout(()=>{if(S.mode){toast('글씨가 작으면 오른쪽 위 ⋯ 에서 키울 수 있어요');try{localStorage.setItem('yw_fztip','1');}catch(e){}}},4000);}}}
@@ -1382,7 +1400,8 @@ async function copyShare(){const t=$('shareTx');t.select();let ok=false;try{awai
 const APP_LINK='https:'+'/'+'/inyeonuniverse-dev.github'+'.io/';
 async function autoResume(){let t=null;try{t=localStorage.getItem('yw_tok');if(localStorage.getItem('yw_seen'))tab('login');}catch(e){}if(!t)return;$('lMsg').className='msg ok';$('lMsg').textContent='내 우주를 불러오고 있어요...';try{const r=await run('resume',t);$('lMsg').textContent='';enter(r,r.recs[0].name);}catch(e){try{localStorage.removeItem('yw_tok');}catch(_){}$('lMsg').className='msg';$('lMsg').textContent='';}}
 function stageToast(n){const st=stageOf(n);const nx=STAGES.find(x=>x[0]>n);const isNew=STAGES.some(x=>x[0]===n);return (isNew?st[0]+'가 되었어요! ':'행성 '+n+'개가 궤도를 돌아요. ')+(nx?'행성 '+(nx[0]-n)+'개가 더 모이면 '+nx[1]+'가 돼요.':'')}
-function toggleRaw(){let on=false;try{on=localStorage.getItem('yw_raw')!=='1';localStorage.setItem('yw_raw',on?'1':'0');}catch(e){}$('bRaw').textContent=on?'점수 자세히 보기 ✓':'점수 자세히 보기';$('menu').classList.remove('open');const me=S.recs&&S.recs[0];if(me)show(me,S.mode==='admin'&&window.__ALLMODE?S.list.filter(x=>x.id!==me.id).concat(me.partners||[]):(me.partners||[]));toast(on?'계산된 원래 점수로 보여 줘요.':'화면 점수로 보여 줘요.');}
+function toggleRaw(force){let cur=false;try{cur=localStorage.getItem('yw_raw')==='1';}catch(e){}$('menu').classList.remove('open');if(!cur&&force!==true){$('mRaw').style.display='flex';return;}const on=!cur;closeM('mRaw');try{localStorage.setItem('yw_raw',on?'1':'0');}catch(e){}rawUi();const me=S.recs&&S.recs[0];if(me)show(me,S.mode==='admin'&&window.__ALLMODE?S.list.filter(x=>x.id!==me.id).concat(me.partners||[]):(me.partners||[]));toast(on?'원래 별빛 그대로 보여 드릴게요.':'다시 부드러운 별빛으로 돌아왔어요 🌙');}
+function rawUi(){let on=false;try{on=localStorage.getItem('yw_raw')==='1';}catch(e){}document.body.classList.toggle('rawon',on);const b=$('bRaw');if(b)b.innerHTML=(on?'원래 별빛 보기 ✓':'원래 별빛 보기')+' <small class="hint" style="display:block;font-size:11.5px">'+(on?'지금 켜져 있어요 · 누르면 꺼져요':'점수를 계산된 그대로')+'</small>';}
 function revealNew(list){const prev=window.__prevNames||new Set();const fresh=list.filter(p=>!prev.has(p.name+'|'+p.date));if(!fresh.length||!window.__MAP){toast(stageToast(list.length));return;}
  let d=null;try{d=mapData(0).find(x=>x.o.p.name===fresh[0].name);}catch(e){}if(!d){toast(stageToast(list.length));return;}
  const e=STE[d.o.pil.day[0]];const g=PLG[e];const sp=['가족','연인·배우자'].includes(d.o.p.rel);
