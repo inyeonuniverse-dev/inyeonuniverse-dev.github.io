@@ -255,6 +255,17 @@ body.admmode .admband{display:flex}
  body{padding-bottom:0}
  body.admmode .tabbar{display:none!important}
 }
+
+/* v45 메뉴 펼침형 */
+#menu{max-height:calc(100vh - 90px);overflow-y:auto;overscroll-behavior:contain;min-width:250px}
+#menu .msec .mlab{display:flex!important;width:100%;justify-content:space-between;align-items:center;background:none;border:0;padding:12px 14px!important;font-size:15px!important;font-weight:800;color:#1B2350!important;letter-spacing:0;min-height:46px;cursor:pointer;text-align:left}
+#menu .msec .mlab::after{content:'›';font-size:20px;color:#9A93B0;transition:transform .15s}
+#menu .msec.open .mlab::after{transform:rotate(90deg)}
+#menu .msec .mbody{display:none;padding:0 0 6px 8px;background:#FAF8FF;border-radius:10px;margin:0 6px 4px}
+#menu .msec.open .mbody{display:block}#menu .mbody>button{display:block;width:100%;text-align:left}
+#menu .fsz{grid-template-columns:repeat(3,minmax(64px,1fr))}#menu .fsz button{white-space:nowrap}
+
+#menu .mdel{color:#9A93B0!important;font-size:13px!important;min-height:38px}
 </style></head>
 <body>
 <script>
@@ -1189,11 +1200,11 @@ function setConstName(v){try{const M=window.__MAP;const id=M&&M.all[0]&&M.all[0]
 <div id="top" class="topbar noprint hidden">
 <span class="who" role="button" tabindex="0" onclick="goSec('sec-cover')" style="cursor:pointer"><span class="logo">✦</span> <span id="hello"></span></span><button class="pri sm" onclick="openPart()">+ 인연 추가</button>
  <span class="more"><button class="sm" onclick="$('menu').classList.toggle('open')">⋯</button><span class="menu" id="menu"><div id="myUid" class="hidden" style="padding:8px 14px 4px;font-size:12.5px;color:var(--mute)"></div><button id="bAdmin" class="hidden" onclick="toggleAdmin()" style="color:#5b4bd6;font-weight:800">관리자 화면</button>
-<div class="mlab">보기 설정</div><div class="fsz" role="group" aria-label="글씨 크기"><span>글씨 크기</span><button data-f="0" onclick="setFont(0)">보통</button><button data-f="1" onclick="setFont(1)">크게</button><button data-f="2" onclick="setFont(2)">아주 크게</button></div><button id="bRaw" onclick="toggleRaw()">점수 자세히 보기</button>
-<div class="mlab">저장·공유</div><button onclick="$('menu').classList.remove('open');savePdf()">PDF로 저장하기</button><button onclick="$('menu').classList.remove('open');const b=document.querySelector('.mapshare button');if(b){goSec('sec-map');setTimeout(()=>b.click(),500);}">내 우주 공유하기</button>
-<div class="mlab">내 계정</div><button id="bUid" class="hidden" onclick="openUid()" style="color:#5b4bd6;font-weight:700">아이디 만들기 <small style="background:#5b4bd6;color:#fff;border-radius:6px;padding:1px 5px;font-size:10px">NEW</small></button><button onclick="openMe()">내 정보 고치기</button><button onclick="openPw()">비밀번호·힌트 바꾸기</button>
-<div class="mlab">도움</div><button onclick="$('menu').classList.remove('open');goSec('sec-dict')">용어 사전</button><button onclick="openFb()">건의하기</button><button onclick="window.open('mailto:inyeonuniverse@gmail.com?subject='+encodeURIComponent('[인연우주] 문의'),'_top')">문의하기 (이메일)</button>
-<button onclick="logout()" style="border-top:1px solid #EFE7D8;margin-top:6px">로그아웃</button><button onclick="deleteMe()" style="color:#c0392b">계정 삭제</button></span></span></div>
+<div class="msec"><button class="mlab" onclick="mSec(this)" aria-expanded="false">보기 설정</button><div class="mbody"><div class="fsz" role="group" aria-label="글씨 크기"><span>글씨 크기</span><button data-f="0" onclick="setFont(0)">보통</button><button data-f="1" onclick="setFont(1)">크게</button><button data-f="2" onclick="setFont(2)">아주 크게</button></div><button id="bRaw" onclick="toggleRaw()">점수 자세히 보기</button>
+</div></div><div class="msec"><button class="mlab" onclick="mSec(this)" aria-expanded="false">저장·공유</button><div class="mbody"><button onclick="$('menu').classList.remove('open');savePdf()">PDF로 저장하기</button><button onclick="$('menu').classList.remove('open');const b=document.querySelector('.mapshare button');if(b){goSec('sec-map');setTimeout(()=>b.click(),500);}">내 우주 공유하기</button>
+</div></div><div class="msec"><button class="mlab" onclick="mSec(this)" aria-expanded="false">내 계정</button><div class="mbody"><button id="bUid" class="hidden" onclick="openUid()" style="color:#5b4bd6;font-weight:700">아이디 만들기 <small style="background:#5b4bd6;color:#fff;border-radius:6px;padding:1px 5px;font-size:10px">NEW</small></button><button onclick="openMe()">내 정보 고치기</button><button onclick="openPw()">비밀번호·힌트 바꾸기</button>
+</div></div><div class="msec"><button class="mlab" onclick="mSec(this)" aria-expanded="false">도움·문의</button><div class="mbody"><button onclick="$('menu').classList.remove('open');goSec('sec-dict')">용어 사전</button><button onclick="openFb()">건의하기</button><button onclick="window.open('mailto:inyeonuniverse@gmail.com?subject='+encodeURIComponent('[인연우주] 문의'),'_top')">문의하기 (이메일)</button><button onclick="deleteMe()" class="mdel">계정 삭제</button>
+</div></div><button onclick="logout()" style="border-top:1px solid #EFE7D8;margin-top:6px">로그아웃</button></span></span></div>
 <nav id="tabbar" class="tabbar noprint hidden" aria-label="빠른 이동"><button data-s="sec-cover" onclick="goSec('sec-cover')"><b aria-hidden="true">☀</b>내 사주</button><button data-s="sec-year" onclick="goSec('sec-year')"><b aria-hidden="true">✧</b>운세</button><button data-s="sec-map" onclick="goSec('sec-map')"><b aria-hidden="true">◎</b>내 우주</button><button data-s="sec-rel" onclick="goSec('sec-rel')"><b aria-hidden="true">♡</b>궁합</button></nav>
 <div id="admBand" class="admband noprint"><b>관리자 모드</b><button class="linkbtn" onclick="toggleAdmin();window.scrollTo({top:0,behavior:'smooth'})">나가기</button></div>
 <div id="adm" class="adm noprint hidden">
@@ -1344,6 +1355,7 @@ function openUid(){$('menu').classList.remove('open');$('uNew').value='';$('uMsg
 async function doUid(){const u=$('uNew').value.trim();if(!/^[a-z0-9_]{4,20}$/.test(u)){$('uMsg').textContent='영어 소문자·숫자 4~20자로 만들어 주세요.';return;}const me=S.recs[0];
  try{const v=await run('setUid',S.token,u);me.uid=v;closeM('mUid');uidMenu();toast('아이디 '+v+' 를 만들었어요. 다음부터 아이디로도 들어올 수 있어요.');}catch(e){$('uMsg').textContent=e.message||String(e);}}
 function uidHint(el){const raw=el.value;const had=/[^a-zA-Z0-9_]/.test(raw);el.value=raw.toLowerCase().replace(/[^a-z0-9_]/g,'');const n=el.value.length;const m=$('rMsg');m.className='msg info';m.textContent=had?'아이디는 영어·숫자만 돼요. 자판을 영어(한/영)로 바꿔 주세요.':(n<4?'아이디 '+n+'자 · 4자 이상 필요해요':(/^01\d{8,9}$/.test(el.value)?'전화번호 말고 다른 아이디를 추천해요.':'좋아요! 아이디 '+n+'자'));}
+function mSec(b){const s=b.parentElement,on=!s.classList.contains('open');document.querySelectorAll('#menu .msec').forEach(x=>{x.classList.remove('open');x.querySelector('.mlab').setAttribute('aria-expanded','false');});if(on){s.classList.add('open');b.setAttribute('aria-expanded','true');}}
 function setFont(n){document.body.classList.toggle('bigtext',n===1);document.body.classList.toggle('bigtext2',n===2);try{localStorage.setItem('yw_big',String(n));}catch(e){}document.querySelectorAll('.fsz button').forEach(b=>b.classList.toggle('on',+b.dataset.f===n));}
 function toggleBig(){setFont(document.body.classList.contains('bigtext')||document.body.classList.contains('bigtext2')?0:1);return;const on=!document.body.classList.contains('bigtext');document.body.classList.toggle('bigtext',on);localStorage.setItem('yw_big',on?'1':'0');$('bBig').textContent=on?'글씨 크게 ✓ (누르면 원래대로)':'글씨 크게';$('menu').classList.remove('open');}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const open=[...document.querySelectorAll('.modal')].filter(m=>m.style.display==='flex');if(open.length){open[open.length-1].style.display='none';return;}if(typeof closeSheet==='function')closeSheet();$('menu').classList.remove('open');});
