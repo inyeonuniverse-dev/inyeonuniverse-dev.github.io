@@ -1777,7 +1777,7 @@ function askAnswer(me,catId,other,seedExtra){const c=askCat(catId);if(!c)return 
 <div id="mAsk" class="modal noprint"><div class="askbox"><div class="askhead"><h2>별에게 묻기</h2><button class="linkbtn" onclick="closeM('mAsk')" aria-label="닫기">닫기</button></div><p class="hint">내 사주와 지금의 하늘을 함께 보고 답해요.</p>
 <div id="askForm"><input id="askIn" maxlength="80" placeholder="이직해도 될까요?" onkeydown="if(event.key==='Enter')askGo()"><div class="fld" style="margin:10px 0 6px"><label>누구와 관련된 고민인가요? <small class="hint">(선택)</small></label><select id="askWho"></select></div>
 <div class="askchips" id="askChips"></div><div class="msg" id="askMsg"></div><button class="pri big" id="askGo" onclick="askGo()" style="width:100%">별에게 물어보기</button></div>
-<div id="askNeed" style="display:none" class="askneed"><div class="skybig">✦</div><b>오늘의 무료 별빛은 다 썼어요.</b><p>별 조각을 모으면 바로 이어서 물을 수 있어요.</p><div class="btns col"><button class="pri big" onclick="closeM('mAsk');openSky()">별 조각 모으러 가기</button><button onclick="closeM('mAsk')">내일 다시 묻기</button></div></div>
+<div id="askNeed" style="display:none" class="askneed"><div class="skybig">✦</div><b>오늘의 별빛 질문을 다 썼어요</b><p>별 조각이 모이면 또 물어볼 수 있어요.<br>새 인연을 만나면 하나씩 모여요.</p><div class="btns col"><button class="pri big" onclick="closeM('mAsk');openSky()">별 조각 모으러 가기</button><button onclick="closeM('mAsk')">내일 다시 묻기</button></div></div>
 <div id="askOut"></div></div></div>
 <div id="mSky" class="modal noprint"><div class="skybox"><div class="askhead"><h2>별 조각 하늘</h2><button class="linkbtn" onclick="closeM('mSky')">닫기</button></div>
 <div class="skybal" id="skyBal"></div><h3 class="skyh">별 조각 모으는 법</h3><div id="skyWays"></div>
@@ -2019,10 +2019,10 @@ const ASKS={st:null,cat:null,who:-1};
 const ASK_PH=['이직해도 될까요?','그 사람은 내게 어떤 인연일까요?','이번 달, 무엇을 조심하면 좋을까요?'];
 function askToday(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,10);}
 function askBarHtml(){return '<div class="askbar noprint" role="button" tabindex="0" onclick="openAsk()" onkeydown="if(event.key===\'Enter\')openAsk()"><span class="askmg">🔍</span><span class="asktx"><b>별에게 묻기</b> · <span id="askPh">'+ASK_PH[DAYN()%3]+'</span></span><span class="askbadge" id="askBadge">오늘 무료 1</span></div>';}
-function askBadgeTxt(){const s=ASKS.st;if(!s)return '오늘 무료 1';return s.freeLeft>0?'오늘 무료 1':s.stars>0?'✦ 1개로 묻기':'별빛 채우기';}
+function askBadgeTxt(){const s=ASKS.st;if(!s)return '오늘 무료 1회';return s.freeLeft>0?'오늘 무료 1회':s.stars>0?'조각 '+s.stars+'개':'내일 무료 1회';}
 function starChipUpd(){const s=ASKS.st;const c=$('starChip');if(c&&s){c.innerHTML='✦ '+s.stars+(askHasGift()?'<i class="dot"></i>':'');c.classList.toggle('zero',!s.stars);}const b=$('askBadge');if(b)b.textContent=askBadgeTxt();}
 function askHasGift(){const s=ASKS.st;if(!s)return false;const pc=((S.recs&&S.recs[0]&&S.recs[0].partners)||[]).length;return !s.welcome||Math.min(pc,10)>s.planetGiven;}
-async function askLoad(){if(!S.token)return;try{ASKS.st=await run('askState',S.token);}catch(e){}starChipUpd();}
+async function askLoad(){if(!S.token)return;try{ASKS.st=await run('askState',S.token);}catch(e){}starChipUpd();try{const s=ASKS.st;const k='yw_freetoast';if(s&&s.freeLeft>0&&localStorage.getItem('yw_askused')&&localStorage.getItem(k)!==s.today){localStorage.setItem(k,s.today);setTimeout(()=>toast('새 하루가 밝았어요. 오늘의 무료 질문이 도착했어요 ✦'),1500);}}catch(e){}}
 let askPhT=null;function askPhRotate(){clearInterval(askPhT);let i=DAYN();askPhT=setInterval(()=>{const e=$('askPh');if(!e){clearInterval(askPhT);return;}i++;e.style.opacity=0;setTimeout(()=>{e.textContent=ASK_PH[i%3];e.style.opacity=1;},250);},4000);}
 function askOthers(){const A=window.__ASKME;return A&&A.os?A.os:[];}
 function openAsk(cat){const s=ASKS.st;$('askOut').innerHTML='';$('askNeed').style.display='none';$('askForm').style.display='';$('askMsg').textContent='';
@@ -2031,7 +2031,7 @@ function openAsk(cat){const s=ASKS.st;$('askOut').innerHTML='';$('askNeed').styl
  ASKS.cat=cat||null;$('askIn').value='';$('askIn').placeholder=ASK_PH[DAYN()%3];askBtnUpd();$('mAsk').style.display='flex';
  if(s&&s.freeLeft===0&&!s.stars){askShowNeed();}else setTimeout(()=>$('askIn').focus(),80);}
 function askChip(id){ASKS.cat=ASKS.cat===id?null:id;document.querySelectorAll('#askChips .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===ASKS.cat));const c=askCat(id);if(c&&c.person&&$('askWho').value==='-1'&&askOthers().length){$('askMsg').className='msg info';$('askMsg').textContent='누구와의 궁합인지 위에서 골라 주세요.';}}
-function askBtnUpd(){const s=ASKS.st;const b=$('askGo');if(b)b.textContent=s&&s.freeLeft===0&&s.stars>0?'✦ 1로 물어보기':'별에게 물어보기';}
+function askBtnUpd(){const s=ASKS.st;const b=$('askGo');if(b)b.textContent=s&&s.freeLeft===0&&s.stars>0?'✦ 1로 물어보기':'별에게 물어보기';const m=$('askMsg');if(m&&s&&s.freeLeft===0&&s.stars>0&&!m.textContent){m.className='msg info';m.textContent='별 조각 1개로 별에게 물어봐요.';}}
 function askShowNeed(){$('askForm').style.display='none';$('askOut').innerHTML='';$('askNeed').style.display='';}
 async function askGo(){const m=$('askMsg');m.className='msg';m.textContent='';const text=$('askIn').value.trim();const flag=askFlag(text);
  if(flag==='crisis'){$('askOut').innerHTML='<div class="askcard safe"><p>'+esc(ASKT.safe.crisis)+'</p></div>';return;}
@@ -2042,7 +2042,7 @@ async function askGo(){const m=$('askMsg');m.className='msg';m.textContent='';co
  const key='yw_ask_'+askToday()+'_'+cat+'_'+(other?String(other.p.name):'');let note='';
  let cached=null;try{cached=localStorage.getItem(key);}catch(e){}
  if(!cached){const b=$('askGo');b.disabled=true;loading('askMsg');let res;try{res=await run('askUse',S.token,cat);}catch(e){b.disabled=false;m.className='msg';m.textContent=e.message||String(e);return;}b.disabled=false;m.className='msg';m.textContent='';
-  if(res.need){ASKS.st=res.state;starChipUpd();askShowNeed();return;}ASKS.st=res.state;starChipUpd();askBtnUpd();note=res.used==='free'?ASKT.free.first:'별 조각 1개로 물었어요. 남은 별 조각 '+res.state.stars+'개.';try{localStorage.setItem(key,'1');}catch(e){}}
+  if(res.need){ASKS.st=res.state;starChipUpd();askShowNeed();return;}ASKS.st=res.state;starChipUpd();askBtnUpd();note=res.used==='free'?ASKT.free.first:(res.state.stars>0?'별 조각 1개를 썼어요. 남은 조각은 '+res.state.stars+'개예요.':'별 조각 1개를 썼어요. 오늘은 여기까지예요, 내일 또 만나요.');try{localStorage.setItem(key,'1');localStorage.setItem('yw_askused','1');}catch(e){}}
  else note=ASKT.free.same;
  const html=(flag==='expert'?'<p class="askexp">'+esc(ASKT.safe.expert)+'</p>':'')+'<p class="askfree">'+esc(note)+'</p>'+askAnswer(me,cat,other,text.slice(0,20))+'<div class="btns askafter"><button onclick="askShare()">답변 공유</button><button onclick="openAsk()">다른 걸 묻기</button>'+(other?'':(os.length?'<button onclick="ASKS.who=0;openAsk(\'compat\')">인연에게도 물어보기</button>':''))+'</div>';
  $('askForm').style.display='none';$('askOut').innerHTML='<div class="askfall"><i></i></div>'+html;setTimeout(()=>{const f=$('askOut').querySelector('.askfall');if(f)f.remove();},1300);$('askOut').scrollIntoView({block:'start'});}
