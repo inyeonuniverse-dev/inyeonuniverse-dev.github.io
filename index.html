@@ -363,11 +363,51 @@ details.lfold .lft{flex:1;min-width:0}details.lfold .lft b{display:block;font-si
 details.lfold .lfch{flex:none;font-size:13px;font-weight:800;color:#1B2350;background:#FFD98A;border-radius:999px;padding:6px 12px}
 details.lfold[open] .lfch{background:#fff}details.lfold[open] .lfch::after{content:''}
 details.lfold[open]>summary{border-bottom:0!important;margin:0!important}
-details.lfold[open]{background:#F7F5FF!important;box-shadow:none}
+details.lfold[open]{background:#fff!important;box-shadow:0 0 0 2px #E6E1F7 inset}
+details.lfold[open]>summary{border-radius:16px 16px 0 0}
+details.lfold table{width:100%!important}details.lfold>table{width:calc(100% - 28px)!important}details.lfold>*:not(summary){box-sizing:border-box}
+details.lfold>*:not(summary):first-of-type{margin-top:14px}
 details.lfold[open]>summary{background:linear-gradient(135deg,#1B2350,#3A2C8F)}
 details.lfold>*:not(summary){margin-left:14px;margin-right:14px}
 details.lfold[open]>*:last-child{margin-bottom:14px}
 details.lfold>summary:hover .lfch{filter:brightness(1.05)}
+
+/* v51 가독성: 표 글자 세로 깨짐 방지 */
+.page table th,.page table td{overflow-wrap:normal!important;word-break:keep-all!important}
+.page table.tbl td:first-child,.page table.tbl td:nth-child(2){white-space:nowrap}
+.page table.tbl td{line-height:1.6}
+details.lfold{overflow:visible!important}
+details.lfold>*:not(summary){max-width:calc(100% - 28px)}
+details.lfold .grid2{display:grid}
+@media (max-width:820px){.page table.tbl td:first-child,.page table.tbl td:nth-child(2){white-space:normal}}
+
+/* v52 최소 글자 크기·모바일 표 */
+.page :is(td,th,small,em,.ch,.vt,.rl,li b,.mo span,.mo em,.mo small,.tgrow span,.tgrow em,.ss){font-size:max(12.5px,1em)}
+.page .dw em,.page .dw .ch{font-size:max(12.5px,1em)}
+@media (max-width:820px){
+ .page table.rank tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ .page table.rank td{min-width:0;white-space:normal!important}
+ .page table.tbl td,.page table.tbl th{white-space:normal!important}
+ .page table{max-width:100%}
+}
+
+.page :is(.gscale span,.deuk span,.elrow .eln,.dw .yr,.vbox div,.kw span),.cv-badge,.cv-date{font-size:max(12px,1em)!important}
+@media (max-width:480px){
+ .relhead{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;align-items:start}
+ .relhead .rmid{grid-column:1/-1;order:3;text-align:center}
+ .relhead .rp .nm,.relhead .rmid>*{word-break:keep-all;overflow-wrap:normal}
+ .page table.mse{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+
+.gscale{display:flex!important;flex-wrap:wrap!important;gap:4px}.gscale span{white-space:nowrap;flex:0 0 auto}
+
+.page .howto,.page .howto *{font-size:max(12.5px,1em)!important}.page .phead small,.page .pf,.page .pfoot{font-size:max(12px,1em)}
+
+details.lfold table td,details.lfold table th{white-space:normal!important}
+details.lfold table .stars,details.lfold table i.s{white-space:nowrap}
+details.lfold[open]{overflow-x:auto!important}
+
+@media (max-width:374px){.page table.mse th,.page table.mse td{padding-left:2px!important;padding-right:2px!important}.page table.mse{font-size:12px}}
 </style></head>
 <body>
 <script>
@@ -1986,15 +2026,14 @@ function openAllFolds(){document.querySelectorAll('details.lfold').forEach(d=>d.
 function isDeep(){try{return localStorage.getItem('yw_deep')==='1';}catch(e){return false;}}
 function foldEls(els,label,open){els=els.filter(Boolean);if(!els.length)return;const d=document.createElement('details');d.className='lfold';if(open)d.open=true;const lb=label.replace(/\s*▾\s*$/,'');d.innerHTML='<summary><span class="lfic" aria-hidden="true">✦</span><span class="lft"><b>'+lb+'</b><small>궁금할 때만 펼쳐 보세요</small></span><span class="lfch" aria-hidden="true">펼치기</span></summary>';els[0].before(d);els.forEach(e=>d.appendChild(e));d.addEventListener('toggle',()=>{const c=d.querySelector('.lfch');if(c)c.textContent=d.open?'접기':'펼치기';});}
 function liteFold(){if(isDeep())return;const R=$('report');if(!R)return;const pages=[...R.querySelectorAll('section.page')];const ht=p=>((p.querySelector('.phead')||{}).textContent||'');
- const cov=$('sec-cover');if(cov)foldEls([cov.querySelector('.cv-info'),cov.querySelector('.cv-more')],'생년월일·사주 기둥 자세히 ▾');
+ const cov=$('sec-cover');if(cov)foldEls([cov.querySelector('.cv-info')],'생년월일·태어난 곳 정보 ▾');
  pages.forEach(p=>{const t=ht(p);const kids=[...p.children].filter(c=>!c.classList.contains('phead'));
-  if(t.includes('만세력'))foldEls(kids,'근거 표 보기 · 만세력 원국표 ▾');
+  if(t.includes('만세력')){const g=[...p.querySelectorAll(':scope > .grid2')];foldEls([p.querySelector(':scope > .howto'),g[1],p.querySelector(':scope > .card'),p.querySelector(':scope > .voices')],'표 읽는 법·신강약·합충 풀이 ▾');}
   else if(t.includes('타고난 성격'))foldEls([...p.querySelectorAll(':scope > .card')],'더 깊이 읽기 · 글자 구성과 인생 4막 ▾');
   else if(t.includes('분야별 풀이'))foldEls([p.querySelector(':scope > .card.mt')],'개운법 가이드 보기 ▾');
   else if(t.includes('신살'))foldEls(kids,'타고난 별 표식 자세히 보기 ▾');
-  else if(t.includes('대운')){foldEls([p.querySelector(':scope > .card:not(.dwc)'),p.querySelector(':scope > .dws')],'10년 흐름 그래프·표 보기 ▾');foldEls([...p.querySelectorAll(':scope > .dwc:not(.curc)')],'다른 10년도 보기 ▾');}
-  else if(p.id==='sec-year')foldEls([...p.querySelectorAll(':scope > .card')],'달마다·10년 운세 표 보기 ▾');
-  else if(p.id==='sec-rel')foldEls([p.querySelector(':scope > .card')],'분야별 점수 표 보기 ▾');
+  else if(t.includes('대운'))foldEls([...p.querySelectorAll(':scope > .dwc:not(.curc)')],'다른 10년 풀이도 보기 ▾');
+  else if(p.id==='sec-year'){const cs=[...p.querySelectorAll(':scope > .card')];foldEls(cs.filter(c=>/10년 세운표/.test(c.textContent)),'앞으로 10년 운세 표 보기 ▾');}
   else if(t.includes('사람들끼리'))foldEls(kids,'넣은 사람들끼리 궁합 보기 ▾');
   else if(p.id==='sec-dict')foldEls(kids,'용어 사전 펼치기 ▾');});}
 function toggleDeep(){const on=!isDeep();try{localStorage.setItem('yw_deep',on?'1':'0');}catch(e){}deepUi();$('menu').classList.remove('open');const me=S.recs&&S.recs[0];if(me)show(me,S.mode==='admin'&&window.__ALLMODE?S.list.filter(x=>x.id!==me.id).concat(me.partners||[]):(me.partners||[]));toast(on?'자세히 보기 모드: 근거 표와 전문 설명을 모두 펼쳐 보여요.':'가볍게 보기: 해석 위주로 보여 드려요.');}
