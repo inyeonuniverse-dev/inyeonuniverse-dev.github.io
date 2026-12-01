@@ -852,6 +852,7 @@ details.jg p{margin:6px 0 0;font-size:14px;color:#4A4560;background:#F6F3FF;bord
  #sec-map .mapshare{justify-content:flex-start}
  #report>#sec-map{overflow:visible!important}}
 @media (min-width:821px){#report>.tabnext{max-width:794px;margin-left:auto;margin-right:auto}}
+.funre{display:block;width:100%;margin:2px 0 8px;border:1.5px dashed #C9B8FF;background:#F6F3FF;color:#3A2E9C;border-radius:14px;padding:12px;font-weight:900;font-size:15.5px;cursor:pointer}.funre small{font-weight:700;color:#6B6880}
 </style></head>
 <body>
 <script>
@@ -2190,43 +2191,72 @@ function askAnswer(me,catId,other,text){const c=askCat(catId);if(!c)return '';co
  +'<p class="aqclose">✦ '+close+'</p><p class="asknote">'+esc(ASKT.safe.note)+'</p></div>';}
 
 
-// ===== 별에게 묻기: 가벼운 질문(오늘의 선택) — 조각 없이 무료 =====
-const FUN={
- food:{kw:['먹','메뉴','배고','밥','음식','식사','점심','저녁','아침','야식','간식','디저트','배달','맛집'],
-  meal:{아침:['아침','브런치'],점심:['점심','런치'],저녁:['저녁','디너'],야식:['야식','밤에'],간식:['간식','디저트','달달']},
-  by:{목:{아침:['샐러드와 통밀빵','나물 비빔밥','과일 요거트'],점심:['비빔밥','쌈밥 정식','샐러드 볼'],저녁:['월남쌈','봄동 겉절이에 고기','산채 비빔밥'],야식:['오이무침에 맥주 한 잔 말고 탄산수','과일 한 접시','두부 샐러드'],간식:['청포도','녹차 라테','키위']},
-   화:{아침:['따뜻한 토스트와 커피','계란 프라이 덮밥','시리얼 대신 따뜻한 수프'],점심:['김치찌개','제육볶음','떡볶이'],저녁:['불고기','양념치킨','마라탕'],야식:['떡볶이 반 인분','매콤한 라면','닭꼬치'],간식:['딸기','초콜릿','붉은 자몽 에이드']},
-   토:{아침:['고구마와 우유','누룽지','바나나와 견과류'],점심:['된장찌개','카레라이스','돈가스'],저녁:['감자탕','갈비찜','호박죽'],야식:['군고구마','옥수수','계란찜'],간식:['꿀떡','바나나 우유','단호박 쿠키']},
-   금:{아침:['흰죽','두부 부침','계란 샌드위치'],점심:['칼국수','닭백숙','콩국수'],저녁:['삼계탕','두부 전골','회덮밥'],야식:['배 한 조각','두유','따뜻한 우유'],간식:['배','쌀 과자','바닐라 라테']},
-   수:{아침:['미역국','김밥','검은콩 두유'],점심:['초밥','짬뽕','해물 칼국수'],저녁:['생선구이','해물탕','연어 덮밥'],야식:['어묵탕','따뜻한 국물 라면','김 한 봉지'],간식:['블루베리','흑임자 라테','물 한 잔 더']}}},
- wear:{kw:['입','옷','코디','패션','뭐 입','색깔','컬러','립','네일','머리','헤어'],
-  by:{목:['초록·민트 톤','린넨이나 니트처럼 자연스러운 소재','운동화'],화:['빨강·코랄 포인트','밝은 색 상의','반짝이는 액세서리'],토:['베이지·카멜 톤','편안한 니트','갈색 가방'],금:['흰색·은색','셔츠처럼 깔끔한 옷','시계나 은색 액세서리'],수:['네이비·검정','차분한 단색 코디','물방울이나 줄무늬 포인트']}},
- place:{kw:['어디','장소','여행','데이트','놀러','주말','갈까','나들이','카페'],
-  by:{목:['나무 많은 공원·수목원','동쪽 방향 동네','식물 카페'],화:['햇볕 잘 드는 테라스','남쪽 방향 나들이','전시·공연장'],토:['시장·골목 산책','가까운 동네 맛집','도자기·공방 체험'],금:['조용한 북카페','서쪽 방향 드라이브','정리된 쇼핑몰'],수:['바다·강변 산책','북쪽 방향 나들이','수족관·온천']}},
- act:{kw:['뭐 하','뭐하','심심','할 일','할까 말까','운동','취미','영화','노래','음악','책'],
-  by:{목:['20분 산책','새 책 첫 장 읽기','화분에 물 주기'],화:['신나는 노래 크게 듣기','친구에게 먼저 연락하기','땀 나는 운동'],토:['방 한 칸 정리','요리 하나 해 보기','가계부 5분'],금:['미뤄 둔 정리 하나 끝내기','조용한 영화 한 편','스트레칭'],수:['따뜻한 목욕','일기 세 줄','수영이나 반신욕']}},
- gift:{kw:['선물','뭐 사','사줄까','기념일'],
-  by:{목:['작은 화분','향 좋은 핸드크림','책'],화:['향초','예쁜 머그컵','공연 티켓'],토:['맛있는 간식 세트','도자기 그릇','포근한 담요'],금:['은 액세서리','좋은 펜','깔끔한 지갑'],수:['입욕제','텀블러','향수']}},
+
+
+
+
+// ===== 별에게 묻기: 가벼운 질문 v2 (오늘의 선택) — 조각 없이 무료 =====
+const FN_SERIOUS=/(이직|퇴사|취업|결혼|연애운|재회|시험|합격|투자|사업|궁합|돈 모|금전|건강|우울|죽|자살|아파|병원|수술|임신|이혼)/;
+const FN={
+ food:{kw:['먹','메뉴','배고','밥','음식','식사','야식','간식','디저트','배달','맛집','점심','저녁','아침'],
+  meal:{아침:['아침','브런치','모닝'],점심:['점심','런치'],저녁:['저녁','디너'],야식:['야식','밤에','새벽'],간식:['간식','디저트','달달','후식']},
+  by:{목:{아침:['샐러드와 통밀빵','나물 비빔밥','과일 요거트','아보카도 토스트','쑥떡과 두유'],점심:['비빔밥','쌈밥 정식','샐러드 볼','냉이 된장국 백반','포케'],저녁:['월남쌈','쌈 싸 먹는 삼겹살','산채 비빔밥','샤브샤브','버섯 전골'],야식:['과일 한 접시','두부 샐러드','오이스틱','녹두전 반 장'],간식:['청포도','녹차 라테','키위','쑥 아이스크림']},
+   화:{아침:['따뜻한 토스트와 커피','계란 프라이 덮밥','따뜻한 수프','에그 베네딕트'],점심:['김치찌개','제육볶음','떡볶이','짬뽕','쭈꾸미 볶음'],저녁:['불고기','양념치킨','마라탕','닭갈비','곱창'],야식:['떡볶이 반 인분','매콤한 라면','닭꼬치','라볶이'],간식:['딸기','초콜릿','자몽 에이드','붕어빵']},
+   토:{아침:['고구마와 우유','누룽지','바나나와 견과류','호박죽','시리얼'],점심:['된장찌개','카레라이스','돈가스','순댓국','감자탕 한 그릇'],저녁:['갈비찜','감자탕','제육 쌈밥','보쌈','부대찌개'],야식:['군고구마','옥수수','계란찜','감자튀김'],간식:['꿀떡','바나나 우유','단호박 쿠키','약과']},
+   금:{아침:['흰죽','두부 부침','계란 샌드위치','소금빵','누룽지 숭늉'],점심:['칼국수','닭백숙','콩국수','냉면','우동'],저녁:['삼계탕','두부 전골','회덮밥','닭곰탕','파스타(크림)'],야식:['배 한 조각','두유','따뜻한 우유','계란 두 알'],간식:['배','쌀 과자','바닐라 라테','마카롱']},
+   수:{아침:['미역국','김밥','검은콩 두유','어묵국'],점심:['초밥','짬뽕','해물 칼국수','물회','라멘'],저녁:['생선구이','해물탕','연어 덮밥','조개구이','회 한 접시'],야식:['어묵탕','국물 라면','김 한 봉지','오뎅 꼬치'],간식:['블루베리','흑임자 라테','물 한 잔 더','김부각']}},
+  diet:{목:['샐러드 볼','포케','두부 샐러드'],화:['닭가슴살 볶음밥','토마토 스튜','훈제오리 샐러드'],토:['고구마와 계란','현미 도시락','단호박 샐러드'],금:['두부 스테이크','곤약 국수','닭가슴살 냉채'],수:['연어 샐러드','해초 비빔밥','미역국 정식']},
+  deliv:{목:['포케 배달','월남쌈 세트','비빔밥 도시락'],화:['양념치킨','떡볶이 세트','마라탕'],토:['족발·보쌈','피자','돈가스 도시락'],금:['쌀국수','우동','프라이드치킨'],수:['초밥 세트','짬뽕','해물찜']}},
+ drink:{kw:['커피','음료','마실','차 마','술','맥주','소주','와인','카페 메뉴','라떼','라테'],by:{목:['녹차 라테','민트티','케일 주스'],화:['따뜻한 아메리카노','자몽 에이드','핫초코'],토:['고구마 라테','식혜','바닐라 라테'],금:['우유','배 주스','루이보스티'],수:['아이스 아메리카노','흑임자 라테','보리차']}},
+ wear:{kw:['입','옷','코디','패션','뭐 입','색깔','컬러','립','네일','향수'],by:{목:['초록·민트 톤','린넨이나 니트처럼 자연스러운 소재','운동화'],화:['빨강·코랄 포인트','밝은 색 상의','반짝이는 액세서리'],토:['베이지·카멜 톤','편안한 니트','갈색 가방'],금:['흰색·은색','셔츠처럼 깔끔한 옷','시계나 은색 액세서리'],수:['네이비·검정','차분한 단색 코디','물방울이나 줄무늬 포인트']}},
+ hair:{kw:['머리','헤어','염색','파마','앞머리','미용실'],by:{목:['자연스러운 레이어드 컷','가볍게 다듬기','브라운 계열'],화:['포인트 있는 컬','따뜻한 오렌지 브라운','볼륨 펌'],토:['단정한 단발','차분한 다크 브라운','손질 쉬운 기장'],금:['깔끔한 일자 컷','애쉬 계열','정돈된 앞머리'],수:['차분한 흑발','자연스러운 웨이브','긴 기장 유지']}},
+ place:{kw:['어디','장소','여행','데이트','놀러','주말','나들이','카페 가','산책'],by:{목:['나무 많은 공원·수목원','동쪽 방향 동네','식물 카페'],화:['햇볕 잘 드는 테라스','남쪽 방향 나들이','전시·공연장'],토:['시장·골목 산책','가까운 동네 맛집','도자기·공방 체험'],금:['조용한 북카페','서쪽 방향 드라이브','정리된 쇼핑몰'],수:['바다·강변 산책','북쪽 방향 나들이','수족관·온천']}},
+ movie:{kw:['영화','드라마','넷플','시리즈','애니'],by:{목:['성장 이야기·청춘물','힐링 여행 다큐','따뜻한 애니메이션'],화:['통쾌한 액션','신나는 코미디','스포츠 영화'],토:['따뜻한 가족 영화','요리 드라마','잔잔한 일상물'],금:['반전 있는 추리물','법정·스릴러','깔끔한 SF'],수:['감성 로맨스','바다가 나오는 영화','잔잔한 다큐멘터리']}},
+ music:{kw:['노래','음악','플리','플레이리스트','곡'],by:{목:['잔잔한 어쿠스틱','시티팝','봄 노래 모음'],화:['신나는 댄스곡','락 페스티벌 라이브','K팝 히트곡'],토:['편안한 발라드','90년대 가요','로파이 공부 음악'],금:['클래식 피아노','재즈','깔끔한 R&B'],수:['새벽 감성 인디','빗소리 섞인 음악','OST 모음']}},
+ book:{kw:['책','소설','웹툰','에세이'],by:{목:['성장 에세이','여행기','식물 키우기 책'],화:['통쾌한 웹툰','자기계발서 한 챕터','스포츠 만화'],토:['요리 책','따뜻한 장편 소설','살림 에세이'],금:['추리 소설','정리·습관 책','경제 입문서'],수:['시집','감성 에세이','심리학 입문서']}},
+ act:{kw:['뭐 하','뭐하','심심','할 일','운동','취미','주말에 뭐'],by:{목:['20분 산책','새 책 첫 장 읽기','화분에 물 주기'],화:['신나는 노래 크게 듣기','친구에게 먼저 연락하기','땀 나는 운동'],토:['방 한 칸 정리','요리 하나 해 보기','가계부 5분'],금:['미뤄 둔 정리 하나 끝내기','조용한 영화 한 편','스트레칭'],수:['따뜻한 목욕','일기 세 줄','반신욕']}},
+ gift:{kw:['선물','뭐 사','사줄까','기념일'],by:{목:['작은 화분','향 좋은 핸드크림','책'],화:['향초','예쁜 머그컵','공연 티켓'],토:['맛있는 간식 세트','도자기 그릇','포근한 담요'],금:['은 액세서리','좋은 펜','깔끔한 지갑'],수:['입욕제','텀블러','향수']}},
+ sleep:{kw:['잠','졸려','불면','못 자','늦잠','낮잠'],by:{목:['자기 전 가벼운 스트레칭','창문 조금 열어 두기','라벤더 향'],화:['휴대폰 30분 먼저 내려놓기','따뜻한 샤워','조명 어둡게'],토:['따뜻한 우유 반 잔','배를 따뜻하게','같은 시간에 눕기'],금:['방 정리 5분','이불 새로 펴기','숨 4초 들이쉬고 6초 내쉬기'],수:['족욕','빗소리 틀어 두기','물 한 잔 마시고 눕기']}},
  num:{kw:['숫자','로또','번호','행운의 숫자'],by:{}}
 };
-const FUN_OPEN={food:'오늘 {meal}은 <b>{pick}</b> 어때요?',wear:'오늘의 포인트는 <b>{pick}</b>',place:'<b>{pick}</b> 어때요?',act:'오늘은 <b>{pick}</b> 어때요?',gift:'<b>{pick}</b> 추천해요',num:'오늘의 행운 숫자, <b>{pick}</b>'};
+const FN_OPEN={food:['오늘 {meal}은 <b>{pick}</b> 어때요?','{meal} 메뉴, 별은 <b>{pick}</b>{을} 골랐어요','오늘 {meal}엔 <b>{pick}</b>{이} 딱이에요'],drink:['오늘의 한 잔은 <b>{pick}</b>','<b>{pick}</b> 한 잔 어때요?'],wear:['오늘의 포인트는 <b>{pick}</b>','<b>{pick}</b>{으로} 가 볼까요?'],hair:['<b>{pick}</b> 어때요?','이번엔 <b>{pick}</b> 추천해요'],place:['<b>{pick}</b> 어때요?','오늘 끌리는 곳은 <b>{pick}</b>'],movie:['오늘은 <b>{pick}</b> 어때요?','<b>{pick}</b> 쪽이 잘 맞는 날이에요'],music:['오늘의 플레이리스트는 <b>{pick}</b>','<b>{pick}</b> 틀어 볼까요?'],book:['<b>{pick}</b> 한 권 어때요?','오늘은 <b>{pick}</b> 쪽이 잘 읽혀요'],act:['<b>{pick}</b> 어때요?','오늘은 <b>{pick}</b> 하나면 충분해요'],gift:['<b>{pick}</b> 추천해요','<b>{pick}</b>, 받는 사람이 좋아할 거예요'],sleep:['오늘 밤엔 <b>{pick}</b>','<b>{pick}</b>부터 해 봐요'],num:['오늘의 행운 숫자, <b>{pick}</b>']};
 const FUN_WHY={목:'자라나는 나무 기운',화:'따뜻한 불 기운',토:'든든한 흙 기운',금:'맑은 쇠 기운',수:'촉촉한 물 기운'};
-function funType(text){const t=String(text||'').replace(/\s+/g,' ');if(!t)return null;const serious=/(이직|퇴사|취업|결혼|연애|재회|시험|합격|투자|사업|궁합|돈 모|건강|우울|죽|아파)/.test(t);if(serious)return null;for(const k of ['num','food','wear','gift','place','act']){if(FUN[k].kw.some(w=>t.includes(w)))return k;}return null;}
-function askFun(me,text){const t=String(text||'');const type=funType(t);if(!type)return '';const now=new Date(Date.now()+9*3600e3);const ds=now.toISOString().slice(0,10);const seed=ds+'|fun|'+t;
- const x=(typeof dayInfo==='function')?dayInfo(ds):null;const jdn=Math.floor(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())/86400000+2440587.5+0.5);const di=(jdn+49)%60;const dayEl=EL[STE[di%10]];const yong=EL[me.yong];
- const el=askHash(seed)%3===0?dayEl:yong;const nm=hon(me.p.name);let meal='';let list=[];
- if(type==='food'){const h=now.getUTCHours();meal=Object.keys(FUN.food.meal).find(k=>FUN.food.meal[k].some(w=>t.includes(w)))||(h<10?'아침':h<15?'점심':h<21?'저녁':'야식');list=FUN.food.by[el][meal];}
- else if(type==='num'){const a=askHash(seed);const n1=(ELX[me.yong].num||'5').split(',')[0].trim();list=[n1,String((a%45)+1),String(((a>>3)%45)+1)];}
- else list=FUN[type].by[el];
- let pick=list[askHash(seed+'p')%list.length];let rest=list.filter(v=>v!==pick);let own=null;if(type==='food'){const mm=t.match(/(\S+?)\s*(?:을|를)?\s*(먹어도|먹을까|시켜도|시킬까|먹고 싶)/);if(mm&&!/^(뭐|뭘|뭐를|무엇|아침|점심|저녁|야식|오늘|간식|밥)$/.test(mm[1]))own=mm[1];}
- const head=own?(x&&x.w>=4?'<b>'+esc(own)+'</b>도 좋아요! 다만 오늘은 가볍게, 조금만':'오늘은 <b>'+esc(own)+'</b>, 좋아요! 맛있게 드세요'):FUN_OPEN[type].split('{meal}').join(meal).split('{pick}').join(esc(pick));
- const why=type==='num'?'첫 번째는 '+nm+'의 행운 기운에서, 나머지는 오늘의 별자리에서 골랐어요. 재미로만 봐 주세요.':'오늘은 '+(x?CW[x.w][0]+' ':'')+'하늘이에요. '+(el===yong?nm+'에게 필요한 '+FUN_WHY[el]+'을 채워 주는 선택이에요.':'오늘 하늘에 흐르는 '+FUN_WHY[el]+'과 잘 어울리는 선택이에요.');
- const why2=own?(x&&x.w>=4?'오늘은 쉬어 가는 날이라 속이 편한 쪽이 더 잘 맞아요.':'오늘은 기분 좋게 즐겨도 되는 날이에요.')+' 별이 고른 메뉴도 함께 볼까요?':why;
- const mood=own?'':x?(x.w<=1?'기운이 좋은 날이라 새로운 걸 골라 봐도 좋아요.':x.w>=4?'쉬어 가는 날이라 익숙하고 편한 쪽이 더 잘 맞아요.':'무난한 날이라 마음 가는 대로 골라도 괜찮아요.'):'';
- return '<div class="askcard aq2 fun"><div class="askhd"><span class="askic">✦</span><b>오늘의 선택</b> <small>· 가벼운 질문</small></div>'+(t?'<p class="aqq">Q. '+esc(t.slice(0,60))+'</p>':'')
- +'<div class="aqhead"><small>별의 대답</small><b>'+head+'</b><p>'+why2+'</p></div>'
- +(rest.length?'<div class="aqsec"><h4>'+(own?'별이 고른 다른 메뉴':'이것도 좋아요')+'</h4><div class="funchips">'+(own?list:rest).map(v=>'<span>'+esc(v)+'</span>').join('')+'</div></div>':'')
- +(mood?'<div class="aqsec"><p>'+mood+'</p></div>':'')
+const FN_CHAR=[['활짝 웃는 금별'],['윙크하는 별똥별'],['웃는 초록 행성'],['꿈꾸는 초승달'],['졸린 구름'],['잠꾸러기 별']];
+function fnOpts(t){t=String(t||'').replace(/[?？!.~]+/g,' ').trim();let m=t.split(/\s*(?:vs|VS|대|아니면|or|OR|\/|,)\s*/).filter(Boolean);
+ if(m.length<2){const mm=t.match(/(.+?)(?:이랑|랑|하고|와|과)\s*(.+?)\s*(?:중에|중|둘 중|뭐가|어떤)/);if(mm)m=[mm[1],mm[2]];}
+ if(m.length<2){const mm=t.match(/(.+?)\s*(?:할까|갈까|먹을까|살까|볼까)\s+(.+?)\s*(?:할까|갈까|먹을까|살까|볼까)/);if(mm)m=[mm[1],mm[2]];}
+ m=m.map(x=>x.replace(/(중에|중|둘|뭐가|뭘|뭐|어떤 게|나을까|좋을까|할까|먹을까|갈까|살까|볼까|오늘|점심|저녁|아침|으로|로)\s*$/g,'').replace(/^(오늘|점심|저녁|아침|점심에|저녁에)\s*/,'').trim()).filter(x=>x&&x.length<=14);return m.length>=2&&m.length<=4?m:null;}
+function funType(text){const t=String(text||'');if(!t||FN_SERIOUS.test(t))return null;if(fnOpts(t))return 'choice';if(/(술|맥주|소주|와인|막걸리|하이볼)/.test(t)&&/(마셔도|마실까|될까|한잔|한 잔)/.test(t))return 'booze';if(/(말까|해도 될까|도 될까|해도 돼|가도 될까|보낼까|자를까|살까)/.test(t)&&!/먹어도|먹을까/.test(t))return 'yn';if(/(예뻐|예쁘|잘생|멋져|멋있|귀여)/.test(t))return 'praise';for(const k of ['num','sleep','drink','hair','movie','music','book','food','wear','gift','place','act']){if(FN[k].kw.some(w=>t.includes(w)))return k;}
+ if(/(할까 ?말까|해도 될까|갈까|볼까|보낼까|살까|자를까|할까)/.test(t)&&t.length<=24)return 'yn';
+ if(t.length<=20&&/[?？]|까$|지$|요$/.test(t.trim()))return 'misc';return null;}
+function askFun(me,text,roll){const t=String(text||'');const type=funType(t);if(!type)return '';roll=roll||0;const now=new Date(Date.now()+9*3600e3);const ds=now.toISOString().slice(0,10);const seed=ds+'|fun|'+t+'|'+roll;
+ const x=(typeof dayInfo==='function')?dayInfo(ds):null;const w=x?x.w:2;const jdn=Math.floor(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())/86400000+2440587.5+0.5);const di=(jdn+49)%60;const dayEl=EL[STE[di%10]];const yong=EL[me.yong];
+ const el=askHash(seed)%3===0?dayEl:yong;const nm=hon(me.p.name);const ch=FN_CHAR[w][0];const sky=x?CW[w][0]+' '+x.v+'점':'';
+ let head='',why='',list=[],rest=[],tip='';
+ const pk=(a,s)=>a[askHash(seed+s)%a.length];
+ if(type==='choice'){const o=fnOpts(t);const sc=o.map(v=>({v,s:askHash(ds+'|'+v+'|'+roll)%100+(/[매운불마라떡볶]/.test(v)&&w<=1?8:0)+(/(죽|국|탕|차|쉬|집)/.test(v)&&w>=4?10:0)}));sc.sort((a,b)=>b.s-a.s);
+  head='별의 선택은 <b>'+esc(sc[0].v)+'</b>!';why=ch+josa(ch,'이','가')+' 골랐어요. '+(w<=1?'오늘은 기운이 밝아서 끌리는 쪽을 따라가도 좋은 날이에요.':w>=4?'오늘은 쉬어 가는 날이라 마음 편한 쪽이 더 잘 맞아요.':'무난한 날이라 이번엔 이쪽이 조금 더 반짝여요.');rest=sc.slice(1).map(x=>x.v);tip=esc(rest[0])+josa(rest[0],'은','는')+' 다음 기회에 양보해 주세요 ✦';}
+ else if(type==='booze'){const ok=w<=2;head=ok?'<b>한두 잔까지는 좋아요!</b> 즐겁게, 적당히':'<b>오늘은 쉬어 가요.</b> 술 대신 따뜻한 차 한 잔';why=ch+'의 생각이에요. 오늘 하늘은 '+sky+'. '+(ok?'기분 좋은 자리라면 물 한 잔씩 같이 마셔 가며 즐겨요.':'쉬어 가는 날이라 몸이 먼저 지쳐요. 내일의 나를 위해 오늘은 가볍게요.');rest=FN.drink.by[el];tip='무리한 음주는 어떤 날에도 별이 말려요 ✦';}
+ else if(type==='praise'){head='<b>오늘 반짝이는 날이에요 ✦</b>';why=ch+josa(ch,'이','가')+' 말해요. '+(w<=1?'오늘은 표정부터 빛나는 날이라, 거울 속 내가 더 마음에 들 거예요.':w>=4?'오늘은 차분한 매력이 돋보이는 날이에요. 편안한 모습이 제일 예뻐요.':'오늘은 꾸민 듯 안 꾸민 듯한 모습이 제일 잘 어울려요.');rest=FN.wear.by[yong];tip='오늘 행운 색은 '+(ELX[me.yong].color||'').split(',')[0]+'이에요. 작은 포인트로 더해 보세요.';}
+ else if(type==='yn'){const yes=x?(x.v>=72||askHash(seed)%4===0):askHash(seed)%2===0;const act=(t.split(/\s+/)[0]||'').replace(/(할까|갈까|볼까|보낼까|살까|자를까|말까|\?)$/,'');
+  head=yes?'<b>해 보세요!</b> 오늘은 등을 밀어 주는 날이에요':'<b>오늘은 살짝 미뤄도 좋아요</b>';why=ch+'의 생각이에요. 오늘 하늘은 '+sky+'. '+(yes?'망설였다면 가볍게 한 번 해 보는 쪽이 후회가 적어요.':'급한 일이 아니라면 하루 이틀 뒤가 더 개운할 거예요.');tip=act?(esc(act.slice(0,10))+(yes?', 너무 깊게 고민하지 말고 가볍게 시작해 봐요.':'은 하루 이틀 뒤가 더 개운할 거예요. 오늘은 마음 준비만 해 둬요.')):'';}
+ else if(type==='misc'){head='오늘의 별은 <b>'+ch+'</b>, '+(w<=1?'반짝이는 하루예요':w>=4?'느긋하게 쉬어 가는 하루예요':'무난하고 편안한 하루예요');why='이 질문은 별이 가볍게 답할게요. 오늘 하늘은 '+sky+'이에요. 사주로 깊게 보고 싶다면 「연애」「이직」처럼 주제와 함께 물어봐 주세요.';}
+ else{let meal='';if(type==='food'){const h=now.getUTCHours();meal=Object.keys(FN.food.meal).find(k=>FN.food.meal[k].some(v=>t.includes(v)))||(h<10?'아침':h<15?'점심':h<21?'저녁':'야식');
+   if(/다이어트|가볍게|살 빼|살빼|칼로리/.test(t))list=FN.food.diet[el];else if(/배달|시켜/.test(t))list=FN.food.deliv[el];else if(/매운|매콤|얼큰/.test(t))list=FN.food.by.화[meal];else list=FN.food.by[el][meal];}
+  else if(type==='num'){const a=askHash(seed);const n1=(ELX[me.yong].num||'5').split(',')[0].trim();list=[n1,String((a%45)+1),String(((a>>3)%45)+1)];}
+  else list=FN[type].by[el];
+  const order=list.slice().sort((a,b)=>askHash(seed+a)-askHash(seed+b));const pick=order[0];rest=order.slice(1,4);
+  let own=null;if(type==='food'){const mm=t.match(/(\S+?)\s*(?:을|를)?\s*(먹어도|먹을까|시켜도|시킬까|먹고 싶)/);if(mm&&mm[1].length>=2&&!/^(뭐|뭘|뭐를|무엇|아침|점심|저녁|야식|오늘|간식|밥|메뉴|매운|매운거|매운 거|달달한|따뜻한|뭔가|그냥)$/.test(mm[1])&&!/거$|것$/.test(mm[1]))own=mm[1];}
+  if(own){head=w>=4?'<b>'+esc(own)+'</b>도 좋아요! 다만 오늘은 가볍게, 조금만':'오늘은 <b>'+esc(own)+'</b>, 좋아요! 맛있게 드세요';why=ch+'의 생각이에요. '+(w>=4?'쉬어 가는 날이라 속이 편한 쪽이 더 잘 맞아요.':'기분 좋게 즐겨도 되는 날이에요.');rest=order.slice(0,3);}
+  else{const tpl=type==='food'&&/배달|시켜/.test(t)?['배달은 <b>{pick}</b> 어때요?','오늘 배달 메뉴는 <b>{pick}</b>']:type==='food'&&/매운|매콤|얼큰/.test(t)?['매운 게 당기는 날엔 <b>{pick}</b>!','<b>{pick}</b>로 화끈하게 가요']:FN_OPEN[type];head=pk(tpl,'h').split('{meal}').join(meal).split('{pick}').join(esc(pick)).split('{을}').join(josa(pick,'을','를')).split('{이}').join(josa(pick,'이','가')).split('{으로}').join(josa(pick,'으로','로'));
+   why=type==='num'?'첫 번째는 '+nm+'의 행운 기운, 나머지는 오늘의 별자리에서 골랐어요. 재미로만 봐 주세요.':ch+josa(ch,'이','가')+' 골랐어요. 오늘은 '+(sky?sky+' 하늘이고, ':'')+(el===yong?nm+'에게 필요한 '+FUN_WHY[el]+'을 채워 주는 선택이에요.':'하늘에 흐르는 '+FUN_WHY[el]+'과 잘 어울리는 선택이에요.');}
+  if(type==='food')tip=w<=1?'새로운 가게에 도전해 봐도 좋은 날이에요.':w>=4?'익숙한 단골집이 더 편한 날이에요.':'누군가와 같이 먹으면 더 맛있는 날이에요.';}
+ const n=(roll||0)+1;
+ return '<div class="askcard aq2 fun"><div class="askhd"><span class="askic"><img alt="" src="'+WCH[w]+'" style="width:26px;height:26px"></span><b>오늘의 선택</b> <small>· 가벼운 질문</small></div>'+(t?'<p class="aqq">Q. '+esc(t.slice(0,60))+'</p>':'')
+ +'<div class="aqhead"><small>별의 대답</small><b>'+head+'</b><p>'+why+'</p></div>'
+ +(rest.length?'<div class="aqsec"><h4>'+(type==='choice'?'다음 후보':'이것도 좋아요')+'</h4><div class="funchips">'+rest.map(v=>'<span>'+esc(v)+'</span>').join('')+'</div></div>':'')
+ +(tip?'<div class="aqsec"><p>✦ '+tip+'</p></div>':'')
+ +(type!=='num'&&type!=='misc'&&n<4?'<button type="button" class="funre" onclick="askReroll('+n+')">🎲 다른 걸로 골라 줘 <small>('+(3-roll)+'번 남음)</small></button>':'')
  +'<p class="aqclose">✦ 가벼운 질문은 별 조각 없이 언제든 물어봐요</p></div>';}
 
 </script>
@@ -2637,7 +2667,7 @@ function askBtnUpd(){const s=ASKS.st;const b=$('askGo');if(b)b.textContent=s&&s.
 function askShowNeed(){$('askForm').style.display='none';$('askOut').innerHTML='';$('askNeed').style.display='';}
 async function askGo(){const m=$('askMsg');m.className='msg';m.textContent='';const text=$('askIn').value.trim();const flag=askFlag(text);
  if(flag==='crisis'){$('askOut').innerHTML='<div class="askcard safe"><p>'+esc(ASKT.safe.crisis)+'</p></div>';return;}
- if(!ASKS.cat&&funType(text)){const me0=window.__ASKME&&window.__ASKME.me;if(me0){$('askNeed').style.display='none';$('askForm').style.display='none';$('askOut').innerHTML=askFun(me0,text)+'<div class="btns askafter"><button onclick="openAsk()">다른 걸 묻기</button></div>';$('askOut').scrollIntoView({block:'start'});return;}}
+ if(!ASKS.cat&&funType(text)){const me0=window.__ASKME&&window.__ASKME.me;if(me0){$('askNeed').style.display='none';ASKS.lastFun=text;$('askForm').style.display='none';$('askOut').innerHTML=askFun(me0,text)+'<div class="btns askafter"><button onclick="openAsk()">다른 걸 묻기</button></div>';$('askOut').scrollIntoView({block:'start'});return;}}
  const os=askOthers();let wi=+$('askWho').value;if(wi<0&&text){const pd=aqDetectPerson(text);if(pd>=0){wi=pd;$('askWho').value=String(pd);}}let cat=ASKS.cat||askClassify(text);if(!cat&&wi>=0)cat='compat';if(!cat){if(!text){m.className='msg info';m.textContent='궁금한 걸 적거나 아래 주제를 하나 골라 주세요.';return;}cat='month';}
  const other=wi>=0?os[wi]:null;const c=askCat(cat);
  if(c.person&&!other){m.className='msg info';m.textContent=os.length?'누구와의 궁합인지 「누구와 관련된 고민인가요?」에서 골라 주세요.':'먼저 「+ 행성 띄우기」로 그 사람을 행성으로 넣어 주세요.';return;}
@@ -2949,10 +2979,11 @@ const ASK_GROUPS=[['사랑','love crush reunion marriage','#E06C75'],['일·공�
 function askPage(){const sec=$('sec-ask');if(!sec)return;const td=kstNow().toISOString().slice(0,10);const x=dayInfo(td);const os=askOthers();const cat=id=>ASKT.cats.find(c=>c.id===id);
  sec.innerHTML='<div class="askhero"><div class="ahch">'+(x?'<img alt="" src="'+WCH[x.w]+'">':'✦')+'</div><div class="aht"><small>오늘의 별이 답해 줄게요</small><h2>별에게 묻기</h2><p>내 사주와 오늘의 하늘을 함께 보고 답해요.</p><span class="askbm abig">'+askBadgeTxt()+'</span></div></div>'
  +'<button type="button" class="askfield" onclick="openAsk()"><span class="afi">🔍</span><span class="aft">무엇이 궁금한가요? <em>예: 이직해도 될까요?</em></span><span class="afgo">묻기</span></button>'
- +'<div class="askgrp"><h3 style="--gc:#F08A24">가볍게 · 조각 없이 무료</h3><div class="funq">'+['아침 뭐 먹지?','점심 메뉴 추천해 줘','저녁 뭐 먹을까?','오늘 뭐 입지?','주말에 어디 갈까?','오늘 뭐 하면 좋을까?','오늘의 행운 숫자는?'].map(q=>'<button type="button" onclick="askQuick(\''+q+'\')">'+q+'</button>').join('')+'</div></div>'+ASK_GROUPS.map(g=>'<div class="askgrp"><h3 style="--gc:'+g[2]+'">'+g[0]+'</h3><div class="askgrid">'+g[1].split(' ').map(id=>{const c=cat(id);return c?'<button type="button" class="askcard2" style="--gc:'+g[2]+'" onclick="openAsk(\''+id+'\')"><i>'+esc(c.icon)+'</i><span>'+esc(c.label)+'</span></button>':'';}).join('')+'</div></div>').join('')
+ +'<div class="askgrp"><h3 style="--gc:#F08A24">가볍게 · 조각 없이 무료</h3><div class="funq">'+['아침 뭐 먹지?','점심 메뉴 추천해 줘','짜장면 vs 짬뽕?','오늘 커피 뭐 마실까?','오늘 뭐 입지?','주말에 어디 갈까?','영화 뭐 볼까?','운동 갈까 말까?','잠이 안 와요','오늘의 행운 숫자는?'].map(q=>'<button type="button" onclick="askQuick(\''+q+'\')">'+q+'</button>').join('')+'</div></div>'+ASK_GROUPS.map(g=>'<div class="askgrp"><h3 style="--gc:'+g[2]+'">'+g[0]+'</h3><div class="askgrid">'+g[1].split(' ').map(id=>{const c=cat(id);return c?'<button type="button" class="askcard2" style="--gc:'+g[2]+'" onclick="openAsk(\''+id+'\')"><i>'+esc(c.icon)+'</i><span>'+esc(c.label)+'</span></button>':'';}).join('')+'</div></div>').join('')
  +(os.length?'<div class="askgrp"><h3 style="--gc:#5B4BC4">그 사람과 나</h3><div class="askwho">'+os.slice(0,12).map((o,i)=>'<button type="button" onclick="ASKS.who='+i+';openAsk(\'compat\')"><i style="background:radial-gradient(circle at 35% 30%,'+PLG[STE[o.pil.day[0]]][0]+','+PLG[STE[o.pil.day[0]]][1]+')">'+esc(Array.from(String(o.p.name))[0]||'✦')+'</i><span>'+esc(String(o.p.name))+'</span></button>').join('')+'</div></div>':'')
  +'<ul class="askrule"><li>하루 1번은 무료예요. 별 조각 1개로 한 번 더 물어볼 수 있어요.</li><li>오늘 같은 질문은 다시 열어도 조각이 들지 않아요.</li><li>질문 내용은 저장하지 않아요.</li></ul>';}
 const ASK_CTX={year:['jobchange','올해, 이직해도 괜찮을까요?'],map:['compat','그 사람은 내게 어떤 인연일까요?'],cal:['month','이번 달 흐름은 어떨까요?'],rel:['compat','우리 둘, 잘 맞을까요?']};
+function askReroll(n){const me=window.__ASKME&&window.__ASKME.me;if(!me||!ASKS.lastFun)return;$('askOut').innerHTML=askFun(me,ASKS.lastFun,n)+'<div class="btns askafter"><button onclick="openAsk()">다른 걸 묻기</button></div>';}
 function askQuick(q){openAsk();$('askIn').value=q;ASKS.cat=null;document.querySelectorAll('#askChips .chip').forEach(x=>x.classList.remove('on'));askGo();}
 function askMinis(){Object.entries(ASK_CTX).forEach(([g,v])=>{const id={year:'sec-year',map:'sec-map',cal:'sec-cal',rel:'sec-rel'}[g];const s=$(id);if(!s||s.querySelector('.askmini'))return;const b=document.createElement('button');b.type='button';b.className='askmini noprint';b.innerHTML='<span class="ami">✦</span><span class="amt"><b>별에게 묻기</b><em>'+v[1]+'</em></span><span class="askbm">'+askBadgeTxt()+'</span>';b.onclick=()=>openAsk(v[0]);const ph=s.querySelector('.phead')||s.querySelector('.calt');if(ph)ph.after(b);else s.prepend(b);});}
 
