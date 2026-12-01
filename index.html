@@ -1446,7 +1446,7 @@ function personalityPage(r){const I=ILGAN[r.pil.day[0]];const db=r.pil.day[1];co
  <div class="card"><div class="ct">궁성으로 본 인생 4막</div><div class="gung">${['year','month','day','hour'].map(k=>{const c=r.cols.find(x=>x.k===k);return `<div><b>${GUNG[k][0]}</b><small>${GUNG[k][1]}</small>${c.none?'<p>시간을 몰라 생략</p>':`<p>${gz(c.s,c.b)}: ${c.tgS==='비견(나)'?'나 자신':c.tgS}·${c.tgB} / ${c.un}. ${UN12X[c.un].split('. ')[1]||UN12X[c.un]}</p>`}</div>`;}).join('')}</div></div>
  </section>`;}
 
-function lifePage(r){const I=ILGAN[r.pil.day[0]];const g=r.grp;const male=r.p.gender==='M';
+function lifePage(r,ctx){const I=ILGAN[r.pil.day[0]];const g=r.grp;const male=r.p.gender==='M';
  const strongG=GROUPS.slice().sort((a,b)=>g[b]-g[a]);
  const workStyle={비겁:'스스로 판을 짜는 독립형·팀장형',식상:'전문 기술·말·콘텐츠로 승부하는 전문가형',재성:'성과와 숫자로 말하는 사업·영업형',관성:'조직 안에서 자리를 쌓는 관리자형',인성:'가르치고 연구하는 교육·전문 자격형'}[strongG[0]];
  const money=g.재성===0?'원국 겉에 재성이 없어 돈 욕심보다 일 욕심이 먼저예요. 실력·이름이 쌓이면 돈이 따라오는 구조라 전문성 투자가 곧 재테크예요.':
@@ -1595,7 +1595,7 @@ function relationPages(me,others,ctx){if(!others.length)return '';
  return head+cards;}
 
 function buildReport(main,others,ctx){ROPT.app=!!ctx.app;const r=calc(main);const os=(others||[]).map(calc);ctx.others=os;window.__ASKME={me:r,os:os};
- return coverPage(r,ctx)+glossaryPage(r,ctx)+chartPage(r)+personalityPage(r)+lifePage(r)+sinsalPage(r)+luckPage(r,ctx)+yearPage(r,ctx)+mapPage(r,os,ctx)+relationPages(r,os,ctx)+pairsPage(r,os,ctx)+dictPage(r,ctx);}
+ return coverPage(r,ctx)+glossaryPage(r,ctx)+chartPage(r)+personalityPage(r)+lifePage(r,ctx)+sinsalPage(r)+luckPage(r,ctx)+yearPage(r,ctx)+mapPage(r,os,ctx)+relationPages(r,os,ctx)+pairsPage(r,os,ctx)+dictPage(r,ctx);}
 
 // ==== v22 교체분 ====
 const NICK_COL={친구:0,가족:1,'연인·배우자':2,동료:3,기타:0};
