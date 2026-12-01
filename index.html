@@ -169,7 +169,7 @@ section.page{scroll-margin-top:70px}
 .prow.newrow{border:2px solid #C9C2EE}
 .uidcard{font-size:26px;font-weight:900;color:#1B2350;background:#F3F0FF;border-radius:14px;padding:12px;margin:10px 0;letter-spacing:.5px}
 .agree{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:#FAF8FF;border:1px solid #ECE8FA}
-body.bigtext{zoom:1.15}body.bigtext #report{zoom:1}
+
 #sheet{}@media print{#sheet,.tabbar,#mDone{display:none!important}}
 .page table.rank td[data-l]:not(:first-child)::before,.page table.ytbl td[data-l]:not(:first-child)::before{content:attr(data-l) " ";color:#6b6880;font-size:12px;font-weight:600}
 
@@ -247,7 +247,7 @@ details.guide2[open] summary small{display:none}
 .menu .mlab{padding:10px 14px 2px;font-size:11.5px;font-weight:800;color:#9A93B0;letter-spacing:.5px}
 .menu button{min-height:44px}
 .fsz{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:4px 10px 6px 14px}.fsz span{grid-column:1/-1;font-size:14px;padding:4px 0}.fsz button{min-height:36px!important;padding:6px 10px!important;border-radius:10px!important;background:#F3F0FA!important;font-size:13px!important;width:auto!important;text-align:center!important;justify-content:center}.fsz button.on{background:#5B4BDB!important;color:#fff!important}
-body.bigtext2{zoom:1.3}body.bigtext2 #report{zoom:1}
+
 .admband{display:none;position:sticky;top:56px;z-index:39;margin:0 auto;max-width:720px;background:#5B4BDB;color:#fff;border-radius:0 0 12px 12px;padding:6px 14px;justify-content:space-between;align-items:center;font-size:13.5px}.admband .linkbtn{color:#fff!important;text-decoration:underline}
 body.admmode .admband{display:flex}
 @media (min-width:768px){
@@ -858,6 +858,13 @@ body.demo #myUid,body.demo .mdel,body.demo [onclick*="openDel"],body.demo [oncli
 #report table.tbl.mc{display:block;overflow-x:auto;max-width:100%}
 .mapshare .ginv .invben{display:inline-block;margin-left:6px;font-style:normal;font-size:12.5px;font-weight:900;background:#FFE7A8;color:#6A4A00;border-radius:999px;padding:2px 8px}
 .gdinv{margin:0 0 10px;padding:12px 14px;border-radius:16px;background:linear-gradient(90deg,#FFF4CF,#F3EEFF);border:1.5px solid #F2D28A;font-size:16px;color:#2A2540}.gdinv small{display:block;font-size:13.5px;color:#5A4300;margin-top:3px;font-weight:700}
+
+/* v80 큰 글씨: 화면 전체(body) 확대 대신 내용 블록만 확대 → 스크롤 때 덜덜거림 방지 */
+body.bigtext #report>*,body.bigtext .gate,body.bigtext .modal>div{zoom:1.15}
+body.bigtext2 #report>*,body.bigtext2 .gate,body.bigtext2 .modal>div{zoom:1.3}
+#report,.gate{overflow-x:clip}
+@media screen and (max-width:480px){body.bigtext2 .page table.mse{display:block!important;overflow-x:auto;-webkit-overflow-scrolling:touch}body.bigtext2 .page table.mse .ss{white-space:normal}}
+body.bigtext #top,body.bigtext #tabbar{font-size:105%}body.bigtext2 #top,body.bigtext2 #tabbar{font-size:110%}
 </style><script>
 // ===== 영상 촬영용 시연 모드: 주소 끝에 ?demo=1 → 가짜 인물·가짜 기록만 보여요. 서버에도, 이 기기의 실제 저장소에도 아무것도 쓰지 않아요 =====
 window.DEMO=(function(){try{return new URLSearchParams(location.search).has('demo');}catch(e){return false;}})();
