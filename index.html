@@ -733,7 +733,7 @@ details.jg p{margin:6px 0 0;font-size:14px;color:#4A4560;background:#F6F3FF;bord
 .a2steps li{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:#F8F6FF;border:1px solid #ECE6F7}
 .a2n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#FFF3C4,#F2B705);color:#2A1E00;font-weight:900;font-size:17px}
 .a2c{flex:1;min-width:0}.a2c>p{margin:4px 0 10px;font-size:17px;line-height:1.45;color:#1F1B33}.a2c>p b{color:#5B4BC4}.a2c>small{display:block;margin-top:8px;font-size:14px;color:#5A5570;line-height:1.5}
-@media (min-width:821px){.a2steps{grid-template-columns:repeat(3,1fr)}.a2steps li{flex-direction:column}}
+@media (min-width:821px){.a2steps{grid-template-columns:repeat(3,minmax(0,1fr))}.a2steps li{flex-direction:column;min-width:0}.a2c{width:100%}.ill .dlg{min-width:0}}
 /* 그림: 휴대폰 화면 조각 */
 .ill{position:relative;border-radius:14px;background:#fff;border:1.5px solid #E2DDF2;overflow:hidden;font-size:13.5px;color:#4A4560;box-shadow:0 4px 14px rgba(40,30,90,.08)}
 .ill .pg{height:58px;background:repeating-linear-gradient(180deg,#F1EEF9 0 10px,#fff 10px 20px)}
@@ -795,6 +795,23 @@ details.jg p{margin:6px 0 0;font-size:14px;color:#4A4560;background:#F6F3FF;bord
  #sec-cover .cv-3.cvcar::-webkit-scrollbar{display:none}#sec-cover .cv-3.cvcar>div{flex:0 0 84%;scroll-snap-align:start;min-height:120px}}
 .cvdots{display:flex;justify-content:center;gap:6px;margin:4px 0 10px}.cvdots i{width:7px;height:7px;border-radius:50%;background:#D9D4E8;transition:.2s}.cvdots i.on{width:20px;border-radius:4px;background:#5B4BC4}
 @media print{.cvdots,.chentry,.a2tip,.askmini{display:none!important}}
+
+/* v73 사용자 시험 반영 */
+#report .grid2>.card>p,#report .grid2>.card>p b{font-size:max(14.5px,1em)!important}
+#report .tgrow em,#report .tgrow span{font-size:13.5px!important}
+#report table.rank td,#report table.rank td small{font-size:14px!important}
+.tgrow em,.tgrow span,.elrow em{font-size:13.5px!important}
+.mo .mwd{font-size:13px!important}
+.pn{font-size:12.5px!important}
+.calp>.hint,#calBox .hint{font-size:13.5px!important}
+.page .rank small,.rank td small{font-size:13px!important}
+.warn-t{color:#B4233C!important}
+.mapcare .mcname{padding:8px 4px;min-height:40px}
+#top .who{display:inline-flex;align-items:center;min-height:40px;padding:0 6px;margin-left:-6px}
+.elrow .eln{font-weight:800}
+#calBox .calwk{margin-bottom:12px}
+@media (min-width:821px){#tabbar{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));justify-items:center}#tabbar button{width:100%;justify-content:center}}
+.starchip{align-items:center!important}.starchip .scl{position:relative;top:1px}
 </style></head>
 <body>
 <script>
@@ -1242,7 +1259,7 @@ function wchIdx(v){return v>=90?0:v>=85?1:v>=80?2:v>=75?3:v>=70?4:5;}
 const DS=x=>{try{if(typeof localStorage!=='undefined'&&localStorage.getItem('yw_raw')==='1')return Math.round(x);}catch(e){}return Math.min(99,Math.round(40+0.6*x));};
 const ROPT={app:false};
 // ===== 리포트 렌더러 =====
-const ELC=['#2f9e62','#e04b3f','#d6a21e','#a7b0ba','#26324a'], ELT=['#fff','#fff','#2b2200','#1f2630','#fff'];
+const ELC=['#23864f','#cf3b30','#d6a21e','#a7b0ba','#26324a'], ELT=['#fff','#fff','#2b2200','#1f2630','#fff'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stemCell=s=>`<div class="ch" style="background:${ELC[STE[s]]};color:${ELT[STE[s]]}"><b>${ST[s]}</b><small>${STK[s]} · ${s%2?'-':'+'}${EL[STE[s]]}</small></div>`;
 const brCell=b=>`<div class="ch" style="background:${ELC[BRE[b]]};color:${ELT[BRE[b]]}"><b>${BR[b]}</b><small>${BRK[b]} · ${[0,1,0,1,0,1,0,1,0,1,0,1][b]?'-':'+'}${EL[BRE[b]]}</small></div>`;
@@ -2667,7 +2684,7 @@ const A2HS={
 function openA2hs(kind){try{$('menu').classList.remove('open');}catch(e){}hideA2hsTip();const k=kind||browserKind();const cur=browserKind();
  const tabsH=['samsung','chrome','ios','kakao','pc'].map(x=>'<button type="button" class="a2t'+(x===k?' on':'')+'" onclick="openA2hs(\''+x+'\')">'+A2HS[x].name+(x===cur?'<small>지금 쓰는 곳</small>':'')+'</button>').join('');
  const S0=A2HS[k];const one=DEFER_INSTALL&&(k==='chrome'||k==='samsung'||k==='pc')&&k===cur;
- $('a2Body').innerHTML='<div class="a2hero"><div class="phone"><div class="scr">'+Array.from({length:11},(_,i)=>i===5?'<span class="me"><img alt="" src="'+APP_ICON+'"><em>인연우주</em></span>':'<span class="ap'+(i%4)+'"></span>').join('')+'</div></div><div class="a2txt"><b>내 우주를<br>휴대폰 첫 화면에</b><p>주소 입력 없이 한 번에 열리고, 앱처럼 화면 가득 보여요.</p>'+(one?'<button type="button" class="pri a2one" onclick="doInstall()">✦ 지금 바로 추가하기</button>':'')+'</div></div>'
+ $('a2Body').innerHTML='<div class="a2hero"><div class="phone"><div class="scr">'+Array.from({length:11},(_,i)=>i===5?'<span class="me"><img alt="" src="'+APP_ICON+'"><em>인연우주</em></span>':'<span class="ap'+(i%4)+'"></span>').join('')+'</div></div><div class="a2txt">'+(k==='pc'?'<b>내 우주를<br>바탕화면에</b><p>주소 입력 없이 아이콘 한 번으로, 앱처럼 창이 따로 열려요.</p>':'<b>내 우주를<br>휴대폰 첫 화면에</b><p>주소 입력 없이 한 번에 열리고, 앱처럼 화면 가득 보여요.</p>')+''+(one?'<button type="button" class="pri a2one" onclick="doInstall()">✦ 지금 바로 추가하기</button>':'')+'</div></div>'
  +(isStandalone()?'<p class="a2done">✓ 이미 앱처럼 쓰고 있어요</p>':'')
  +'<div class="a2tabs" role="tablist">'+tabsH+'</div>'
  +'<ol class="a2steps">'+S0.steps.map((s,i)=>'<li><div class="a2n">'+(i+1)+'</div><div class="a2c"><p>'+s[0]+'</p>'+s[1]+(s[2]?'<small>'+s[2]+'</small>':'')+'</div></li>').join('')+'</ol>';
