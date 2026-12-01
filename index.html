@@ -853,6 +853,7 @@ details.jg p{margin:6px 0 0;font-size:14px;color:#4A4560;background:#F6F3FF;bord
  #report>#sec-map{overflow:visible!important}}
 @media (min-width:821px){#report>.tabnext{max-width:794px;margin-left:auto;margin-right:auto}}
 .funre{display:block;width:100%;margin:2px 0 8px;border:1.5px dashed #C9B8FF;background:#F6F3FF;color:#3A2E9C;border-radius:14px;padding:12px;font-weight:900;font-size:15.5px;cursor:pointer}.funre small{font-weight:700;color:#6B6880}
+body:has(.modal[style*="flex"]) .a2tip{display:none!important}
 </style></head>
 <body>
 <script>
@@ -1083,7 +1084,7 @@ function relation(A,B){
  for(const [a,b,nm,mean,w] of rel3){const rs=brRel(a,b);const hasHap=rs.some(x=>x.startsWith('육합')||x.startsWith('삼합')),hasChung=rs.includes('충');for(const x of rs){let pt=0;
    if((x==='형'&&hasChung)||(x==='파'&&hasHap)||(x==='자형'&&a===b))continue;
    if(x.startsWith('육합')||x.startsWith('삼합')){const he=EL.indexOf((x.match(/\((.)\)/)||[])[1]);const base=x.startsWith('육합')?9:7;pt=(he===A.gi||he===A.gu)?-2:(he===A.yong||he===A.hee)?base:Math.round(base/2);}else if(x==='충')pt=-9;else if(x==='원진')pt=-6;else if(x==='형')pt=-5;else if(x==='해')pt=-4;else if(x==='파')pt=-3;else if(x==='자형')pt=-2;
-   pt=Math.round(pt*w); if(pt)add(nm,pt,`${nm} ${BR[a]}·${BR[b]} ${x}: ${mean} 면에서 ${pt>0?'자연스럽게 맞물림':'부딪힘이 생기기 쉬움'}`);}
+   pt=Math.round(pt*w); const isHap=x.startsWith('육합')||x.startsWith('삼합'); if(pt)add(nm,pt,`${nm} ${BR[a]}·${BR[b]} ${x}: ${mean} 면에서 ${pt>0?'자연스럽게 맞물림':isHap?'잘 맞물리지만, 합쳐진 기운이 나에게는 조금 버거운 쪽':'부딪힘이 생기기 쉬움'}`);}
   if(a===b&&!rs.includes('자형'))add(nm,Math.round(3*w),`${nm}가 ${BR[a]}로 같음: ${mean}이 비슷해 편함`);}
  // 크로스: 상대 일지가 내 월지와 합/충 등
  for(const x of brRel(bdb,A.pil.month[1])){if(x.startsWith('육합')||x.startsWith('삼합'))add('월지',4,`상대의 일지 ${BR[bdb]}가 내 직장궁(월지 ${BR[A.pil.month[1]]})과 ${x}: 일터에서 나를 거들어주는 흐름`); if(x==='충')add('월지',-4,`상대의 일지 ${BR[bdb]}가 내 직장궁(월지 ${BR[A.pil.month[1]]})과 충: 일하는 방식이 엇갈릴 수 있음`);}
@@ -1306,6 +1307,8 @@ const stemCell=s=>`<div class="ch" style="background:${ELC[STE[s]]};color:${ELT[
 const brCell=b=>`<div class="ch" style="background:${ELC[BRE[b]]};color:${ELT[BRE[b]]}"><b>${BR[b]}</b><small>${BRK[b]} · ${[0,1,0,1,0,1,0,1,0,1,0,1][b]?'-':'+'}${EL[BRE[b]]}</small></div>`;
 const gz=(s,b)=>ST[s]+BR[b], gzk=(s,b)=>STK[s]+BRK[b];
 const starStr=sc=>{const d=Math.min(99,Math.round(40+0.6*sc));const v=d>=90?5:d>=85?4.5:d>=80?4:d>=75?3.5:d>=70?3:2.5;let o='';for(let i=1;i<=5;i++)o+=v>=i?'<i class="s on">★</i>':(v>=i-0.5?'<i class="s hf"><b>★</b>★</i>':'<i class="s">★</i>');return `<span class="stars" title="${v} / 5">${o}</span>`;};
+const DAYTXT={비견:['내 편이 늘어나는 날. 함께하면 일이 술술 풀려요.','내 속도대로 가면 되는 날. 비교는 잠시 내려놓아요.','고집이 부딪히기 쉬운 날. 한 발 양보가 이득이에요.'],겁재:['경쟁이 오히려 힘이 되는 날. 도전하기 좋아요.','함께 나누면 커지는 날. 지출은 계획대로.','돈 거래·보증은 피하는 날. 지갑을 지켜요.'],식신:['먹고 즐기고 표현하는 게 다 잘 풀리는 날.','좋아하는 일에 몰입하기 좋은 날.','몸이 늘어지기 쉬운 날. 가벼운 산책이 좋아요.'],상관:['아이디어와 말솜씨가 빛나는 날. 발표·제안에 좋아요.','말 한마디가 힘이 되는 날. 표현은 부드럽게.','말이 날카로워지기 쉬운 날. 한 번 더 생각하고 말해요.'],편재:['뜻밖의 기회와 수입이 들어오기 좋은 날.','사람과 돈이 오가는 날. 계산은 확실하게.','충동구매 주의. 큰 지출은 내일로.'],정재:['차곡차곡 쌓은 게 결실로 돌아오는 날.','꼼꼼함이 빛나는 날. 정리·정산하기 좋아요.','작은 손해에 마음 쓰지 말아요. 기록이 도움이 돼요.'],편관:['리더십이 빛나는 날. 맡은 일을 멋지게 해내요.','책임이 늘지만 해낼 수 있는 날. 우선순위를 정해요.','책임과 압박이 커지는 날. 과로는 피하고 쉬어 가요.'],정관:['인정받고 칭찬받기 좋은 날. 공식적인 일에 좋아요.','규칙과 약속을 지키면 신뢰가 쌓이는 날.','격식이 부담스러운 날. 할 일만 차분히.'],편인:['직감과 아이디어가 번뜩이는 날. 배우기 좋아요.','혼자 생각을 정리하기 좋은 날.','생각이 많아지는 날. 결정은 천천히.'],정인:['도와주는 사람이 나타나는 날. 문서·공부운이 좋아요.','배우고 기대기 좋은 날. 조언을 구해 보세요.','마음이 무거운 날. 나를 돌보는 시간이 필요해요.']};
+const dayTxt=(t,sc)=>{const d=DS(sc);const a=DAYTXT[t]||DAYTXT.비견;return d>=80?a[0]:d>=70?a[1]:a[2];};
 const luckTxt=(t,sc,goodStem)=>sc<50?(goodStem?'천간은 반가운 기운이라 체감은 보통일 수 있어요. '+TEN[t].luck:'<b class="tip-t">챙길 점:</b> '+TEN_WARN[t]):TEN[t].luck;
 const ageOf=r=>(new Date().getFullYear())-r.Y;
 const bar=(v,c='#5b4bdb')=>`<div class="bar"><i style="width:${Math.max(2,Math.min(100,v))}%;background:${c}"></i></div>`;
@@ -1341,7 +1344,7 @@ function todayCard(r,ctx){if(!ROPT.app)return '';const d=new Date();const kst=ne
  const jdn=Math.floor(Date.UTC(Y,M-1,D)/86400000+2440587.5+0.5);const di=(jdn+49)%60;const s=di%10,b=di%12;
  const nt=[];const sc=luckScore(r,s,b,{base:yearScore(r,Y),notes:nt});const tg=tenGod(r.pil.day[0],s);
  const best=todayStar(r,ctx.others||[]);
- return `<div class="today"><div class="th"><span>오늘의 운세</span><small>${M}월 ${D}일 · ${gzk(s,b)}일</small></div><div class="tb"><div class="tsc"><img class="tch" alt="" src="${WCH[wchIdx(DS(sc))]}">${DS(sc)}<small>점</small></div><div>${starStr(sc)}<p>${(Y-r.Y)<20?YOUTH[tg]:luckTxt(tg,sc,[r.yong,r.hee].includes(STE[s]))}</p><div class="tchips"><span><i class="tdot" style="background:${['#4E9F7A','#D0675B','#E0A82E','#C9CED8','#3E5BA9'][r.yong]}"></i>행운 색 <b>${ELX[r.yong].color.split(',')[0]}</b></span><span>행운 숫자 <b>${ELX[r.yong].num.split(',')[0]}</b></span>${best?`<span>오늘 연락할 별 <b>${esc(best.o.p.name)}</b></span>`:''}</div><button type="button" class="tshare noprint" onclick="shareToday()">✦ 오늘의 별 카드 공유</button></div></div></div>`;}
+ return `<div class="today"><div class="th"><span>오늘의 운세</span><small>${M}월 ${D}일 · ${gzk(s,b)}일</small></div><div class="tb"><div class="tsc"><img class="tch" alt="" src="${WCH[wchIdx(DS(sc))]}">${DS(sc)}<small>점</small></div><div>${starStr(sc)}<p>${(Y-r.Y)<20?YOUTH[tg]:dayTxt(tg,sc)}</p><div class="tchips"><span><i class="tdot" style="background:${['#4E9F7A','#D0675B','#E0A82E','#C9CED8','#3E5BA9'][r.yong]}"></i>행운 색 <b>${ELX[r.yong].color.split(',')[0]}</b></span><span>행운 숫자 <b>${ELX[r.yong].num.split(',')[0]}</b></span>${best?`<span>오늘 연락할 별 <b>${esc(best.o.p.name)}</b></span>`:''}</div><button type="button" class="tshare noprint" onclick="shareToday()">✦ 오늘의 별 카드 공유</button></div></div></div>`;}
 function coverMore(r,ctx){const ds=r.pil.day[0];const cur=r.dw.find(d=>ctx.year>=Math.floor(d.startYear)&&ctx.year<Math.floor(d.endYear))||r.dw[0];
  const [ys,yb]=ganzhiOfYear(ctx.year+1); const ysc=yearScore(r,ctx.year+1); const csc=luckScore(r,cur.s,cur.b);
  const strip=['hour','day','month','year'].map(k=>{const v=r.pil[k];return `<div class="mcol"><small>${{hour:'시',day:'일',month:'월',year:'년'}[k]}</small>${v?stemCell(v[0])+brCell(v[1]):'<div class="ch unk">?</div><div class="ch unk">?</div>'}</div>`;}).join('');
@@ -1509,9 +1512,9 @@ function mapTap(i){const M=window.__MAP;M.sel=i;drawMap();const A=M.all[M.center
  const rt=M.center===0?(B.p.rel||'친구'):(i===0?(A.p.rel||'친구'):'친구');const bd=badgeFor(A,M.center===0,B,ab,avg,rt);const bdR=badgeFor(B,false,A,ba,avg,rt);const band=bandName(avg);const fam=M.center===0&&['가족','연인·배우자'].includes(B.p.rel);const hideNum=fam||DS(avg)<70;const gap=ab.overall-ba.overall;const gapLine=Math.abs(gap)>=10?(gap>0?`${nA==='나'?'내':nA+'의'} 쪽 끌림이 조금 더 커요.`:`${nB==='나'?'내':nB+'의'} 쪽 끌림이 조금 더 커요.`):'';const catSorted=Object.keys(ab.cats).map(k=>[k,(ab.cats[k]+ba.cats[k])/2]).sort((x,y)=>y[1]-x[1]);
  const josaN=(w,a,b)=>w==='나'?b:josa(w,a,b);
  window.__PC={A:{me:M.center===0,name:String(A.p.name),rel:M.center===0?'나':(A.p.rel||'친구'),col:colA},B:{me:i===0,name:String(B.p.name),rel:i===0?'나':(B.p.rel||'친구'),col:colB},bd0:bd[0],bdR0:bdR[0],band:bandName(avg)||t,avg:DS(avg),hideNum,cats:catSorted.slice(0,2).map(c=>NEU[c[0]]||c[0]),line:ROLE_SOFT[ab.role][1]};
- openSheet(`<div class="shd"><div class="shp"><b>${nA}</b><span>${gz(...A.pil.day)}</span></div><div class="shm"><span class="bdg" style="background:${bd[3]}18;color:${bd[3]}">${esc(bd[0])}</span>${band&&!hideNum?`<span class="bdg2">${band}</span>`:''}${hideNum?`<div class="shs sm2">${bandName(avg)}</div><button type="button" class="linkbtn" onclick="this.outerHTML='<div class=shs>'+${DS(avg)}+'<small>점</small></div>'">점수 보기</button>`:`<div class="shs">${DS(avg)}<small>점</small></div>${starStr(avg)}`}<div class="small">${bandLine(avg)}</div></div><div class="shp"><b>${nB}</b><span>${gz(...B.pil.day)}</span></div></div>
+ openSheet(`<div class="shd"><div class="shp"><b>${nA}</b><span>${gz(...A.pil.day)}</span></div><div class="shm"><span class="bdg" style="background:${bd[3]}18;color:${bd[3]}">${esc(bd[0])}</span>${band&&!hideNum&&!fam?`<span class="bdg2">${band}</span>`:''}${fam?`<div class="shs sm2">${B.p.rel==='가족'?'나를 도는 달':'쌍성'}</div><div class="small">가족·배우자는 거리로 재지 않아요</div>`:hideNum?`<div class="shs sm2">${bandName(avg)}</div><button type="button" class="linkbtn" onclick="this.outerHTML='<div class=shs>'+${DS(avg)}+'<small>점</small></div>'">점수 보기</button>`:`<div class="shs">${DS(avg)}<small>점</small></div>${starStr(avg)}`}<div class="small">${esc(bd[2])}</div></div><div class="shp"><b>${nB}</b><span>${gz(...B.pil.day)}</span></div></div>
  <p class="shl">${nA}에게 ${nB}${josaN(nB,'은','는')} <b style="color:${bd[3]}">${esc(bd[0])}</b> · ${esc(bd[2])}<br>${nB}에게 ${nA}${josaN(nA,'은','는')} <b style="color:${bdR[3]}">${esc(bdR[0])}</b> · ${esc(bdR[2])}</p>
- <p class="small">${ROLE_SOFT[ab.role][1]}</p>
+ <p class="small"><b>사주로 본 두 사람</b> · ${ROLE_SOFT[ab.role][1]}</p>
  <div class="scl" ${fam?'style="display:none"':''}><span></span><small><i style="background:${colA}"></i>${nA} 쪽</small><small><i style="background:${colB}"></i>${nB} 쪽</small></div>${fam?'':cats}
  ${gapLine?`<p class="small">${gapLine}</p>`:''}${fam?`<div class="famcard"><div><b>잘 맞는 점</b>${catSorted.slice(0,3).map(c=>`<span>${NEU[c[0]]||c[0]}</span>`).join('')}</div><div><b>맞춰 갈 점</b>${catSorted.slice(-2).map(c=>`<span>${NEU[c[0]]||c[0]}</span>`).join('')}</div></div>`:''}<p class="tipl">생활 팁 · ${TIP_SOFT[ab.role]}</p>
  <div class="btns">${i!==0&&i!==M.center?`<button class="pri" onclick="mapCenter(${i})">${esc(String(B.p.name))} 중심 우주 보기</button>`:''}${M.center!==0&&i!==0?'':''}<button onclick="openPShare()">✦ 궁합 카드 공유</button><button onclick="closeSheet()">닫기</button></div>`);}
@@ -1543,7 +1546,7 @@ function relationPages(me,others,ctx){if(!others.length)return '';
  </section>`;
  const cards=data.map(({o,ab,ba,avg})=>{const rel=o.p.rel||'동료';const rp=relRolePhrase(ab.role,rel), rq=relRolePhrase(ba.role,rel);const s1=relSummary(me,o,ab), s2=relSummary(o,me,ba,ab);
   const famC=['가족','연인·배우자'].includes(rel);const catRows=Object.keys(ab.cats).map(k=>`<tr><td>${catName(k,rel)}</td><td>${bar(ab.cats[k],'#6a5acd')}${famC?'':`<em>${DS(ab.cats[k])}</em>`}</td><td>${bar(ba.cats[k],'#e07b3f')}${famC?'':`<em>${DS(ba.cats[k])}</em>`}</td></tr>`).join('');
-  const reasonList=(list)=>list.map(x=>`<li class="${x.pt>0?'p':x.pt<0?'n':'z'}"><b>${x.pt>0?'+':''}${x.pt}</b> ${x.txt}</li>`).join('');
+  const reasonList=(list)=>list.map(x=>`<li class="${x.pt>0?'p':x.pt<0?'n':'z'}"><b>${x.pt>0?'+':''}${x.pt}</b> ${plainR(x.txt)}</li>`).join('');
   const bestCat=Object.entries(ab.cats).sort((a,b)=>b[1]-a[1])[0], worstCat=Object.entries(ab.cats).sort((a,b)=>a[1]-b[1])[0];
   const relTitle=avg>=85?'찰떡 인연':avg>=75?'든든한 인연':avg>=65?'좋은 인연':avg>=55?'맞춰가는 인연':'거리 조절이 필요한 인연';
   const tip={비견:'역할과 지분을 처음부터 분명히. 같이 뛰되 결승선은 나눠 정하세요.',겁재:'선의의 경쟁은 좋지만 돈·공은 칼같이 나누세요.',식신:'편하다고 일을 몰아주지 말고 칭찬을 자주 해주세요.',상관:'아이디어 회의 파트너로 최고. 대신 말이 세질 땐 잠깐 쉬어가요.',편재:'같이 기회를 만들되 숫자(정산)는 문서로 남기세요.',정재:'믿고 맡기면 잘해줘요. 약속한 건 꼭 지켜주세요.',편관:'존중하되 무리한 요구엔 정중히 선을 그으세요.',정관:'조언을 잘 듣되 내 방식도 설명해 주세요.',편인:'영감을 주고받는 사이. 결론은 데드라인으로 정하세요.',정인:'고마움을 표현하세요. 기대기만 하면 관계가 기울어요.'}[ab.role]; const tipX=(rel==='동료')?tip:TIP_SOFT[ab.role];
@@ -2257,7 +2260,14 @@ function askFun(me,text,roll){const t=String(text||'');const type=funType(t);if(
  +(rest.length?'<div class="aqsec"><h4>'+(type==='choice'?'다음 후보':'이것도 좋아요')+'</h4><div class="funchips">'+rest.map(v=>'<span>'+esc(v)+'</span>').join('')+'</div></div>':'')
  +(tip?'<div class="aqsec"><p>✦ '+tip+'</p></div>':'')
  +(type!=='num'&&type!=='misc'&&n<4?'<button type="button" class="funre" onclick="askReroll('+n+')">🎲 다른 걸로 골라 줘 <small>('+(3-roll)+'번 남음)</small></button>':'')
- +'<p class="aqclose">✦ 가벼운 질문은 별 조각 없이 언제든 물어봐요</p></div>';}
+ +'<p class="aqclose">✦ 가벼운 질문은 횟수 제한 없이 물어봐요</p></div>';}
+
+// 궁합 근거를 쉬운 말로
+function plainR(t){return String(t).replace(/[\u4e00-\u9fff](\(([^)]+)\))/g,'$2').replace(/[\u4e00-\u9fff]·[\u4e00-\u9fff]\s*/g,'').replace(/[\u4e00-\u9fff]/g,'')
+ .replace(/삼합 반합\([^)]*\)/g,'한 팀으로 묶이는 자리').replace(/육합\([^)]*\)/g,'짝꿍처럼 맞물리는 자리').replace(/천간합/g,'마음이 묶이는 인연').replace(/천간충/g,'생각이 부딪히는 인연')
+ .replace(/ 충:/g,' 서로 부딪히는 자리:').replace(/ 원진:/g,' 괜히 서운해지기 쉬운 자리:').replace(/ 형:/g,' 마찰이 생기는 자리:').replace(/ 해:/g,' 방해가 끼기 쉬운 자리:').replace(/ 파:/g,' 계획이 틀어지기 쉬운 자리:')
+ .replace(/천을귀인 글자/g,'도와주는 별(귀인)').replace(/용신/g,'꼭 필요한 기운').replace(/희신/g,'도움 되는 기운').replace(/기신/g,'버거운 기운').replace(/조후 기운/g,'온도를 맞춰 주는 기운')
+ .replace(/상대의 일지\s*가 내 직장궁\(월지\s*\)과/g,'상대의 마음 자리가 내 일 자리와').replace(/^일지 /,'마음 자리 · ').replace(/^월지 /,'일 자리 · ').replace(/^년지\(띠\) /,'띠 · ').replace(/직장궁\(월지 \)/g,'일 자리').replace(/일지가 /,'마음 자리가 ').replace(/월지가 /,'일 자리가 ').replace(/년지\(띠\)가 /,'띠가 ').replace(/\s{2,}/g,' ');}
 
 </script>
 <div id="sky" aria-hidden="true"><i class="glow"></i><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="shoot"></i></div>
@@ -2431,6 +2441,21 @@ const HERO_IMG='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST
 const API_URL=['https:','','asia-northeast3-inyeonuniverse-90480.cloudfunctions.net','api'].join('/');
 const HAS_GAS=!!(window.google&&google.script&&google.script.run);
 function runErr(m){if(/NetworkError|Failed to fetch|네트워크|timed out|시간이 초과|Load failed/i.test(m)||!m)m='죄송해요, 별빛이 잠시 닿지 않았어요. 와이파이나 데이터가 켜져 있는지 확인한 뒤 다시 눌러 주세요.';if(m.indexOf('로그인이 끝났어요')>=0&&S.mode){logout();setTimeout(()=>{tab('login');$('lMsg').className='msg info';$('lMsg').textContent=m;},50);}return new Error(m);}
+
+// ===== 영상 촬영용 시연 모드: 주소 끝에 ?demo 를 붙이면 가짜 이름·가짜 기록으로만 보여요 (서버에 아무것도 저장 안 함) =====
+const DEMO=(()=>{try{return new URLSearchParams(location.search).has('demo');}catch(e){return false;}})();
+if(DEMO){(function(){const td=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);const ym=td.slice(0,8);
+ const me={id:'demo',uid:'demo_haneul',name:'하늘',gender:'F',date:'1995-03-14',time:'10:30',city:'서울',yaja:false,createdDay:'2026-11-12',partners:[
+  {name:'엄마',rel:'가족',gender:'F',date:'1968-07-22',time:null,city:'서울',since:'2026-11-12'},{name:'민준',rel:'연인·배우자',gender:'M',date:'1994-09-09',time:null,city:'서울',since:'2026-11-12'},
+  {name:'단짝 지수',rel:'친구',gender:'F',date:'1995-11-02',time:null,city:'부산',since:'2026-11-15'},{name:'김 선배',rel:'동료',gender:'M',date:'1991-04-18',time:null,city:'서울',since:'2026-11-20'},
+  {name:'동생 서연',rel:'가족',gender:'F',date:'1999-12-25',time:null,city:'서울',since:'2026-11-24'},{name:'이 팀장',rel:'동료',gender:'F',date:'1987-06-30',time:null,city:'대전',since:'2026-11-28'},{name:'유진',rel:'친구',gender:'F',date:'1996-02-11',time:null,city:'인천',since:'2026-11-30'}]};
+ const st={today:td,freeLeft:1,stars:5,welcome:true,claimed:false,planetGiven:7,asked:0};const ev=[{id:'d1',date:ym+'05',time:'19:00',title:'지수랑 저녁',memo:'',remind:'morning',with:'단짝 지수',color:'gold'},{id:'d2',date:ym+'12',time:'14:00',title:'면접',memo:'',remind:'daybefore',with:'',color:'purple'},{id:'d3',date:td,time:'12:30',title:'엄마랑 점심',memo:'',remind:'morning',with:'엄마',color:'teal'}];
+ const care={'엄마|1968-07-22':{n:3,last:''},'단짝 지수|1995-11-02':{n:1,last:''},__log:[{d:'2026-11-20',k:'엄마|1968-07-22'},{d:'2026-11-26',k:'단짝 지수|1995-11-02'},{d:'2026-11-29',k:'엄마|1968-07-22'}]};
+ const H={resume:()=>({mode:'user',token:'demo',recs:[me],keep:false}),askState:()=>st,askUse:()=>{st.freeLeft=0;return {used:'free',state:st};},starClaim:()=>({added:0,state:st}),evList:()=>ev,evSave:(t,x)=>x.id||'d'+Date.now(),evDel:()=>true,careList:()=>care,careTap:(t,k)=>{const c=care[k]||{n:0,last:''};c.n++;c.last=td;care[k]=c;return {n:c.n,last:td};},linkList:()=>[],savePartners:(t,l)=>l,sendFeedback:()=>true};
+ const of=window.fetch.bind(window);window.fetch=async(u,o)=>{if(typeof API_URL!=='undefined'&&String(u).indexOf(API_URL)===0&&o&&o.body){let b={};try{b=JSON.parse(o.body);}catch(e){}const f=H[b.fn];if(f)return new Response(JSON.stringify({ok:true,data:f(...(b.args||[]))}));return new Response(JSON.stringify({ok:false,error:'시연 모드에서는 저장되지 않아요.'}));}return of(u,o);};
+ try{localStorage.setItem('yw_onb','1');localStorage.setItem('yw_fzask','1');localStorage.setItem('yw_fztip','1');localStorage.setItem('yw_tok','demo');localStorage.setItem('yw_seen','1');localStorage.setItem('yw_visits',JSON.stringify([td]));}catch(e){}
+})();}
+
 const run=(fn,...a)=>fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:a})}).then(r=>r.json(),e=>{throw runErr(String(e&&e.message||e));}).then(j=>{if(!j||!j.ok)throw runErr((j&&j.error)||'');return j.data;});
 const $=id=>document.getElementById(id);
 const cityOpts=Object.keys(CITIES).map(c=>`<option>${c}</option>`).join('');$('rCity').innerHTML=cityOpts;$('eCity').innerHTML=cityOpts;
@@ -2716,7 +2741,7 @@ function todayPng(){const T=document.querySelector('.today');if(!T)return null;c
  c.textAlign='center';c.fillStyle='#FFD98A';c.font='800 36px sans-serif';c.fillText('✦ 인연우주 · 오늘의 별',W/2,150);c.fillStyle='#C9CDF0';c.font='500 34px sans-serif';c.fillText(date,W/2,205);
  const g=c.createRadialGradient(W/2,470,20,W/2,470,230);g.addColorStop(0,'rgba(255,217,138,.35)');g.addColorStop(1,'rgba(255,217,138,0)');c.fillStyle=g;c.beginPath();c.arc(W/2,470,230,0,7);c.fill();
  c.fillStyle='#fff';c.font='900 200px serif';c.fillText(num,W/2,540);c.font='700 48px sans-serif';c.fillStyle='#FFD98A';c.fillText('점',W/2+ (num.length>1?150:90),540);
- const dn=+num||0;const n=dn>=90?5:dn>=80?4:dn>=70?3:2;c.font='60px sans-serif';c.fillStyle='#FFD98A';c.fillText('★'.repeat(n)+'☆'.repeat(5-n),W/2,650);
+ const dn=+num||0;const sv=dn>=90?5:dn>=85?4.5:dn>=80?4:dn>=75?3.5:dn>=70?3:2.5;c.font='60px sans-serif';const sw=c.measureText('★').width+6;const sx0=W/2-sw*2.5;c.textAlign='left';for(let i=0;i<5;i++){const xx=sx0+i*sw;c.fillStyle='rgba(255,217,138,.25)';c.fillText('★',xx,650);const f=Math.max(0,Math.min(1,sv-i));if(f>0){c.save();c.beginPath();c.rect(xx,560,(sw-6)*f,110);c.clip();c.fillStyle='#FFD98A';c.fillText('★',xx,650);c.restore();}}c.textAlign='center';
  c.fillStyle='#F2F0FF';c.font='600 42px sans-serif';const ly=wrapTxt(c,line,W/2,770,860,64);
  c.font='600 34px sans-serif';let cy=ly+110;chips.forEach(t=>{const w=c.measureText(t).width+60;c.fillStyle='rgba(255,255,255,.1)';const x=W/2-w/2;c.beginPath();c.roundRect?c.roundRect(x,cy-46,w,66,33):c.rect(x,cy-46,w,66);c.fill();c.fillStyle='#FFE7A8';c.fillText(t,W/2,cy);cy+=86;});
  c.fillStyle='rgba(255,255,255,.85)';c.font='500 34px sans-serif';c.fillText('내 사주로 보는 오늘의 하늘',W/2,1210);c.fillStyle='#FFD98A';c.font='700 32px sans-serif';c.fillText('inyeonuniverse-dev.github.io',W/2,1270);return cv;}
@@ -2769,7 +2794,7 @@ function ymd(y,m,d){return y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStar
 function dayInfo(dateStr){const A=window.__ASKME;if(!A||!A.me)return null;const r=A.me;const [Y,M,D]=dateStr.split('-').map(Number);
  const jdn=Math.floor(Date.UTC(Y,M-1,D)/86400000+2440587.5+0.5);const di=(jdn+49)%60;const s=di%10,b=di%12;
  let sc=60;try{sc=luckScore(r,s,b,{base:yearScore(r,Y),notes:[]});}catch(e){}const tg=tenGod(r.pil.day[0],s);const v=DS(sc);
- let line='';try{line=(Y-r.Y)<20&&typeof YOUTH!=='undefined'?YOUTH[tg]:luckTxt(tg,sc,[r.yong,r.hee].includes(STE[s]));}catch(e){}
+ let line='';try{line=(Y-r.Y)<20&&typeof YOUTH!=='undefined'?YOUTH[tg]:dayTxt(tg,sc);}catch(e){}
  return {s,b,sc,v,w:wIdx(v),line,gzt:(typeof gzk==='function'?gzk(s,b):'')};}
 async function calLoad(){const y=CAL.y,m=CAL.m;const from=ymd(y,m,1),to=ymd(y,m,31);CAL.ev={};try{const L=await run('evList',S.token,from,to);L.forEach(e=>{(CAL.ev[e.date]=CAL.ev[e.date]||[]).push(e);});}catch(e){}calDraw();}
 function calInit(){const box=$('calBox');if(!box)return;const n=kstNow();if(!CAL.y){CAL.y=n.getUTCFullYear();CAL.m=n.getUTCMonth()+1;}calDraw();calLoad();}
@@ -2979,9 +3004,9 @@ const ASK_GROUPS=[['사랑','love crush reunion marriage','#E06C75'],['일·공�
 function askPage(){const sec=$('sec-ask');if(!sec)return;const td=kstNow().toISOString().slice(0,10);const x=dayInfo(td);const os=askOthers();const cat=id=>ASKT.cats.find(c=>c.id===id);
  sec.innerHTML='<div class="askhero"><div class="ahch">'+(x?'<img alt="" src="'+WCH[x.w]+'">':'✦')+'</div><div class="aht"><small>오늘의 별이 답해 줄게요</small><h2>별에게 묻기</h2><p>내 사주와 오늘의 하늘을 함께 보고 답해요.</p><span class="askbm abig">'+askBadgeTxt()+'</span></div></div>'
  +'<button type="button" class="askfield" onclick="openAsk()"><span class="afi">🔍</span><span class="aft">무엇이 궁금한가요? <em>예: 이직해도 될까요?</em></span><span class="afgo">묻기</span></button>'
- +'<div class="askgrp"><h3 style="--gc:#F08A24">가볍게 · 조각 없이 무료</h3><div class="funq">'+['아침 뭐 먹지?','점심 메뉴 추천해 줘','짜장면 vs 짬뽕?','오늘 커피 뭐 마실까?','오늘 뭐 입지?','주말에 어디 갈까?','영화 뭐 볼까?','운동 갈까 말까?','잠이 안 와요','오늘의 행운 숫자는?'].map(q=>'<button type="button" onclick="askQuick(\''+q+'\')">'+q+'</button>').join('')+'</div></div>'+ASK_GROUPS.map(g=>'<div class="askgrp"><h3 style="--gc:'+g[2]+'">'+g[0]+'</h3><div class="askgrid">'+g[1].split(' ').map(id=>{const c=cat(id);return c?'<button type="button" class="askcard2" style="--gc:'+g[2]+'" onclick="openAsk(\''+id+'\')"><i>'+esc(c.icon)+'</i><span>'+esc(c.label)+'</span></button>':'';}).join('')+'</div></div>').join('')
+ +'<div class="askgrp"><h3 style="--gc:#F08A24">가볍게 물어보기 · 횟수 제한 없음</h3><div class="funq">'+['아침 뭐 먹지?','점심 메뉴 추천해 줘','짜장면 vs 짬뽕?','오늘 커피 뭐 마실까?','오늘 뭐 입지?','주말에 어디 갈까?','영화 뭐 볼까?','운동 갈까 말까?','잠이 안 와요','오늘의 행운 숫자는?'].map(q=>'<button type="button" onclick="askQuick(\''+q+'\')">'+q+'</button>').join('')+'</div></div>'+ASK_GROUPS.map(g=>'<div class="askgrp"><h3 style="--gc:'+g[2]+'">'+g[0]+'</h3><div class="askgrid">'+g[1].split(' ').map(id=>{const c=cat(id);return c?'<button type="button" class="askcard2" style="--gc:'+g[2]+'" onclick="openAsk(\''+id+'\')"><i>'+esc(c.icon)+'</i><span>'+esc(c.label)+'</span></button>':'';}).join('')+'</div></div>').join('')
  +(os.length?'<div class="askgrp"><h3 style="--gc:#5B4BC4">그 사람과 나</h3><div class="askwho">'+os.slice(0,12).map((o,i)=>'<button type="button" onclick="ASKS.who='+i+';openAsk(\'compat\')"><i style="background:radial-gradient(circle at 35% 30%,'+PLG[STE[o.pil.day[0]]][0]+','+PLG[STE[o.pil.day[0]]][1]+')">'+esc(Array.from(String(o.p.name))[0]||'✦')+'</i><span>'+esc(String(o.p.name))+'</span></button>').join('')+'</div></div>':'')
- +'<ul class="askrule"><li>하루 1번은 무료예요. 별 조각 1개로 한 번 더 물어볼 수 있어요.</li><li>오늘 같은 질문은 다시 열어도 조각이 들지 않아요.</li><li>질문 내용은 저장하지 않아요.</li></ul>';}
+ +'<ul class="askrule"><li>사주로 보는 질문은 하루 1번 무료, 별 조각 1개로 한 번 더 물어볼 수 있어요.</li><li>메뉴·옷·할까 말까 같은 가벼운 질문은 횟수 제한 없이 물어봐요.</li><li>오늘 같은 질문은 다시 열어도 조각이 들지 않아요.</li><li>질문 내용은 저장하지 않아요.</li></ul>';}
 const ASK_CTX={year:['jobchange','올해, 이직해도 괜찮을까요?'],map:['compat','그 사람은 내게 어떤 인연일까요?'],cal:['month','이번 달 흐름은 어떨까요?'],rel:['compat','우리 둘, 잘 맞을까요?']};
 function askReroll(n){const me=window.__ASKME&&window.__ASKME.me;if(!me||!ASKS.lastFun)return;$('askOut').innerHTML=askFun(me,ASKS.lastFun,n)+'<div class="btns askafter"><button onclick="openAsk()">다른 걸 묻기</button></div>';}
 function askQuick(q){openAsk();$('askIn').value=q;ASKS.cat=null;document.querySelectorAll('#askChips .chip').forEach(x=>x.classList.remove('on'));askGo();}
